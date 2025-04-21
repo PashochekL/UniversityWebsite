@@ -1,0 +1,42 @@
+.switch {
+    width: 45px;
+    height: 23px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+.enabled { background-color: #375FFF; }
+.hovered { background-color: #375FFF; }
+.pressed { background-color: #375FFF; }
+.disabled { background-color: #E7EBFF; cursor: not-allowed; }
+
+/* Когда выключен */
+.off { background-color: #B5B5B5; }
+.off.enabled { background-color: #B5B5B5; }
+.off.hovered { background-color: #B5B5B5; }
+.off.pressed { background-color: #B5B5B5; }
+.off.disabled { background-color: #DCDCDC; cursor: not-allowed; }
+
+/* Кнопка внутри свитча */
+.switchCircle {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background-color: white;
+    transition: transform 0.3s ease;
+}
+
+/* Двигаем кнопку влево/вправо */
+.selected .switchCircle { transform: translateX(22px); }
+.off .switchCircle { transform: translateX(0); }
+
+/* Стили для иконки */
+.icon {
+    width: 17px;
+    height: 17px;
+}
