@@ -10,33 +10,97 @@
     cursor: pointer;
 }
 
-.enabled { background-color: #375FFF; }
-.hovered { background-color: #375FFF; }
-.pressed { background-color: #375FFF; }
-.disabled { background-color: #E7EBFF; cursor: not-allowed; }
+.enabled {
+    background-color: #375FFF;
+}
 
-/* Когда выключен */
-.off { background-color: #B5B5B5; }
-.off.enabled { background-color: #B5B5B5; }
-.off.hovered { background-color: #B5B5B5; }
-.off.pressed { background-color: #B5B5B5; }
-.off.disabled { background-color: #DCDCDC; cursor: not-allowed; }
+.hovered {
+    background-color: #375FFF;
+}
 
-/* Кнопка внутри свитча */
+.pressed {
+    background-color: #375FFF;
+}
+
+.disabled {
+    background-color: #E7EBFF;
+    cursor: not-allowed;
+}
+
+.off {
+    background-color: #B5B5B5;
+}
+
+.off.enabled {
+    background-color: #B5B5B5;
+}
+
+.off.hovered {
+    background-color: #B5B5B5;
+}
+
+.off.pressed {
+    background-color: #B5B5B5;
+}
+
+.off.disabled {
+    background-color: #DCDCDC;
+    cursor: not-allowed;
+}
+
 .switchCircle {
-    width: 19px;
-    height: 19px;
+    position: relative;
+    width: 17px;
+    height: 17px;
     border-radius: 50%;
     background-color: white;
     transition: transform 0.3s ease;
 }
 
-/* Двигаем кнопку влево/вправо */
-.selected .switchCircle { transform: translateX(22px); }
-.off .switchCircle { transform: translateX(0); }
+.pressed .switchCircle::before,
+.off.pressed .switchCircle::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 31px;
+    height: 31px;
+    border-radius: 100px;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    transition: background-color 0.3s ease;
+}
 
-/* Стили для иконки */
+.pressed .switchCircle::before {
+    background-color: rgba(55, 95, 255, 0.08);
+}
+
+.off.pressed .switchCircle::before {
+    background-color: rgba(58, 58, 58, 0.08);
+}
+
+.switch:not(.pressed) .switchCircle::before {
+    background-color: rgba(55, 95, 255, 0.12);
+}
+
+.off:not(.pressed) .switchCircle::before {
+    background-color: rgba(58, 58, 58, 0.12);
+}
+
+.selected .switchCircle {
+    transform: translateX(26px);
+}
+
+.off .switchCircle {
+    transform: translateX(2px);
+}
+
 .icon {
     width: 17px;
     height: 17px;
+}
+
+.pressed .switchCircle {
+    width: 19px;
+    height: 19px;
 }

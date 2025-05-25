@@ -6,6 +6,7 @@ type ButtonProps = {
     variant?: "primary" | "outlined";
     disabled?: boolean;
     onClick?: () => void;
+    type?: "button" | "submit" | "reset";
   };
   
   const Button: React.FC<ButtonProps> = ({

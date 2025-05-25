@@ -1,67 +1,153 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Button from "../../components/Button/Button";
 import Illustration from "../../assets/Illustration.svg";
 import styles from "./Authorize.module.css";
 import Switch from "../../components/Switch/Switch";
-import English from "../../assets/EnglishFlag.svg";
-import Russia from "../../assets/RussiaFlag.svg";
-import Vector from "../../assets/Vector.svg";
-import Language from "../../components/Language/Language.module.css";
+import LanguageSelector from "../../components/Language/Language";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import axios from "axios";
+
+interface LoginRequest {
+  email: string;
+  password: string;
+  rememberMe: boolean;
+}
+
+interface LoginResponse {
+  loginSucceeded: boolean;
+  message?: string;
+}
 
 const Authorize = () => {
-    const [isOpen, setIsOpen] = useState(false);
+  const { t } = useTranslation();
+  const formRef = useRef<HTMLDivElement | null>(null);
+  const navigate = useNavigate();
 
-    const toggleDropdown = () => {
-        setIsOpen(!isOpen);
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(false);
+  
+  const [rememberMe, setRememberMe] = useState<boolean>(() => {
+    return localStorage.getItem("rememberMe") === "true";
+  });
+
+  useEffect(() => {
+    if (rememberMe) {
+      const savedEmail = localStorage.getItem("email") || "";
+      const savedPassword = localStorage.getItem("password") || "";
+      setEmail(savedEmail);
+      setPassword(savedPassword);
+    }
+  }, [rememberMe]);
+
+  useEffect(() => {
+    localStorage.setItem("rememberMe", rememberMe.toString());
+    if (rememberMe) {
+      localStorage.setItem("email", email);
+      localStorage.setItem("password", password);
+    } else {
+      localStorage.removeItem("email");
+      localStorage.removeItem("password");
+    }
+  }, [rememberMe, email, password]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+
+    if (!email || !password) {
+      setLoading(false);
+      return;
+    }
+
+    const payload: LoginRequest = {
+      email,
+      password,
+      rememberMe,
     };
 
-    return (
-        <div className={styles.container}>
-            <div className={Language.languageDropdown}>
-                <button className={Language.dropbtn} onClick={toggleDropdown}>
-                    <span className={Language.languageText}>Русский</span>
-                    <img src={Russia} alt="RussiaFlag" width="34" height="20" />
-                    <img className={Language.vector} src={Vector} alt="Vector" width="8" height="4" />
-                </button>
+    try {
+      const response = await axios.post<LoginResponse>(
+        "https://lk-stud.api.kreosoft.space/api/Auth/login",
+        payload,
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
 
-                {isOpen && (
-                    <div className={Language.dropdownContent}>
-                        <div className={Language.item}>
-                            <span className={Language.languageText}>Русский</span>
-                            <img src={Russia} alt="RussiaFlag" width="34" height="20" />
-                        </div>
-                        <div className={Language.item}>
-                            <span className={Language.languageText}>English</span>
-                            <img src={English} alt="EnglishFlag" width="34" height="20" />
-                        </div>
-                    </div>
-                )}
-            </div>
+      const data = response.data;
 
-            <div className={styles.imageContainer}>
-                <img src={Illustration} alt="Illustration" width="780" height="495" />
-            </div>
+      if (data.loginSucceeded) {
+        navigate("/profile");
+      } else {
+        throw new Error(data.message || t("loginFailed") || "Не удалось войти");
+      }
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        console.error(t("error") + ": ", error.message);
+      } else {
+        console.error(t("error") + ": ", error);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
 
-            <div className={styles.formContainer}>
-                <h1 className={styles.text}>Вход в аккаунт</h1>
-                <form className={styles.form}>
-                    <div className={styles.inputGroup}>
-                        <label htmlFor="username">Электронная почта</label>
-                        <input type="text" id="username" name="username" />
-                    </div>
-                    <div className={styles.inputGroup}>
-                        <label htmlFor="password">Пароль</label>
-                        <input type="password" id="password" name="password" />
-                    </div>
-                    <div className={styles.switchContainer}>
-                        <Switch selected={true} state="enabled" icon={false} />
-                        <h1 className={styles.secondText}>Запомнить меня</h1>
-                    </div>
-                    <Button variant="primary">ВОЙТИ</Button>
-                </form>
-            </div>
+  return (
+    <div className={styles.pageWrapper}>
+      <div className={styles.languageWrapper}>
+        <div className={styles.languageInner}>
+          <LanguageSelector />
         </div>
-    );
+      </div>
+
+      <div className={styles.container}>
+        <div className={styles.imageContainer}>
+          <img src={Illustration} alt="Illustration" />
+        </div>
+
+        <div className={styles.formContainer} ref={formRef}>
+          <h1 className={styles.text}>{t("login")}</h1>
+          <form className={styles.form} onSubmit={handleSubmit}>
+            <div className={styles.inputGroup}>
+              <label htmlFor="username">{t("email")}</label>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+            <div className={styles.inputGroup}>
+              <label htmlFor="password">{t("password")}</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
+            <div className={styles.switchContainer}>
+              <Switch
+                selected={rememberMe}
+                onChange={setRememberMe}
+                icon={false}
+              />
+              <h1 className={styles.secondText}>{t("rememberMe")}</h1>
+            </div>
+            <Button variant="primary" type="submit" disabled={loading}>
+              {loading ? t("loading") : t("submit")}
+            </Button>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default Authorize;
