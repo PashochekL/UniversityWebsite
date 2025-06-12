@@ -7,6 +7,7 @@ import LanguageSelector from "../../components/Language/Language";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import axios from "axios";
+import { useAuthContext } from "../../pages/CheckAuth/useAuthContext";
 
 interface LoginRequest {
   email: string;
@@ -15,6 +16,8 @@ interface LoginRequest {
 }
 
 interface LoginResponse {
+  accessToken: string;
+  refreshToken: string;
   loginSucceeded: boolean;
   message?: string;
 }
@@ -27,10 +30,9 @@ const Authorize = () => {
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
-  
-  const [rememberMe, setRememberMe] = useState<boolean>(() => {
-    return localStorage.getItem("rememberMe") === "true";
-  });
+  const [rememberMe, setRememberMe] = useState<boolean>(() => localStorage.getItem("rememberMe") === "true");
+
+  const { login } = useAuthContext();
 
   useEffect(() => {
     if (rememberMe) {
@@ -61,35 +63,31 @@ const Authorize = () => {
       return;
     }
 
-    const payload: LoginRequest = {
-      email,
-      password,
-      rememberMe,
-    };
+    const payload: LoginRequest = { email, password, rememberMe };
 
     try {
       const response = await axios.post<LoginResponse>(
         "https://lk-stud.api.kreosoft.space/api/Auth/login",
         payload,
         {
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
         }
       );
 
       const data = response.data;
 
       if (data.loginSucceeded) {
+        login(data.accessToken, data.refreshToken);
+
         navigate("/profile");
       } else {
-        throw new Error(data.message || t("loginFailed") || "Не удалось войти");
+        throw new Error(data.message || t("authorize.loginFailed") || "Не удалось войти");
       }
     } catch (error: unknown) {
       if (error instanceof Error) {
-        console.error(t("error") + ": ", error.message);
+        console.error(t("authorize.error") + ": ", error.message);
       } else {
-        console.error(t("error") + ": ", error);
+        console.error(t("authorize.error") + ": ", error);
       }
     } finally {
       setLoading(false);
@@ -110,10 +108,10 @@ const Authorize = () => {
         </div>
 
         <div className={styles.formContainer} ref={formRef}>
-          <h1 className={styles.text}>{t("login")}</h1>
+          <h1 className={styles.text}>{t("authorize.login")}</h1>
           <form className={styles.form} onSubmit={handleSubmit}>
             <div className={styles.inputGroup}>
-              <label htmlFor="username">{t("email")}</label>
+              <label htmlFor="username">{t("authorize.email")}</label>
               <input
                 type="text"
                 id="username"
@@ -123,7 +121,7 @@ const Authorize = () => {
               />
             </div>
             <div className={styles.inputGroup}>
-              <label htmlFor="password">{t("password")}</label>
+              <label htmlFor="password">{t("authorize.password")}</label>
               <input
                 type="password"
                 id="password"
@@ -133,15 +131,11 @@ const Authorize = () => {
               />
             </div>
             <div className={styles.switchContainer}>
-              <Switch
-                selected={rememberMe}
-                onChange={setRememberMe}
-                icon={false}
-              />
-              <h1 className={styles.secondText}>{t("rememberMe")}</h1>
+              <Switch selected={rememberMe} onChange={setRememberMe} icon={false} />
+              <h1 className={styles.secondText}>{t("authorize.rememberMe")}</h1>
             </div>
             <Button variant="primary" type="submit" disabled={loading}>
-              {loading ? t("loading") : t("submit")}
+              {loading ? t("authorize.loading") : t("authorize.submit")}
             </Button>
           </form>
         </div>

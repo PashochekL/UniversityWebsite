@@ -1,7 +1,128 @@
 {
-  "login": "Вход в аккаунт",
-  "email": "Электронная почта",
-  "password": "Пароль",
-  "rememberMe": "Запомнить меня",
-  "submit": "Войти"
+  "authorize": {
+    "login": "Вход в аккаунт",
+    "email": "Электронная почта",
+    "password": "Пароль",
+    "rememberMe": "Запомнить меня",
+    "submit": "Войти"
+  },
+  "profile": {
+    "profile": "Профиль",
+    "personalData": "Личные данные",
+    "gender": "Пол",
+    "birthDate": "Дата рождения",
+    "citizenship": "Гражданство",
+    "snils": "СНИЛС",
+    "email": "Email",
+    "contacts": "Контакты",
+    "phone": "Телефон",
+    "phone2": "Телефон 2",
+    "additionalEmail": "Дополнительный E-mail",
+    "address": "Адрес",
+    "education": "Образование",
+    "work": "Работа",
+    "tabsMissing": "Вкладки отсутствуют",
+
+    "workBlock": {
+      "experience": "Стаж",
+      "commonExperience": "Общий стаж",
+      "pedagogicalExperience": "Педагогический стаж",
+      "currentWorkExperience": "Стаж на текущем месте работы",
+      "employmentType": "Вид занятости",
+      "rate": "Ставка",
+      "workPlace": "Место работы",
+      "postType": "Тип должности",
+      "dateStart": "Дата приема на работу",
+      "dateEnd": "Дата увольнения",
+      "collapse": "Свернуть",
+      "expand": "Развернуть"
+    },
+
+    "educationBlock": {
+      "yearsOfStudy": "Года обучения",
+      "creditBookNumber": "Номер зачётной книги",
+      "educationForm": "Форма обучения",
+      "base": "База",
+      "faculty": "Факультет",
+      "direction": "Направление",
+      "profile": "Профиль",
+      "course": "Курс",
+      "group": "Группа",
+      "studentStatus": "Студент",
+      "graduateStatus": "Выпускник",
+      "collapse": "Свернуть",
+      "expand": "Развернуть"
+    },
+
+    "sidebar": {
+      "profile": "Профиль",
+      "administration": "Администрирование",
+      "certificates": "Справки",
+      "services": "Полезные сервисы",
+      "events": "Мероприятия"
+    }
+  },
+  "usefulservice": {
+    "title": "Полезные сервисы",
+    "breadcrumbHome": "Главная",
+    "breadcrumbCurrent": "Полезные сервисы",
+    "goToSite": "Перейти на сайт",
+    "termsOfDistribution": "Условия предоставления",
+    "loading": "Загрузка...",
+    "error": "Ошибка:"
+  },
+  "certificates": {
+    "title": "Справки",
+    "orderCertificate": "Заказ справки",
+    "breadcrumbHome": "Главная",
+    "breadcrumbCurrent": "Заказ справки",
+    "selectUserType": "Тип пользователя",
+    "tabs": {
+      "student": "Студент",
+      "employee": "Сотрудник"
+    },
+    "loadingStudentData": "Загрузка данных студента...",
+    "studentDataNotFound": "Данные студента не найдены",
+    "selectCertificateType": "Выберите тип справки",
+    "selectCertificateForm": "Выберите вид справки",
+    "educationLevel": "Уровень образования",
+    "status": "Статус",
+    "faculty": "Факультет",
+    "direction": "Направление",
+    "group": "Группа",
+    "select": "Выбрать",
+    "types": {
+      "forPlaceWhereNeeded": "Для предъявления по месту требования",
+      "pensionForKazakhstan": "В пенсионный Казахстан",
+      "forVisa": "Для визы",
+      "forExperience": "Для опыта",
+      "forWorkBookCopy": "Для работы"
+    },
+    "receiveTypes": {
+      "electronic": "Электронная",
+      "paper": "Бумажная"
+    },
+    "orderButton": "ЗАКАЗАТЬ",
+    "position": "Должность",
+    "rate": "Ставка",
+    "workPlace": "Место работы",
+    "postType": "Тип должности",
+    "employmentType": "Вид занятости",
+    "loadingCertificates": "Загрузка справок...",
+    "certificatesNotFound": "Справки не найдены",
+    "downloadError": "Ошибка при скачивании файла",
+    "downloadFailed": "Не удалось скачать файл",
+    "signatureFileNotFound": "Файл подписи не найден",
+    "certificateFileNotFound": "Файл справки не найден",
+    "downloadSignature": "Подпись",
+    "downloadCertificate": "Справку",
+    "ordered": "Заказано",
+    "inWork": "В работе",
+    "finished": "Готово",
+    "created": "Создано",
+    "certificateFrom": "Справка от",
+    "certificateType": "Тип справки",
+    "dateOfForming": "Дата и время формирования справки",
+    "certificateForm": "Вид справки"
+  }
 }

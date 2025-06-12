@@ -1,0 +1,231 @@
+.container {
+  height: 366px;
+  padding: 0 32px 20px 32px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #f9f9f9;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.listWrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding-bottom: 20px;
+}
+
+.buttonsRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.certificateItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  box-sizing: border-box;
+  position: relative;
+  gap: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.createdElectronic {
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 88px !important;
+  gap: 8px;
+}
+
+.downloadButtonsInDetails {
+  margin-top: 8px;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.finishedDoneButtonWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  box-sizing: border-box;
+  margin-bottom: 40px;
+}
+
+.finishedButtonsWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  padding-left: 12px;
+  box-sizing: border-box;
+}
+
+.infoSectionPaper {
+  max-width: calc(100% - 93px - 30px - 10px);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.infoSectionElectronic {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #3a3a3a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: 20px;
+  line-height: 20px;
+  margin-bottom: 4px;
+}
+
+.details {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #666666;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.details div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statusButtonWrapper {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.detailsFinished {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #666666;
+  height: 59px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.detailsRow {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: 17px;
+  line-height: 17px;
+}
+
+@media (max-width: 1000px) {
+  .container {
+    height: 331px;
+    overflow: hidden;
+    padding: 0 20px 20px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .certificateItem {
+    position: relative;
+    min-height: 143px !important;
+    gap: 0;
+  }
+
+  .finishedContainer {
+    display: flex;
+    flex-direction: column;
+    height: 143px;
+    box-sizing: border-box;
+    padding: 8px 0;
+    width: 100%;
+  }
+
+  .detailsFinished {
+    height: auto; /* вместо фиксированной высоты */
+    max-height: 80px; /* ограничение по высоте */
+    overflow: auto;
+  }
+
+  .topRow {
+    display: flex;
+    height: 83px;
+    box-sizing: border-box;
+  }
+
+  .textArea {
+    flex: 1;
+    overflow: hidden;
+    min-height: 83px;
+  }
+
+  .doneButtonArea {
+    margin-top: 20px;
+    width: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .downloadButtonsArea {
+    display: flex;
+    height: 32px;
+    gap: 10px;
+    padding-top: 8px;
+    box-sizing: border-box;
+  }
+
+  .downloadButtonsArea button {
+    flex-grow: 1;
+  }
+
+  .downloadButtonsInDetails {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    gap: 12px;
+    justify-content: stretch;
+    z-index: 1000;
+  }
+
+  .downloadButtonsInDetails button {
+    flex-grow: 1;
+  }
+}

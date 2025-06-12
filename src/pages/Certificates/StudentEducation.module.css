@@ -1,0 +1,319 @@
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+.scrollContainer {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto !important;
+  padding: 0 32px;
+  height: 102px;
+  border-bottom: 1px solid #d9d9d9;
+  overflow-y: hidden;
+}
+
+.card {
+  height: 102px;
+  padding: 20px 8px;
+  background-color: #f9f9f9;
+  border-radius: 8px 8px 0 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+  color: #666666;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+.card:hover {
+  background-color: #e9f0ff;
+}
+
+.selected {
+  border-bottom-color: #375FFF;
+  color: #375FFF;
+}
+
+.institute {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  color: #666666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #666666;
+}
+
+.detailValue {
+  font-weight: 500;
+}
+
+.selected,
+.selected .institute,
+.selected .details,
+.selected .detailValue {
+  color: #375FFF !important;
+}
+
+.block220 {
+  height: 220px;
+  box-sizing: border-box;
+  padding: 20px 32px 20px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.detailsInnerBox {
+  height: 180px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+.detailsRow {
+  height: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid #d9d9d9;
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detailsCol {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.detailsLabel {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #666666;
+  height: 17px;
+  line-height: 17px;
+}
+
+.detailsValue {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #3a3a3a;
+  height: 19px;
+  line-height: 19px;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.block144 {
+  height: 144px;
+  box-sizing: border-box;
+  padding: 24px 32px;
+  background-color: #F9F9F9;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orderCertificateWrapper {
+  height: 96px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.orderCertificateTitle {
+  height: 24px;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  color: #3A3A3A;
+  line-height: 24px;
+}
+
+.orderCertificateForm {
+  height: 56px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+}
+
+.orderCertificateSelectTypeWrapper {
+  width: 30%;
+}
+
+.orderCertificateSelectKindWrapper {
+  flex-grow: 1;
+  flex-shrink: 1;
+  position: relative;
+  width: 14%;
+}
+
+.customSelectWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  border-radius: 8px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  gap: 8px;
+  background: #fff;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.customSelectWrapper select {
+  flex: 1;
+  height: 40px;
+  border: none;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  color: #666666;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-left: 8px;
+  outline: none;
+  border-radius: 0 !important;
+  padding-right: 40px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.customSelectWrapper select option {
+  color: #666666;
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.selectIcon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.selectIcon img {
+  width: 14px;
+  height: 7px;
+}
+
+.orderCertificateButton {
+  height: 56px;
+  border-radius: 8px;
+  background-color: #375FFF;
+  color: #FFFFFF;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: background-color 0.3s ease;
+  flex-shrink: 1;
+  flex-grow: 1;
+  width: 4%;
+}
+
+.orderCertificateButton:hover {
+  background-color: #2c4ecc;
+}
+
+@media (max-width: 1000px) {
+  .block144 {
+    height: 281px;
+    padding: 24px 20px 24px 20px;
+    border-radius: 8px;
+  }
+
+  .orderCertificateWrapper {
+    height: 233px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0;
+  }
+
+  .orderCertificateTitle {
+    height: 24px;
+    line-height: 24px;
+    margin: 0;
+  }
+
+  .orderCertificateForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: calc(233px - 24px);
+  }
+
+  .orderCertificateSelectTypeWrapper,
+  .orderCertificateSelectKindWrapper {
+    width: 100% !important;
+    height: 56px;
+    box-sizing: border-box;
+  }
+
+  .orderCertificateButton {
+    width: 100% !important;
+    height: 49px;
+    box-sizing: border-box;
+  }
+
+  .block220 {
+    padding: 20px 20px;
+  }
+
+  .scrollContainer {
+    padding: 0 20px;
+  }
+
+  .detailsRow {
+    height: 44px;
+  }
+
+  .detailsInnerBox {
+    gap: 18px;
+  }
+}

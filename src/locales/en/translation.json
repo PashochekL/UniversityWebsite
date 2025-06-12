@@ -1,7 +1,128 @@
 {
-  "login": "Login to account",
-  "email": "Email",
-  "password": "Password",
-  "rememberMe": "Remember me",
-  "submit": "Submit"
+  "authorize": {
+    "login": "Login to account",
+    "email": "Email",
+    "password": "Password",
+    "rememberMe": "Remember me",
+    "submit": "Submit"
+  },
+  "profile": {
+    "profile": "Profile",
+    "personalData": "Personal Data",
+    "gender": "Gender",
+    "birthDate": "Birth Date",
+    "citizenship": "Citizenship",
+    "snils": "SNILS",
+    "email": "Email",
+    "contacts": "Contacts",
+    "phone": "Phone",
+    "phone2": "Phone 2",
+    "additionalEmail": "Additional Email",
+    "address": "Address",
+    "education": "Education",
+    "work": "Work",
+    "tabsMissing": "Tabs are missing",
+
+    "workBlock": {
+      "experience": "Experience",
+      "commonExperience": "Common experience",
+      "pedagogicalExperience": "Pedagogical experience",
+      "currentWorkExperience": "Experience at current workplace",
+      "employmentType": "Employment type",
+      "rate": "Rate",
+      "workPlace": "Workplace",
+      "postType": "Post type",
+      "dateStart": "Employment start date",
+      "dateEnd": "Employment end date",
+      "collapse": "Collapse",
+      "expand": "Expand"
+    },
+
+    "educationBlock": {
+      "yearsOfStudy": "Years of Study",
+      "creditBookNumber": "Credit Book Number",
+      "educationForm": "Education Form",
+      "base": "Base",
+      "faculty": "Faculty",
+      "direction": "Direction",
+      "profile": "Profile",
+      "course": "Course",
+      "group": "Group",
+      "studentStatus": "Student",
+      "graduateStatus": "Graduate",
+      "collapse": "Collapse",
+      "expand": "Expand"
+    },
+
+    "sidebar": {
+      "profile": "Profile",
+      "administration": "Administration",
+      "certificates": "Certificates",
+      "services": "Useful Services",
+      "events": "Events"
+    }
+  },
+  "usefulservice": {
+    "title": "Useful Services",
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "Useful Services",
+    "goToSite": "Go to site",
+    "termsOfDistribution": "Terms of distribution",
+    "loading": "Loading...",
+    "error": "Error:"
+  },
+  "certificates": {
+    "title": "Certificates",
+    "orderCertificate": "Order certificate",
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "Order certificate",
+    "selectUserType": "User type",
+    "tabs": {
+      "student": "Student",
+      "employee": "Employee"
+    },
+    "loadingStudentData": "Loading student data...",
+    "studentDataNotFound": "Student data not found",
+    "selectCertificateType": "Select certificate type",
+    "selectCertificateForm": "Select certificate form",
+    "educationLevel": "Education level",
+    "status": "Status",
+    "faculty": "Faculty",
+    "direction": "Direction",
+    "group": "Group",
+    "select": "Select",
+    "types": {
+      "forPlaceWhereNeeded": "For place where needed",
+      "pensionForKazakhstan": "Pension for Kazakhstan",
+      "forVisa": "For Visa",
+      "forExperience": "For Experience",
+      "forWorkBookCopy": "For Work BookCopy"
+    },
+    "receiveTypes": {
+      "electronic": "Electronic",
+      "paper": "Paper"
+    },
+    "orderButton": "ORDER",
+    "position": "Position",
+    "rate": "Rate",
+    "workPlace": "Place of work",
+    "postType": "Position type",
+    "employmentType": "Employment type",
+    "loadingCertificates": "Loading certificates...",
+    "certificatesNotFound": "Certificates not found",
+    "downloadError": "Error downloading file",
+    "downloadFailed": "Failed to download file",
+    "signatureFileNotFound": "Signature file not found",
+    "certificateFileNotFound": "Certificate file not found",
+    "downloadSignature": "Signature",
+    "downloadCertificate": "Certificate",
+    "ordered": "Ordered",
+    "inWork": "In work",
+    "finished": "Done",
+    "created": "Created",
+    "certificateFrom": "Certificate from",
+    "certificateType": "Certificate type",
+    "dateOfForming": "Date and time of certificate formation",
+    "certificateForm": "Certificate form"
+  }
 }

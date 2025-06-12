@@ -1,0 +1,78 @@
+.container {
+    position: absolute;
+    top: -32px;
+    left: 107px;
+    display: inline-block;
+    align-content: center;
+    height: 95px;
+    z-index: 20;
+    gap: 8px;
+}
+  
+.menu {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    align-content: center;
+    font-weight: 400;
+    width: 240px;
+    height: 56px;
+    color: rgba(58, 58, 58, 1);
+    font-size: 16px;
+    background: #F9F9F9;
+    border-radius: 8px;
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+    z-index: 30;
+}
+
+.imgContainer {
+    width: 100%;
+    display: flex;
+}
+
+.avatar {
+    position: relative;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: position 0.2s;
+}
+
+.logoutButton {
+    width: 100%;
+    height: 100%;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    text-align: center;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.menu:hover {
+    background: rgb(240, 242, 255);
+}
+
+.menuContainer {
+    width: 240px;
+    height: 56px;
+    margin-top: 8px;
+} 
+  
+.logoutButton:hover {
+    background: #e63939;
+}
+  
+.up {
+    display: none;
+}
+
+.down {
+    display: flex;
+}

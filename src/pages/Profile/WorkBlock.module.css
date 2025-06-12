@@ -1,0 +1,100 @@
+.container {
+  width: 943px;
+  background: #fff;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  font-family: "Raleway";
+  font-weight: 500;
+  font-size: 16px;
+  color: #3a3a3a;
+}
+
+.entry {
+  margin-bottom: 24px;
+}
+
+.entry:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.entry .content > .row:last-child,
+.entry .content > .rowSingle:last-child {
+  border-bottom: none;
+}
+
+.header {
+  height: 24px;
+  width: 943px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+  font-size: 16px;
+  color: #3a3a3a;
+  gap: 16px;
+  position: relative;
+}
+
+.headerLeft {
+  flex-shrink: 0;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.arrow {
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+}
+
+.content {
+  width: 943px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  gap: 4px;
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+  height: 44px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 4px;
+}
+
+.col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rowSingle {
+  height: 44px;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+.label {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 17px;
+  color: #3a3a3a;
+  margin-bottom: 2px;
+}
+
+.value {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 19px;
+  color: #000000;
+}

@@ -1,0 +1,52 @@
+.downloadButton {
+  width: 106px;
+  height: 32px;
+  padding: 6px 8px;
+  border: 1px solid #375FFF;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-sizing: border-box;
+  border-radius: 8px;
+}
+
+.iconWrapper {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconWrapper img {
+  width: 16px;
+  height: 16px;
+}
+
+.textWrapper {
+  width: 58px;
+  height: 20px;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #375FFF;
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+
+.filled {
+  background-color: #375FFF;
+  border-color: #375FFF;
+}
+
+.filled .textWrapper {
+  color: #F9F9F9;
+}
+
+.filled .iconWrapper img {
+  width: 16px;
+  height: 16px;
+}

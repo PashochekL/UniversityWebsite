@@ -1,0 +1,55 @@
+.pageSelector {
+  width: 273px;
+  height: 31px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 0 auto;
+}
+
+.pages {
+  width: 163px;
+  height: 11px;
+  display: flex;
+  justify-content: space-between; /* растягивает цифры на всю ширину */
+  align-items: center;
+  gap: 16px; /* убрал gap, чтобы не мешал равномерному распределению */
+}
+
+.pageButton {
+  background: none;
+  border: none;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  color: #3A3A3A;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  line-height: 24px;
+  vertical-align: middle;
+  text-align: center; /* чтобы текст был по центру каждой кнопки */
+}
+
+.pageButton.active {
+  color: #861F41;
+  font-weight: 400; /* если нужно, можно усилить */
+}
+
+.arrowButton {
+  width: 31px;
+  height: 31px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrowButton:disabled {
+  opacity: 0.3;
+  cursor: default;
+}

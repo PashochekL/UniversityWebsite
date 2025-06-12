@@ -1,0 +1,141 @@
+.container {
+  display: flex;
+  background-color: #EFEFEF;
+  min-height: 100vh;
+  position: relative;
+  margin: 0 auto;
+  overflow-x: hidden;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.sidebarWrapper {
+  position: fixed;
+  left: 0;
+  width: 280px;
+  height: 916px;
+  z-index: 100;
+  background-color: #EFEFEF;
+  transition: transform 0.3s ease;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden {
+  transform: translateX(-150%);
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.open {
+  transform: translateX(0);
+  box-shadow: 3px 0 12px rgba(0,0,0,0.15);
+  pointer-events: auto;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 80px;
+  width: 100%;
+  background: #F0F0F0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 215px 0 100px;
+  box-sizing: border-box;
+  z-index: 40;
+  gap: 16px;
+}
+
+.menuButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  height: 40px;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: static;
+  margin: 0;
+  z-index: 50;
+}
+
+.languageSelectorWrapper {
+  margin-top: 83px;
+  position: relative;
+}
+
+.languageSelectorWrapper .dropdownContent_pmz79_93 {
+  right: 50px !important;
+}
+
+.titleBreadcrumbsWrapper {
+  position: fixed;
+  top: 104px;
+  left: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 20;
+  width: 1000px;
+}
+
+.title {
+  margin: 0;
+  font-size: 40px;
+  line-height: 40px;
+  font-weight: 500;
+  font-family: 'Raleway', sans-serif;
+  color: #3A3A3A;
+}
+
+.breadcrumbs {
+  font-family: 'Raleway', sans-serif;
+  font-size: 14px;
+  line-height: 120%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #3A3A3A;
+}
+
+.breadcrumbsHome {
+  font-weight: 500;
+  color: #3A3A3A;
+}
+
+.breadcrumbsCurrent {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+  color: #375FFF;
+}
+
+.mainContent {
+  position: fixed;
+  top: 216px;
+  left: 100px;
+  width: 1069px;
+  background-color: #EFEFEF;
+  box-sizing: border-box;
+  padding-bottom: 20px;
+  gap: 20px;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 1385px) {
+  .container {
+    justify-content: center;
+  }
+  .mainContent {
+    left: auto !important; /* отменяем left */
+    margin: 0 auto;
+    width: 1200px; /* фиксированная ширина или подстраивай по контенту */
+  }
+}

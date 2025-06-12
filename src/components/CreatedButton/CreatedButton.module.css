@@ -1,0 +1,28 @@
+.createdButton {
+  width: 91px;
+  height: 30px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: none;
+  background-color: #9C9C9C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.textWrapper {
+  width: 67px;
+  height: 20px;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  color: #F9F9F9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
