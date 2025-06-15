@@ -6,7 +6,11 @@ import English from "../../assets/EnglishFlag.svg";
 import Vector from "../../assets/Vector.svg";
 import VectorReverse from "../../assets/VectorReverse.svg";
 
-const LanguageSelector = () => {
+type LanguageSelectorProps = {
+  iconsOnly?: boolean;
+};
+
+const LanguageSelector: React.FC<LanguageSelectorProps> = ({ iconsOnly = false }) => {
   const { i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -28,8 +32,13 @@ const LanguageSelector = () => {
 
   return (
     <div className={Language.languageDropdown}>
-      <button className={Language.dropbtn} onClick={toggleDropdown}>
-        <span className={Language.languageText}>{currentLanguageObj.label}</span>
+      <button
+        className={`${Language.dropbtn} ${iconsOnly ? Language.iconsOnly : ""}`}
+        onClick={toggleDropdown}
+      >
+        {!iconsOnly && (
+          <span className={Language.languageText}>{currentLanguageObj.label}</span>
+        )}
         <img
           src={currentLanguageObj.flag}
           alt={`${currentLanguageObj.label} Flag`}
@@ -46,18 +55,26 @@ const LanguageSelector = () => {
       </button>
 
       {isOpen && (
-        <div className={Language.dropdownContent}>
+        <div
+          className={`${Language.dropdownContent} ${
+            iconsOnly ? Language.iconsOnly : ""
+          }`}
+        >
           {languages.map(({ code, label, flag }, index) => (
             <React.Fragment key={code}>
               <div
-                className={Language.item}
+                className={`${Language.item} ${iconsOnly ? Language.iconsOnly : ""}`}
                 onClick={() => changeLanguage(code)}
                 style={{ cursor: "pointer" }}
               >
-                <span className={Language.languageText}>{label}</span>
+                {!iconsOnly && (
+                  <span className={Language.languageText}>{label}</span>
+                )}
                 <img src={flag} alt={`${label} Flag`} width="34" height="20" />
               </div>
-              {index < languages.length - 1 && <hr />}
+              {index < languages.length - 1 && (
+                <hr className={iconsOnly ? Language.iconsOnly : ""} />
+              )}
             </React.Fragment>
           ))}
         </div>

@@ -55,6 +55,7 @@
     },
 
     "sidebar": {
+      "logout" : "Logout",
       "profile": "Profile",
       "administration": "Administration",
       "certificates": "Certificates",
@@ -124,5 +125,19 @@
     "certificateType": "Certificate type",
     "dateOfForming": "Date and time of certificate formation",
     "certificateForm": "Certificate form"
+  },
+  "events": {
+    "title": "Events",
+    "breadcrumbHome": "Home",
+    "search": "Search",
+    "nameLabel": "Event Name",
+    "dateLabelForm": "Event Date",
+    "dateLabel": "Event Date",
+    "searchButton": "Find",
+    "datePlaceholder": "DD.MM.YY",
+    "notFound": "Events not found",
+    "format": "Event Format",
+    "dates": "Event Date(s)",
+    "login": "Log in"
   }
 }

@@ -1,0 +1,120 @@
+.appContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.sidebarOverlay {
+  cursor: pointer;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.3);
+  display: flex;
+}
+.sidebarWrapper {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1000;
+}
+.content {
+  position: absolute;
+  padding-top: 43px;
+  padding-left: 20px;
+  padding-right: 20px;
+  box-sizing: border-box;
+  transition: margin-left 0.3s ease, width 0.3s ease;
+}
+.title {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 40px;
+  color: #3a3a3a;
+  width: 265px;
+  height: 28px;
+  line-height: 28px;
+  margin: 0;
+  text-align: left;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 65px;
+  margin-bottom: 24px;
+  position: relative;
+}
+.breadcrumb {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #375fff;
+  width: 55px;
+  height: 17px;
+  margin-bottom: 40px;
+}
+.breadcrumbMobile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 67px;
+  margin-bottom: 32px;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  top: -10px;
+}
+.eventsTitleMobile {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 37px;
+  color: #3a3a3a;
+  height: 28px;
+  margin-bottom: 0;
+}
+.breadcrumbLinkMobile {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #375fff;
+  margin-top: 0;
+  line-height: 1.2;
+  height: 17px;
+}
+@media (max-width: 1200px) {
+  .header {
+    height: 61px;
+    min-height: 61px;
+    margin-bottom: 16px;
+    gap: 8px;
+    top: -10px;
+  }
+  .title {
+    display: none;
+  }
+  .breadcrumb {
+    display: none;
+  }
+  .breadcrumbMobile {
+    display: flex;
+  }
+}
+@media (min-width: 1200px) {
+  .breadcrumbMobile {
+    display: none;
+  }
+}
+.rightContainer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.loginBtn {
+  margin-right: 0;
+}
+.menuButton {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}

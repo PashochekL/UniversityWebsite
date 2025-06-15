@@ -30,7 +30,7 @@ const AvatarMenu = ({ avatarUrl, onLogout, className }: AvatarMenuProps) => {
     <div className={className} ref={dropdownRef}>
       <div className={styles.imgContainer}>
         <img
-          src={avatarUrl || "/src/assets/default-avatar.png"}
+          src={avatarUrl || "/assets/default-avatar.png"}
           alt="User Avatar"
           className={styles.avatar}
           onClick={toggleMenu}
@@ -41,7 +41,7 @@ const AvatarMenu = ({ avatarUrl, onLogout, className }: AvatarMenuProps) => {
       {isOpen && (
         <div className={styles.menuContainer}>
           <button className={styles.menu} onClick={onLogout}>
-            <span>{t("layout.sidebar.logout")}</span>
+            <span>{t("profile.sidebar.logout")}</span>
             <img src={LogoutIcon} alt="Logout" />
           </button>
         </div>

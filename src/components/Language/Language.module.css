@@ -3,7 +3,7 @@
   height: 140PX;
   z-index: 10;
   display: flex;
-  justify-content: center;
+  justify-content: end;
 }
 
 .dropbtn {
@@ -22,6 +22,43 @@
   box-sizing: border-box;
   padding: 0px 3px;
   background-color: #EFEFEF;
+}
+
+.hideText {
+  display: none;
+}
+
+.hideTextInDropdown {
+  display: none;
+}
+
+.dropbtn.iconsOnly {
+  width: 42px;
+  justify-content: center;
+  padding: 0;
+  position: relative;
+  top: 40px;
+}
+
+.dropdownContent.iconsOnly {
+  width: 42px;
+  padding: 4px 0;
+}
+
+.item.iconsOnly {
+  position: relative;
+  padding: 0;
+  margin: 0;
+  left: 4px;
+}
+
+.item.iconsOnly span {
+  display: none;
+}
+
+hr.iconsOnly {
+  width: 34px;
+  margin: 6px auto;
 }
 
 .dropbtn span {

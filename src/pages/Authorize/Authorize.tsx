@@ -79,7 +79,7 @@ const Authorize = () => {
       if (data.loginSucceeded) {
         login(data.accessToken, data.refreshToken);
 
-        navigate("/profile");
+        navigate("/events");
       } else {
         throw new Error(data.message || t("authorize.loginFailed") || "Не удалось войти");
       }

@@ -55,6 +55,7 @@
     },
 
     "sidebar": {
+      "logout" : "Выход",
       "profile": "Профиль",
       "administration": "Администрирование",
       "certificates": "Справки",
@@ -124,5 +125,19 @@
     "certificateType": "Тип справки",
     "dateOfForming": "Дата и время формирования справки",
     "certificateForm": "Вид справки"
+  },
+  "events": {
+    "title": "Мероприятия",
+    "breadcrumbHome": "Главная",
+    "search": "Поиск",
+    "nameLabel": "Название мероприятия",
+    "dateLabelForm": "Дата проведения мероприятия",
+    "dateLabel": "Дата проведения",
+    "searchButton": "Найти",
+    "datePlaceholder": "ДД.ММ.ГГ",
+    "notFound": "Мероприятия не найдены",
+    "format": "Формат мероприятия",
+    "dates": "Дата(ы) проведения",
+    "login": "Войти"
   }
 }

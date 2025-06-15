@@ -1,0 +1,329 @@
+.appContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.sidebarOverlay {
+  cursor: pointer;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.3);
+  display: flex;
+}
+
+.sidebarWrapper {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1000;
+}
+
+.content {
+  position: absolute;
+  padding-top: 43px;
+  padding-left: 20px;
+  padding-right: 20px;
+  box-sizing: border-box;
+  transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+.title {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 40px;
+  color: #3a3a3a;
+  width: 265px;
+  height: 28px;
+  line-height: 28px;
+  margin: 0;
+  text-align: left;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 65px;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.breadcrumb {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #375fff;
+  width: 55px;
+  height: 17px;
+  margin-bottom: 40px;
+}
+
+.breadcrumbMobile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 67px;
+  margin-bottom: 32px;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  top: -10px;
+}
+
+.eventsTitleMobile {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 37px;
+  color: #3a3a3a;
+  height: 28px;
+  margin-bottom: 0;
+}
+
+.breadcrumbLinkMobile {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #375fff;
+  margin-top: 0;
+  line-height: 1.2;
+  height: 17px;
+}
+
+@media (max-width: 1200px) {
+  .header {
+    height: 61px;
+    min-height: 61px;
+    margin-bottom: 16px;
+    gap: 8px;
+    top: -10px;
+  }
+  .title {
+    display: none;
+  }
+  .breadcrumb {
+    display: none;
+  }
+  .breadcrumbMobile {
+    display: flex;
+  }
+}
+@media (min-width: 1200px) {
+  .breadcrumbMobile {
+    display: none;
+  }
+}
+
+.rightContainer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.loginBtn {
+  margin-right: 0;
+}
+
+.outerContainer {
+  width: 100%;
+  height: 1007px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.muiDateField {
+  width: 351px;
+  border-radius: 12px;
+  height: 48px;
+}
+
+.innerArea {
+  height: 200px;
+  width: 100%;
+  background-color: #F9F9F9;
+  border-radius: 8px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.searchLabel {
+  width: 60px;
+  height: 24px;
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  color: #3a3a3a;
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  gap: 8px;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.searchInputWrapper {
+  flex: 1;
+  position: relative;
+  height: 48px;
+  border: 1px solid rgba(58, 58, 58, 0.5);
+  border-radius: 8px;
+  padding: 8px 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.searchInputLabel {
+  height: 17px;
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #9d9d9d;
+  padding-left: 4px;
+  padding-right: 4px;
+  background-color: #f9f9f9;
+  position: absolute;
+  top: -9px;
+  left: 16px;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 27px;
+  border: none;
+  font-family: "Raleway", sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+  color: #3a3a3a;
+  outline: none;
+  padding: 0;
+  background: transparent;
+  margin-bottom: 0;
+}
+
+.datePickerWrapper {
+  width: 351px;
+  height: 48px;
+}
+
+.muiDateField input {
+  border-radius: 12px !important;
+}
+
+.muiDateField .MuiOutlinedInput-root {
+  border-radius: 12px !important;
+}
+
+.muiDateField label {
+  font-family: "Raleway", sans-serif;
+  font-size: 14px;
+}
+
+.muiDateField .MuiOutlinedInput-input {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #3a3a3a;
+  padding: 12px 14px;
+}
+
+.addDateIcon {
+  cursor: pointer;
+  user-select: none;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+
+.menuButton {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.cardsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 736px;
+}
+
+@media (max-width: 1250px) {
+  .outerContainer {
+    height: 1122px;
+  }
+
+  .cardsContainer {
+    height: 841px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .outerContainer {
+    height: 1478px;
+  }
+  .cardsContainer {
+    height: 1200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .outerContainer {
+    height: 1587px;
+  }
+  .cardsContainer {
+    height: 2618px;
+  }
+  .datePickerWrapper {
+    width: 100%;
+  }
+}
+
+@media (max-width: 580px) {
+  .innerArea {
+    height: 236px;
+    padding: 14px 32px 24px 32px;
+  }
+  .searchRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    height: auto;
+    width: 100%;
+  }
+  .searchInputWrapper {
+    width: 100%;
+  }
+  .searchInput {
+    width: 100%;
+  }
+  .searchButtonText {
+    width: 100%;
+  }
+  .searchRow button {
+    width: 100%;
+    height: 40px;
+  }
+  .datePickerWrapper {
+    width: 100%;
+  }
+}
+
+@media (max-width: 385px) {
+  .searchInputLabel {
+    font-size: 12px;
+  }
+}
