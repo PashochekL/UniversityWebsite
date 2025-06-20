@@ -129,6 +129,7 @@
   "events": {
     "title": "Мероприятия",
     "breadcrumbHome": "Главная",
+    "breadcrumbTitle": "Название мероприятия",
     "search": "Поиск",
     "nameLabel": "Название мероприятия",
     "dateLabelForm": "Дата проведения мероприятия",
@@ -138,6 +139,13 @@
     "notFound": "Мероприятия не найдены",
     "format": "Формат мероприятия",
     "dates": "Дата(ы) проведения",
-    "login": "Войти"
+    "login": "Войти",
+    "participate": "Буду участвовать",
+    "registrationEndDate": "Дата окончания регистрации",
+    "formatOnline": "Онлайн",
+    "formatOffline": "Офлайн",
+    "link": "Ссылка",
+    "description": "Описание",
+    "address": "Адрес"
   }
 }

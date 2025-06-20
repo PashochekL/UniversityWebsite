@@ -33,7 +33,13 @@ const MySidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
     sessionStorage.clear();
     
     logout && logout();
-    navigate("/events");
+    
+    const isEvents = location.pathname === "/events";
+    const isEventId = /^\/events\/[^/]+$/.test(location.pathname);
+
+    if (!(isEvents || isEventId)) {
+      navigate("/events");
+    }
   };
 
   if (!isAuthenticated) return null;

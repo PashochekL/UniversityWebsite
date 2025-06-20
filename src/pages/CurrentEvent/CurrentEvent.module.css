@@ -1,120 +1,473 @@
 .appContainer {
-  position: relative;
-  width: 100%;
-  height: 100%;
+  display: flex;
+  min-height: 100vh;
+  background: #EFEFEF;
 }
+
 .sidebarOverlay {
-  cursor: pointer;
   position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  z-index: 1000;
-  background-color: rgba(0, 0, 0, 0.3);
+  inset: 0;
+  z-index: 3000;
+  background: rgba(20, 19, 37, 0.5);
   display: flex;
 }
+
+.sidebarMobile {
+  min-width: 94px;
+  background: #F9F9F9;
+  height: 100vh;
+  z-index: 3000;
+}
+
 .sidebarWrapper {
   position: fixed;
   top: 16px;
   left: 16px;
   z-index: 1000;
 }
+
 .content {
-  position: absolute;
-  padding-top: 43px;
+  transition: margin 0.3s;
+  padding: 0;
   padding-left: 20px;
   padding-right: 20px;
-  box-sizing: border-box;
-  transition: margin-left 0.3s ease, width 0.3s ease;
-}
-.title {
-  font-family: "Raleway", sans-serif;
-  font-weight: 500;
-  font-size: 40px;
-  color: #3a3a3a;
-  width: 265px;
-  height: 28px;
-  line-height: 28px;
-  margin: 0;
-  text-align: left;
-}
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 65px;
-  margin-bottom: 24px;
-  position: relative;
-}
-.breadcrumb {
-  font-family: "Raleway", sans-serif;
-  font-weight: 500;
-  font-size: 14px;
-  color: #375fff;
-  width: 55px;
-  height: 17px;
-  margin-bottom: 40px;
-}
-.breadcrumbMobile {
+  position: absolute;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  height: 67px;
-  margin-bottom: 32px;
-  justify-content: space-between;
-  gap: 16px;
-  position: relative;
-  top: -10px;
+  padding-top: 43px;
 }
-.eventsTitleMobile {
-  font-family: "Raleway", sans-serif;
-  font-weight: 500;
-  font-size: 37px;
-  color: #3a3a3a;
-  height: 28px;
-  margin-bottom: 0;
-}
-.breadcrumbLinkMobile {
-  font-family: "Raleway", sans-serif;
-  font-weight: 500;
-  font-size: 14px;
-  color: #375fff;
-  margin-top: 0;
-  line-height: 1.2;
-  height: 17px;
-}
-@media (max-width: 1200px) {
-  .header {
-    height: 61px;
-    min-height: 61px;
-    margin-bottom: 16px;
-    gap: 8px;
-    top: -10px;
-  }
-  .title {
-    display: none;
-  }
-  .breadcrumb {
-    display: none;
-  }
-  .breadcrumbMobile {
-    display: flex;
-  }
-}
-@media (min-width: 1200px) {
-  .breadcrumbMobile {
-    display: none;
-  }
-}
-.rightContainer {
+
+.header {
   display: flex;
   align-items: center;
-  gap: 16px;
+  justify-content: space-between;
+  max-height: 65px;
+  background: transparent;
+  width: 100%;
+  margin-bottom: 24px;
 }
-.loginBtn {
-  margin-right: 0;
-}
+
 .menuButton {
   background: none;
   border: none;
-  font-size: 24px;
   cursor: pointer;
+  margin-right: 12px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.title {
+  font-size: 40px;
+  font-weight: 500;
+  color: #18191f;
+  margin: 0;
+  height: 28px;
+  line-height: 28px;
+}
+
+.breadcrumbTitle {
+  color: #3260e6;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+.breadcrumbTitle:hover {
+  color: #16318d;
+}
+
+.breadcrumbHomeLink {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.breadcrumbHomeLink:hover {
+  color: #16318d;
+}
+
+.eventTitleArea {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.eventTitleText {
+  font-family: 'Raleway', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 32px;
+  color: #3A3A3A;
+  flex: 1 1 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.participateBtn {
+  margin-left: 32px !important;
+  height: 44px;
+  white-space: nowrap;
+  font-size: 18px;
+  transition: all 0.2s;
+}
+
+.participateBtnRegistered {
+  background: #fff !important;
+  border: 2px solid #204CFF !important;
+  color: #204CFF !important;
+  font-family: 'Raleway', Arial, sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 16px !important;
+  box-shadow: none !important;
+  cursor: default !important;
+  pointer-events: none;
+}
+
+.rightContainer {
+  display: flex;
+  align-items: center;
+}
+
+.loginBtn {
+  font-size: 16px;
+  font-weight: 600;
+  background: #3260e6;
+  color: #fff;
+  border-radius: 12px;
+  padding: 9px 22px;
+  margin-right: 14px;
+}
+
+.breadcrumb {
+  margin: 0 0 24px 0;
+  font-size: 14px;
+  color: #6a6e83;
+}
+
+.breadcrumbMobile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 16px 0;
+}
+
+.eventsTitleMobile {
+  font-size: 24px;
+  font-weight: 700;
+  color: #18191f;
+}
+
+.breadcrumbLinkMobile {
+  font-size: 14px;
+  color: #6a6e83;
+}
+
+.outerContainer {
+  background: #F9F9F9;
+  border-radius: 24px;
+  padding: 28px 32px;
+  box-shadow: 0 4px 28px 0 rgba(0, 17, 51, 0.08);
+  border-radius: 8px;
+}
+
+.eventMainArea {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sectionDivider {
+  width: 100%;
+  height: 1px;
+  background: #DFDFDF;
+  margin-bottom: 12px;
+  border: none;
+}
+
+.descriptionBlock {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+  padding: 0;
+}
+
+.descriptionHeader {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.descriptionTitle {
+  font-family: 'Raleway', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: #3A3A3A;
+}
+
+.descriptionVector {
+  height: 16px;
+  width: 16px;
+}
+
+.descriptionText {
+  color: #3A3A3A;
+  font-family: 'Raleway', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-y: auto;
+  word-break: break-word;
+  padding-right: 4px;
+}
+
+.eventImage {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #eaeaea;
+  user-select: none;
+  pointer-events: none;
+  margin-top: 12px;
+}
+
+.eventRegBlock {
+  display: flex;
+  flex-direction: column;
+  height: 44px;
+  margin-bottom: 12px;
+  justify-content: flex-start;
+}
+
+.eventRegLabel {
+  font-family: 'Raleway', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #666666;
+  height: 17px;
+}
+
+.eventRegValue {
+  font-family: 'Raleway', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #3A3A3A;
+  height: 19px;
+  margin-top: 2px;
+}
+
+.eventInfoBlock {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  height: 44px;
+  margin-bottom: 12px;
+}
+
+.eventInfoCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.eventDateLabel, .eventFormatLabel {
+  font-family: 'Raleway', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #666666;
+  height: 17px;
+}
+
+.eventDateValue, .eventFormatValue {
+  font-family: 'Raleway', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #3A3A3A;
+  height: 19px;
+  margin-top: 2px;
+}
+
+.eventAddressMapBlock {
+  display: flex;
+  gap: 12px;
+  height: 200px;
+  margin-top: 12px;
+}
+
+.eventAddressCol {
+  width: 50%;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  height: 200px;
+  background: transparent;
+}
+
+.eventAddressBlock {
+  border-radius: 8px;
+  height: 44px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.eventAddressLabel {
+  font-family: 'Raleway', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #666666;
+  height: 17px;
+  line-height: 17px;
+}
+
+.eventAddressValue {
+  font-family: 'Raleway', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #3A3A3A;
+  height: 19px;
+  line-height: 19px;
+  display: flex;
+  align-items: center;
+}
+
+.eventMapCol {
+  width: 50%;
+  min-width: 0;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.leafletMap {
+  height: 200px !important;
+  width: 100% !important;
+  border-radius: 8px !important;
+}
+
+@media (max-width: 1200px) {
+  .eventsTitleMobile {
+  font-size: 40px;
+  font-weight: 500;
+  color: #18191f;
+  }
+  .outerContainer {
+    margin-top: 16px;
+  }
+  .content {
+    padding-left: 10px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .breadcrumbMobile {
+    margin: 0 0 32px 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  .breadcrumbMobile {
+    margin: 0 0 48px 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .outerContainer {
+    padding: 18px;
+  }
+  .title {
+    font-size: 24px;
+  }
+  .eventImage {
+    height: 180px;
+  }
+  .eventInfoBlock {
+    gap: 12px;
+  }
+  .eventAddressMapBlock {
+    flex-direction: column;
+    height: auto;
+  }
+  .eventAddressCol,
+  .eventMapCol {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 12px;
+  }
+  .eventAddressCol {
+    height: 44px;
+    min-height: 44px;
+  }
+  .eventMapCol {
+    height: 200px;
+    min-height: 200px;
+    margin-bottom: 0;
+  }
+  .loginBtn {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .breadcrumbMobile {
+    margin: 0 0 56px 0;
+  }
+}
+
+@media (max-width: 700px) {
+ .eventTitleArea {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    display: block !important;
+    margin-bottom: 0;
+  }
+  .eventTitleText {
+    width: 100% !important;
+    text-align: left !important;
+    margin-bottom: 12px !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .participateBtn {
+    margin-left: 0 !important;
+  }
+  .breadcrumbMobile {
+    margin: 0 0 40px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 16px 0 10px 0;
+  }
+  .outerContainer {
+    padding: 6px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+  }
+  .eventMainArea {
+    gap: 10px;
+  }
+  .eventImage {
+    height: 120px;
+  }
+  .eventInfoBlock {
+    flex-direction: column;
+    gap: 12px;
+    height: auto;
+  }
+  .loginBtn {
+    font-weight: 100;
+  }
 }

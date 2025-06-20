@@ -1,33 +1,61 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import MySidebar from "../../components/Sidebar/sidebar";
 import LanguageSelector from "../../components/Language/Language";
 import styles from "./CurrentEvent.module.css";
 import { useTranslation } from "react-i18next";
 import Button from "../../components/Button/Button";
 import api from "../../token/refresh";
+import { useAuthContext } from "../../pages/CheckAuth/useAuthContext";
+import MenuMini from "../../assets/MenuMini.svg";
+import Vector from "../../assets/Vector.svg";
+import VectorReverse from "../../assets/VectorReverse.svg";
+import ExternalRegistrationModal from "./ExternalRegistrationModal";
+import { MapContainer, TileLayer, Marker } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import L from "leaflet";
+import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
+import markerIcon from "leaflet/dist/images/marker-icon.png";
+import markerShadow from "leaflet/dist/images/marker-shadow.png";
+delete L.Icon.Default.prototype._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: markerIcon2x,
+  iconUrl: markerIcon,
+  shadowUrl: markerShadow,
+});
 
-interface EventInfo {
-  id: string;
-  pictureId: string | null;
+interface EventData {
   title: string;
-  format: string;
+  isRegistrationRequired: boolean;
+  description: string;
+  picture?: { id: string | null };
   dateTimeFrom?: string;
   dateTimeTo?: string;
-  status?: string;
-  description?: string;
+  registrationLastDate?: string;
+  format?: string;
+  link?: string;
+  addressName?: string;
+  latitude?: number;
+  longitude?: number;
 }
 
 const CurrentEvent = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
-
   const [collapsed, setCollapsed] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  const { isAuthenticated } = useAuthContext();
 
-  const [event, setEvent] = useState<EventInfo | null>(null);
+  const [event, setEvent] = useState<EventData | null>(null);
+  const [showDescription, setShowDescription] = useState(false);
+  const [pictureUrl, setPictureUrl] = useState<string | null>(null);
+  const [isRegistered, setIsRegistered] = useState(false);
+  const [regLoading, setRegLoading] = useState(false);
+  const [checkedParticipant, setCheckedParticipant] = useState(false);
+
+  const [showExternalModal, setShowExternalModal] = useState(false);
 
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
@@ -36,39 +64,80 @@ const CurrentEvent = () => {
   }, []);
 
   useEffect(() => {
-    if (!id) return;
-    api.get(`/api/Events/${id}`)
-      .then(res => setEvent(res.data))
-      .catch(() => setEvent(null));
+    async function fetchEvent() {
+      try {
+        const response = await api.get(`/api/Events/public/${id}`);
+        setEvent(response.data);
+      } catch (error) {
+        setEvent(null);
+      }
+    }
+    if (id) fetchEvent();
   }, [id]);
+
+  useEffect(() => {
+    if (event?.picture?.id) {
+      setPictureUrl(`${api.defaults.baseURL}/api/Files/${event.picture.id}`);
+    } else {
+      setPictureUrl(null);
+    }
+  }, [event?.picture?.id]);
+
+  useEffect(() => {
+    async function checkParticipant() {
+      if (event?.isRegistrationRequired && isAuthenticated && id) {
+        try {
+          const resp = await api.get(`/api/Events/is_participant/${id}`);
+          setIsRegistered(Boolean(resp.data));
+        } catch {
+          setIsRegistered(false);
+        }
+      }
+      setCheckedParticipant(true);
+    }
+    if (event?.isRegistrationRequired !== undefined) {
+      checkParticipant();
+    }
+  }, [event?.isRegistrationRequired, isAuthenticated, id]);
+
+  const handleRegister = async () => {
+    if (!event || !id) return;
+    setRegLoading(true);
+    try {
+      if (isAuthenticated) {
+        await api.post("/api/Events/register/inner", { eventId: id });
+        setIsRegistered(true);
+      } else {
+        setShowExternalModal(true);
+      }
+    } catch (error: any) {
+      if (error.response && error.response.data?.detail?.includes("already registered")) {
+        setIsRegistered(true);
+      } else {
+        alert(error.response?.data?.message || "Ошибка регистрации. Попробуйте еще раз.");
+      }
+    } finally {
+      setRegLoading(false);
+    }
+  };
 
   const isDesktop = windowWidth >= 1200;
   const sidebarWidth = collapsed ? 118 : 280;
-  const leftOffset = isDesktop ? sidebarWidth + 16 : 64;
+  const leftOffset = isDesktop ? sidebarWidth + 16 : 94;
 
+  // ------ ВАЖНО: новая логика contentStyle ------
   let contentStyle: React.CSSProperties = {};
   if (isDesktop) {
-    contentStyle = {
-      marginLeft: leftOffset,
-      width: `calc(93% - ${leftOffset}px)`,
-    };
+    contentStyle = { marginLeft: leftOffset, width: `calc(93% - ${leftOffset}px)` };
+  } else if (windowWidth < 600) {
+    contentStyle = { marginLeft: 16, width: "calc(95% - 24px)" };
   } else if (windowWidth < 900) {
-    contentStyle = {
-      marginLeft: 24,
-      width: "calc(95% - 4px)",
-    };
+    contentStyle = { marginLeft: 24, width: "calc(95% - 24px)" };
   } else {
-    contentStyle = {
-      marginLeft: leftOffset,
-      width: `calc(93% - 64px)`,
-    };
+    // 900 - 1199
+    contentStyle = { marginLeft: 74, width: "calc(93% - 94px)" };
   }
-  if (windowWidth < 600) {
-    contentStyle = {
-      width: "100%",
-      margin: "0 auto",
-    };
-  }
+  // ---------------------------------------------
 
   const handleSidebarOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
@@ -76,6 +145,7 @@ const CurrentEvent = () => {
       setCollapsed(true);
     }
   };
+
   const handleSidebarCollapseChange = (newCollapsed: boolean) => {
     if (windowWidth < 1200) {
       setSidebarOpen(!newCollapsed);
@@ -85,8 +155,41 @@ const CurrentEvent = () => {
     }
   };
 
+  const handleTitleClick = () => {};
+
+  const formatDate = (isoDate?: string) =>
+    isoDate
+      ? new Date(isoDate).toLocaleDateString("ru-RU", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        })
+      : "";
+
+  const formatLabel = (value?: string) => {
+    if (!value) return "-";
+    if (value === "Online") return "Онлайн";
+    if (value === "Offline") return "Офлайн";
+    return value;
+  };
+
+  const isOnline = (event?.format?.toLowerCase() || "") === "online";
+  const labelRegistrationEnd = t("events.registrationEndDate");
+  const labelDates = t("events.dates");
+  const labelFormat = t("events.format");
+  const labelLink = t("events.link");
+  const labelOnlineFormat = t("events.format");
+  const labelAddress = t("events.address");
+
   return (
     <div className={styles.appContainer}>
+      {showExternalModal && id && (
+        <ExternalRegistrationModal
+          eventId={id}
+          onClose={() => setShowExternalModal(false)}
+        />
+      )}
+
       {windowWidth < 1200 && sidebarOpen && (
         <div className={styles.sidebarOverlay} onClick={handleSidebarOverlayClick}>
           <div className={styles.sidebarMobile}>
@@ -94,7 +197,6 @@ const CurrentEvent = () => {
           </div>
         </div>
       )}
-
       {windowWidth >= 1200 && (
         <div className={styles.sidebarWrapper}>
           <MySidebar collapsed={collapsed} setCollapsed={handleSidebarCollapseChange} />
@@ -104,86 +206,235 @@ const CurrentEvent = () => {
       <div className={styles.content} style={contentStyle}>
         <header className={styles.header}>
           {windowWidth < 1200 ? (
-            <>
-              <button
-                className={styles.menuButton}
-                onClick={() => {
-                  setSidebarOpen(true);
-                  setCollapsed(false);
-                }}
-                aria-label="Toggle sidebar"
-              >
-                <span className={styles.menuIcon} />
-              </button>
-              <div className={styles.rightContainer}>
-                <Button
-                  size="medium"
-                  onClick={() => navigate("/login")}
-                  className={styles.loginBtn}
+            isAuthenticated ? (
+              <>
+                <button
+                  className={styles.menuButton}
+                  onClick={() => {
+                    setSidebarOpen(true);
+                    setCollapsed(false);
+                  }}
+                  aria-label="Toggle sidebar"
                 >
-                  {t("login")}
-                </Button>
-                <LanguageSelector iconsOnly={true} />
-              </div>
-            </>
+                  <img src={MenuMini} alt="Menu" />
+                </button>
+                {/* Тайтл убран для авторизованных */}
+                <div className={styles.rightContainer}>
+                  <LanguageSelector iconsOnly={true} />
+                </div>
+              </>
+            ) : (
+              <>
+                <h1 className={styles.title}>{t("events.title")}</h1>
+                <div className={styles.rightContainer}>
+                  <Button
+                    size="medium"
+                    onClick={() => navigate("/login")}
+                    className={styles.loginBtn}
+                  >
+                    {t("events.login")}
+                  </Button>
+                  <LanguageSelector iconsOnly={true} />
+                </div>
+              </>
+            )
           ) : (
             <>
-              <h1 className={styles.title}>
-                {event?.title || t("events.event")}
-              </h1>
+              <h1 className={styles.title}>{t("events.title")}</h1>
               <div className={styles.rightContainer}>
-                <Button
-                  size="medium"
-                  onClick={() => navigate("/login")}
-                  className={styles.loginBtn}
-                >
-                  {t("login")}
-                </Button>
+                {!isAuthenticated && (
+                  <Button
+                    size="medium"
+                    onClick={() => navigate("/login")}
+                    className={styles.loginBtn}
+                  >
+                    {t("events.login")}
+                  </Button>
+                )}
                 <LanguageSelector iconsOnly={true} />
               </div>
             </>
           )}
         </header>
 
+        {/* Мобильные хлебные крошки (title только если пользователь авторизован) */}
         {windowWidth < 1200 ? (
           <div className={styles.breadcrumbMobile}>
-            <div className={styles.eventsTitleMobile}>
-              {event?.title || t("events.title")}
-            </div>
+            {isAuthenticated && (
+              <div className={styles.eventsTitleMobile}>{t("events.title")}</div>
+            )}
             <div className={styles.breadcrumbLinkMobile}>
-              <span style={{ cursor: "pointer", color: "#375fff" }} onClick={() => navigate("/events")}>{t("events.breadcrumbHome")}</span>
-              {" / "}
-              <span>{t("events.event")}</span>
+              <span className={styles.breadcrumbHomeLink} tabIndex={0} onClick={() => navigate("/events")}>
+                {t("events.breadcrumbHome")}
+              </span>
+              {event?.title && (
+                <>
+                  {" / "}
+                  <span className={styles.breadcrumbTitle} tabIndex={0} onClick={handleTitleClick}>
+                    {event.title}
+                  </span>
+                </>
+              )}
             </div>
           </div>
         ) : (
           <div className={styles.breadcrumb}>
-            <span style={{ cursor: "pointer", color: "#375fff" }} onClick={() => navigate("/events")}>{t("events.breadcrumbHome")}</span>
-            {" / "}
-            <span>{t("events.event")}</span>
+            <span className={styles.breadcrumbHomeLink} tabIndex={0} onClick={() => navigate("/events")}>
+              {t("events.breadcrumbHome")}
+            </span>
+            {event?.title && (
+              <>
+                {" / "}
+                <span className={styles.breadcrumbTitle} tabIndex={0} onClick={handleTitleClick}>
+                  {event.title}
+                </span>
+              </>
+            )}
           </div>
         )}
 
-        <div style={{ padding: 32 }}>
-          {event ? (
-            <div>
-              <h2 style={{ fontSize: 28, margin: "12px 0" }}>{event.title}</h2>
-              <div style={{ color: "#888", marginBottom: 10 }}>{event.format}</div>
-              {event.pictureId && (
+        <div className={styles.eventTitleArea}>
+          <div className={styles.eventTitleText}>{event?.title || ""}</div>
+          {event?.isRegistrationRequired && checkedParticipant && (
+            <Button
+              size="large"
+              className={
+                isRegistered
+                  ? `${styles.participateBtn} ${styles.participateBtnRegistered}`
+                  : styles.participateBtn
+              }
+              onClick={!isRegistered ? handleRegister : undefined}
+              disabled={regLoading || isRegistered}
+              tabIndex={isRegistered ? -1 : 0}
+            >
+              {isRegistered
+                ? "Участвую"
+                : regLoading
+                ? t("events.registrationInProgress") || "Регистрация..."
+                : t("events.participate")}
+            </Button>
+          )}
+        </div>
+
+        <div className={styles.outerContainer}>
+          <div className={styles.eventMainArea}>
+            <div className={styles.descriptionBlock}>
+              <div
+                className={styles.descriptionHeader}
+                onClick={() => setShowDescription((v) => !v)}
+              >
+                <span className={styles.descriptionTitle}>{t("events.description")}</span>
                 <img
-                  src={`${api.defaults.baseURL}/api/Files/${event.pictureId}`}
-                  alt={event.title}
-                  style={{ maxWidth: "100%", borderRadius: 12, margin: "16px 0" }}
+                  src={showDescription ? VectorReverse : Vector}
+                  alt="expand"
+                  className={styles.descriptionVector}
+                  style={{ cursor: "pointer" }}
+                />
+              </div>
+              {showDescription && (
+                <div
+                  className={styles.descriptionText}
+                  dangerouslySetInnerHTML={{
+                    __html: event?.description || "",
+                  }}
                 />
               )}
-              <div style={{ margin: "12px 0", fontWeight: 500 }}>
-                {event.dateTimeFrom}
-                {event.dateTimeTo ? ` – ${event.dateTimeTo}` : ""}
-              </div>
-              <div style={{ color: "#333", marginTop: 18 }}>{event.description}</div>
             </div>
-          ) : (
-            <div style={{ padding: 24 }}>Загрузка...</div>
+            {pictureUrl && (
+              <img
+                src={pictureUrl}
+                className={styles.eventImage}
+                alt="Event"
+                draggable={false}
+              />
+            )}
+          </div>
+          <div className={styles.sectionDivider}></div>
+
+          {event?.isRegistrationRequired && (
+            <>
+              <div className={styles.eventRegBlock}>
+                <div className={styles.eventRegLabel}>{labelRegistrationEnd}</div>
+                <div className={styles.eventRegValue}>
+                  {formatDate(event?.registrationLastDate) || "-"}
+                </div>
+              </div>
+              <div className={styles.sectionDivider}></div>
+            </>
+          )}
+
+          <div className={styles.eventInfoBlock}>
+            <div className={styles.eventInfoCol}>
+              <div className={styles.eventDateLabel}>
+                {!isOnline ? labelDates : labelOnlineFormat}
+              </div>
+              <div className={styles.eventDateValue}>
+                {!isOnline ? (
+                  <>
+                    {formatDate(event?.dateTimeFrom)}
+                    {event?.dateTimeTo && event?.dateTimeFrom !== event?.dateTimeTo && (
+                      <> — {formatDate(event?.dateTimeTo)}</>
+                    )}
+                  </>
+                ) : (
+                  formatLabel(event?.format)
+                )}
+              </div>
+            </div>
+            <div className={styles.eventInfoCol}>
+              <div className={styles.eventFormatLabel}>
+                {!isOnline ? labelFormat : labelLink}
+              </div>
+              <div className={styles.eventFormatValue}>
+                {!isOnline ? (
+                  formatLabel(event?.format)
+                ) : (
+                  event?.link ? (
+                    <a href={event.link} target="_blank" rel="noopener noreferrer">
+                      {event.link}
+                    </a>
+                  ) : (
+                    "-"
+                  )
+                )}
+              </div>
+            </div>
+          </div>
+
+          {!isOnline && (
+            <div className={styles.eventAddressMapBlock}>
+              <div className={styles.eventAddressCol}>
+                <div className={styles.eventAddressBlock}>
+                  <div className={styles.eventAddressLabel}>{labelAddress}</div>
+                  <div className={styles.eventAddressValue}>{event?.addressName || "-"}</div>
+                </div>
+              </div>
+              <div className={styles.eventMapCol}>
+                {event?.latitude && event?.longitude ? (
+                  <MapContainer
+                    center={[event.latitude, event.longitude]}
+                    zoom={16}
+                    scrollWheelZoom={false}
+                    style={{ height: 200, width: "100%", borderRadius: 8 }}
+                    className={styles.leafletMap}
+                    dragging={false}
+                    doubleClickZoom={false}
+                    zoomControl={false}
+                  >
+                    <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+                    <Marker position={[event.latitude, event.longitude]} />
+                  </MapContainer>
+                ) : (
+                  <div style={{
+                    height: 200, background: "#eee", borderRadius: 8,
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    color: "#aaa", fontSize: 16
+                  }}>
+                    {t("events.noMap")}
+                  </div>
+                )}
+              </div>
+            </div>
           )}
         </div>
       </div>

@@ -10,7 +10,7 @@ import AddDate from "../../assets/Calendar/AddDate.svg";
 import MenuMini from "../../assets/MenuMini.svg";
 import EventCard from "./EventCard";
 import { useTranslation } from "react-i18next";
-
+import { useAuthContext } from "../../pages/CheckAuth/useAuthContext";
 import { LocalizationProvider, DatePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs from "dayjs";
@@ -40,7 +40,7 @@ const Events = () => {
   const [events, setEvents] = useState<EventInfo[]>([]);
   const [totalPages, setTotalPages] = useState(1);
 
-  const accessToken = localStorage.getItem("accessToken");
+  const { isAuthenticated } = useAuthContext();
 
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
@@ -81,7 +81,7 @@ const Events = () => {
       };
 
       let response;
-      if (accessToken) {
+      if (isAuthenticated) {
         response = await api.get("/api/Events/public/auth", { params });
       } else {
         response = await api.get("/api/Events/public", { params });
@@ -111,7 +111,7 @@ const Events = () => {
 
   useEffect(() => {
     fetchEvents();
-  }, [currentPage, accessToken]);
+  }, [currentPage, isAuthenticated]);
 
   const isDesktop = windowWidth >= 1200;
   const sidebarWidth = collapsed ? 118 : 280;
@@ -212,13 +212,13 @@ const Events = () => {
                 <img src={MenuMini} alt="Menu" />
               </button>
               <div className={styles.rightContainer}>
-                {!accessToken && (
+                {!isAuthenticated && (
                   <Button
                     size="medium"
                     onClick={() => navigate("/login")}
                     className={styles.loginBtn}
                   >
-                    {t("login")}
+                    {t("events.login")}
                   </Button>
                 )}
                 <LanguageSelector iconsOnly={true} />
@@ -228,7 +228,7 @@ const Events = () => {
             <>
               <h1 className={styles.title}>{t("events.title")}</h1>
               <div className={styles.rightContainer}>
-                {!accessToken && (
+                {!isAuthenticated && (
                   <Button
                     size="medium"
                     onClick={() => navigate("/login")}

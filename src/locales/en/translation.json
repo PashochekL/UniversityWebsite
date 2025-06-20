@@ -129,6 +129,7 @@
   "events": {
     "title": "Events",
     "breadcrumbHome": "Home",
+    "breadcrumbTitle": "Event title",
     "search": "Search",
     "nameLabel": "Event Name",
     "dateLabelForm": "Event Date",
@@ -138,6 +139,13 @@
     "notFound": "Events not found",
     "format": "Event Format",
     "dates": "Event Date(s)",
-    "login": "Log in"
+    "login": "Log in",
+    "participate": "I will participate",
+    "registrationEndDate": "Registration end date",
+    "formatOnline": "Online",
+    "formatOffline": "Offline",
+    "link": "Link",
+    "description": "Description",
+    "address": "Address"
   }
 }
