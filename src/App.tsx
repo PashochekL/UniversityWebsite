@@ -6,9 +6,11 @@ import UsefulServices from "./pages/UsefulServices/UsefulServices";
 import Certificates from "./pages/Certificates/Certificates";
 import Events from "./pages/Events/Events";
 import CurrentEvent from "./pages/CurrentEvent/CurrentEvent";
+import Admin from "./pages/Admin/Admin";
 import { AuthProvider } from "./pages/CheckAuth/AuthProvider";
 import "./i18n";
 import ProtectedRoute from "./components/ProtectedRoute";
+import AdminRoute from "./components/AdminRoute/AdminRoute";
 
 const App = () => {
   return (
@@ -18,7 +20,6 @@ const App = () => {
           <Route path="/events" element={<Events />} />
           <Route path="/events/:id" element={<CurrentEvent />} />
           <Route path="/login" element={<Authorize />} />
-          
           <Route
             path="/profile"
             element={
@@ -40,6 +41,16 @@ const App = () => {
             element={
               <ProtectedRoute>
                 <Certificates />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute>
+                <AdminRoute>
+                  <Admin />
+                </AdminRoute>
               </ProtectedRoute>
             }
           />

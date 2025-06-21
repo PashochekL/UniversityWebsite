@@ -119,8 +119,8 @@ const MySidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
             <MenuItem
               icon={<img src={AdminIcon} alt="Admin" />}
-              className={`${styles.menuItem} ${isActive("/administration") ? styles.activeMenuItem : ""}`}
-              onClick={() => navigate("/administration")}
+              className={`${styles.menuItem} ${isActive("/admin") ? styles.activeMenuItem : ""}`}
+              onClick={() => navigate("/admin")}
             >
               {t("profile.sidebar.administration")}
             </MenuItem>
