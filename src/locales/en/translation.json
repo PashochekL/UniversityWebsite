@@ -147,5 +147,25 @@
     "link": "Link",
     "description": "Description",
     "address": "Address"
+  },
+  "usermanagement": {
+    "title": "Administration",
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "Users",
+    "searchButton": "Find",
+    "searchPlaceholder": "Enter full name",
+    "notFound": "No users found",
+    "birthDate": "Birth date:",
+    "email": "Email:"
+  },
+  "userdetails": {
+    "personalData": "Personal Data",
+    "contacts": "Contacts",
+    "gender": "Gender",
+    "birthDate": "Date of Birth",
+    "email": "Email",
+    "phone1": "Phone",
+    "phone2": "Phone 2",
+    "additionalEmail": "Additional Email"
   }
 }

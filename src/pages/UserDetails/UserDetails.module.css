@@ -1,0 +1,257 @@
+.pageWrapper {
+  display: flex;
+  min-height: 100vh;
+  background: #efefef;
+}
+
+.sidebarOverlay {
+  position: fixed;
+  z-index: 1300;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.25);
+  display: flex;
+}
+.sidebarMobile {
+  min-width: 240px;
+  max-width: 320px;
+}
+
+.content {
+  flex: 1 1 0;
+  padding: 36px 36px 0 36px;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  height: 65px;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.headerTitle {
+  font-size: 40px;
+  font-weight: 500;
+  color: #3A3A3A;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.menuButton {
+  background: none;
+  border: none;
+  outline: none;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.breadcrumb {
+  font-size: 14px;
+  color: #3A3A3A;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.breadcrumbLink {
+  color: #3A3A3A;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.breadcrumbDivider {
+  color: #b4b4b4;
+}
+
+.breadcrumbUser {
+  color: #375FFF;
+  font-weight: 600;
+}
+
+.userFullName {
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.detailsContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.left {
+  flex-shrink: 0;
+  width: 350px;
+  height: 350px;
+}
+
+.avatar {
+  width: 350px;
+  height: 350px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #fff;
+}
+
+.right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.infoCardBlock {
+  background: #fff;
+  border-radius: 4px;
+  min-height: 164px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 3px 14px 0 rgba(60,60,60,0.06);
+  padding: 20px 32px;
+  gap: 16px;
+}
+
+.cardBlockTitle {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: #3A3A3A;
+}
+
+.cardRow {
+  height: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.rowLabel {
+  font-size: 14px;
+  line-height: 17px;
+  color: #666666;
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+.rowValue {
+  font-size: 16px;
+  line-height: 19px;
+  color: #3A3A3A;
+  font-weight: 500;
+}
+
+.cardHr {
+  border: none;
+  border-top: 1px solid #D9D9D9;
+  margin: 0;
+  width: 100%;
+}
+
+.mobileAdminTitle {
+  font-size: 40px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #3A3A3A;
+}
+
+@media (max-width: 1200px) {
+  .content {
+    margin-left: 72px;
+    margin-right: 72px;
+    padding: 28px 12px 0 12px;
+  }
+}
+
+@media (max-width: 1000px) {
+    .avatar {
+        width: 322px;
+        height: 298px;
+    }
+    .left {
+        width: 322px;
+        height: 298px;
+    }
+    .content {
+        margin-left: 50px;
+        margin-right: 50px;
+    }
+}
+
+@media (max-width: 900px) {
+  .left, .avatar {
+    width: 250px;
+    height: 250px;
+  }
+  .detailsContainer {
+    gap: 18px;
+  }
+  .infoCardBlock { padding: 14px 8px; }
+}
+
+@media (max-width: 700px) {
+  .left, .avatar {
+    width: 350px;
+    height: 350px;
+    margin: auto;
+  }
+  .detailsContainer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+    .content {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+}
+
+@media (max-width: 500px) {
+    .userFullName {
+        font-size: 24px;
+    }
+    .mobileAdminTitle {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 450px) {
+    .content {
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+}
+
+@media (max-width: 400px) {
+    .mobileAdminTitle {
+        font-size: 26px;
+    }
+    .userFullName {
+        font-size: 20px;
+    }
+    .breadcrumb {
+        font-size: 12px;
+    }
+    .avatar {
+        width: 100%;
+    }
+    .content {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}

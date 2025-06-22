@@ -1,0 +1,626 @@
+.pageWrapper {
+  display: flex;
+  min-height: 100vh;
+  background: #EFEFEF;
+  position: relative;
+}
+
+.sidebarContainer {
+  background: none;
+  min-width: 0;
+}
+
+.sidebarOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+}
+
+.sidebarMobile {
+  min-width: 94px;
+  height: 100vh;
+}
+
+.content {
+  flex: 1 1 0;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 36px 36px 0 36px;
+  display: flex;
+  flex-direction: column;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  height: 65px;
+  margin-bottom: 24px;
+  background: transparent;
+  justify-content: space-between;
+  position: relative;
+}
+
+.menuButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.headerTitle {
+  font-family: 'Raleway', Arial, sans-serif;
+  font-size: 40px;
+  font-weight: 500;
+  color: #3A3A3A;
+  text-align: left;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.breadcrumb {
+  margin-bottom: 32px;
+  font-size: 16px;
+  color: #3A3A3A;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-start;
+}
+
+.breadcrumbLink {
+  color: #3A3A3A;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.breadcrumbLink:hover {
+  color: #2258FF;
+}
+.breadcrumbDivider {
+  margin: 0 4px;
+  color: #b4b4b4;
+}
+.breadcrumbActive {
+  color: #861F41;
+  font-weight: 500;
+}
+
+.searchBarArea {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 56px;
+  margin-bottom: 32px;
+  margin-top: 0;
+}
+
+.searchInputWrapper {
+  display: flex;
+  align-items: center;
+  background: #f7f8fa;
+  border: 1px solid #3A3A3A80;
+  border-radius: 8px;
+  padding: 8px 16px;
+  height: 48px;
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  gap: 10px;
+}
+
+.searchIcon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.searchInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  height: 40px;
+  line-height: 40px;
+  font-family: 'Raleway', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #3A3A3A;
+  border-radius: 4px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.searchInput::placeholder {
+  color: #3a3a3a66;
+  font-family: 'Raleway', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  opacity: 1;
+  line-height: 40px;
+}
+
+.searchButton {
+  height: 49px;
+  width: 237px;
+  min-width: 237px;
+  max-width: 237px;
+  padding: 0 36px;
+  background: #2258FF;
+  color: #fff !important;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: 'Raleway', Arial, sans-serif;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.searchButton:hover,
+.searchButton:focus {
+  background: #1a47cc;
+  color: #fff;
+}
+
+.alphabetBarArea {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+  height: 30px;
+  gap: 24px;
+  width: 100%;
+}
+
+.alphabetSelector {
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  height: 30px;
+  cursor: pointer;
+  position: relative;
+  font-family: 'Raleway', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #3A3A3A;
+  min-width: 120px;
+  user-select: none;
+  z-index: 11;
+  justify-content: center;
+}
+
+.vectorIcon {
+  width: 20px;
+  height: 20px;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.alphabetText {
+  margin: 0 8px;
+  display: flex;
+  align-items: center;
+  min-width: 60px;
+  height: 100%;
+  position: relative;
+  justify-content: center;
+}
+
+.alphabetLetters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 4px;
+  align-items: center;
+}
+
+.letter {
+  font-size: 16px;
+  font-family: 'Raleway', Arial, sans-serif;
+  font-weight: 500;
+  color: #3A3A3A;
+  cursor: pointer;
+  padding: 0 4px;
+  transition: color 0.15s;
+  user-select: none;
+}
+.letter:hover {
+  color: #2258FF;
+}
+.selectedLetter {
+  color: #861F41 !important;
+}
+
+.iconsRight {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.modeIcon {
+  width: 28px;
+  height: 28px;
+  margin-right: 0;
+  opacity: 0.65;
+  cursor: pointer;
+  border-radius: 7px;
+  background: transparent;
+  border: 2px solid transparent;
+  transition: filter 0.2s, opacity 0.2s;
+  filter: none;
+}
+.activeModeIcon {
+  opacity: 1;
+  filter: brightness(0) saturate(100%) invert(24%) sepia(94%) saturate(3066%) hue-rotate(217deg) brightness(97%) contrast(106%);
+}
+
+.mainArea {
+  background: #F9F9F9;
+  border-radius: 8px;
+  padding: 15px 24px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.usersListArea {
+  height: 742px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.userCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: transparent;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  height: 82px;
+  margin-bottom: 0;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.userCard:hover, .userCardActive {
+  background: #3A3A3A08;
+  border-left: 2px solid #375FFF;
+  height: 78px !important;
+}
+
+.userCardMain {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.userNameBlock {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.userName {
+  font-family: 'Raleway', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #3A3A3A;
+  user-select: none;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.userCardDetails {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 38px;
+  justify-content: flex-start;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.userDetailRow {
+  display: flex;
+  align-items: center;
+  height: 17px;
+  gap: 4px;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.userDetailLabel {
+  font-family: 'Raleway', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #666666;
+  user-select: none;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.userDetailValue {
+  font-family: 'Raleway', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #3A3A3A;
+  user-select: text;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.noUsers {
+  font-size: 18px;
+  color: #b4b4b4;
+  text-align: center;
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.cardViewCard, .cardViewCardActive, .cardViewCard:hover {
+  width: 100%;
+  min-width: 0;
+  word-break: break-word;
+  white-space: normal;
+}
+.cardViewCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 240px;
+  background: #fff;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  box-shadow: 0 3px 14px 0 rgba(60, 60, 60, 0.06);
+  padding: 28px 28px 18px 28px;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.cardViewCard:hover, .cardViewCardActive {
+  border: 2px solid #375FFF !important;
+  box-shadow: 0 6px 20px 0 rgba(60,60,60,0.12);
+}
+
+.cardViewMainInfo {
+  margin-bottom: 26px;
+  word-break: break-word;
+  white-space: normal;
+}
+.cardViewUserName {
+  font-size: 24px;
+  font-family: 'Raleway', Arial, sans-serif;
+  font-weight: 500;
+  color: #3A3A3A;
+  line-height: 1.2;
+  word-break: break-word;
+  white-space: normal;
+}
+.cardViewDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  word-break: break-word;
+  white-space: normal;
+}
+.cardViewDetailRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  word-break: break-word;
+  white-space: normal;
+}
+.cardViewLabel {
+  font-size: 18px;
+  font-weight: 500;
+  color: #666666;
+  font-family: 'Raleway', Arial, sans-serif;
+  word-break: break-word;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.cardViewValue {
+  font-size: 18px;
+  font-weight: 500;
+  color: #3A3A3A;
+  font-family: 'Raleway', Arial, sans-serif;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.usersGridArea {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 1100px) {
+  .usersGridArea {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .cardViewCard {
+    padding: 10px;
+    height: 150px;
+  }
+  .cardViewUserName { font-size: 18px; }
+  .cardViewLabel, .cardViewValue { font-size: 15px; }
+}
+
+@media (max-width: 850px) {
+  .cardViewUserName {
+    font-size: 14px;
+  }
+  .cardViewMainInfo {
+    margin-bottom: 0;
+  }
+  .cardViewDetails {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 750px) {
+  .cardViewCard {
+    height: 64px !important;
+    min-height: 0 !important;
+    max-height: 64px !important;
+    padding: 10px 6px !important;
+    justify-content: center;
+  }
+  .cardViewMainInfo {
+    margin-bottom: 0 !important;
+  }
+  .cardViewDetails {
+    display: none !important;
+  }
+  .cardViewUserName {
+    font-size: 14px !important;
+    line-height: 1.15;
+    white-space: normal;
+    word-break: break-word;
+    width: 100%;
+    text-align: left;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 700px) {
+  .alphabetBarArea {
+    flex-direction: row;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+  .alphabetSelector {
+    min-width: 0;
+    justify-content: flex-start;
+  }
+  .alphabetLetters {
+    max-width: 100%;
+    justify-content: center;
+  }
+  .iconsRight {
+    margin-left: auto;
+    justify-content: flex-end;
+  }
+  .mainArea {
+    padding: 10px 10px;
+    min-height: 0;
+  }
+  .usersGridArea {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .cardViewCard {
+    padding: 6px;
+    height: 110px;
+  }
+}
+
+@media (max-width: 650px) {
+  .searchButton {
+    width: 200px;
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 550px) {
+  .usersGridArea {
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+  .cardViewCard {
+    height: 100px !important;
+    min-height: 100px !important;
+    max-height: 100px !important;
+    padding: 16px 10px !important;
+  }
+  .cardViewDetails {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+  .cardViewMainInfo {
+    margin-bottom: 10px !important;
+  }
+  .searchButton {
+    min-width: 140px;
+    width: 140px;
+  }
+}
+
+@media (max-width: 540px) {
+  .alphabetBarArea {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 470px) {
+  .breadcrumb {
+    flex-wrap: wrap;
+  }
+  .breadcrumbActive {
+    display: block;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 460px) {
+  .alphabetBarArea {
+    margin-top: 30px;
+    margin-bottom: 50px;
+  }
+}
+
+@media (max-width: 410px) {
+  .alphabetBarArea {
+    margin-top: 40px;
+    margin-bottom: 65px;
+  }
+}
+
+@media (max-width: 400px) {
+  .searchButton {
+    min-width: 125px;
+    width: 125px;
+  }
+}
+
+@media (max-width: 380px) {
+  .alphabetBarArea {
+    margin-top: 50px;
+    margin-bottom: 75px;
+  }
+}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import MySidebar from "../../components/Sidebar/sidebar";
 import LanguageSelector from "../../components/Language/Language";
 import styles from "./Admin.module.css";
@@ -12,12 +13,14 @@ import AdminPeople from "../../assets/AdminPeople.svg";
 import LinkIcon from "../../assets/iconsMenu/link.svg";
 import MapIcon from "../../assets/iconsMenu/map.svg";
 
-const Admin = () => {
+const Admin: React.FC = () => {
   const { t } = useTranslation();
   const [collapsed, setCollapsed] = useState(true);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const { isAuthenticated } = useAuthContext();
   const avatarUrl = useAvatarUrl(isAuthenticated);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
@@ -107,6 +110,7 @@ const Admin = () => {
               <button
                 className={styles.cardLink}
                 type="button"
+                onClick={() => navigate("/admin/users")}
               >
                 Пользователи
               </button>
@@ -121,6 +125,7 @@ const Admin = () => {
               <button
                 className={styles.cardLink}
                 type="button"
+                // onClick={() => navigate("/admin/usefulservices")}
               >
                 Полезные сервисы
               </button>
@@ -135,6 +140,7 @@ const Admin = () => {
               <button
                 className={styles.cardLink}
                 type="button"
+                // onClick={() => navigate("/admin/events")}
               >
                 Мероприятия
               </button>

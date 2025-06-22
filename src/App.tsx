@@ -7,12 +7,14 @@ import Certificates from "./pages/Certificates/Certificates";
 import Events from "./pages/Events/Events";
 import CurrentEvent from "./pages/CurrentEvent/CurrentEvent";
 import Admin from "./pages/Admin/Admin";
+import UserManagement from "./pages/UserManagement/UserManagement";
 import { AuthProvider } from "./pages/CheckAuth/AuthProvider";
 import "./i18n";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./components/AdminRoute/AdminRoute";
+import UserDetails from "./pages/UserDetails/UserDetails";
 
-const App = () => {
+const App: React.FC = () => {
   return (
     <AuthProvider>
       <Router>
@@ -50,6 +52,26 @@ const App = () => {
               <ProtectedRoute>
                 <AdminRoute>
                   <Admin />
+                </AdminRoute>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/users"
+            element={
+              <ProtectedRoute>
+                <AdminRoute>
+                  <UserManagement />
+                </AdminRoute>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/users/:id"
+            element={
+              <ProtectedRoute>
+                <AdminRoute>
+                  <UserDetails />
                 </AdminRoute>
               </ProtectedRoute>
             }

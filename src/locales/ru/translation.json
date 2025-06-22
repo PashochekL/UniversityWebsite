@@ -147,5 +147,25 @@
     "link": "Ссылка",
     "description": "Описание",
     "address": "Адрес"
+  },
+  "usermanagement": {
+    "title": "Администрирование",
+    "breadcrumbHome": "Главная",
+    "breadcrumbCurrent": "Пользователи",
+    "searchButton": "Найти",
+    "searchPlaceholder": "Введите ФИО",
+    "notFound": "Нет пользователей",
+    "birthDate": "Дата рождения:",
+    "email": "Почта:"
+  },
+  "userdetails": {
+    "personalData": "Данные физического лица",
+    "contacts": "Контакты",
+    "gender": "Пол",
+    "birthDate": "Дата рождения",
+    "email": "Email",
+    "phone1": "Телефон",
+    "phone2": "Телефон 2",
+    "additionalEmail": "Доп. E-mail"
   }
 }
