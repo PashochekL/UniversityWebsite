@@ -146,7 +146,8 @@
     "formatOffline": "Офлайн",
     "link": "Ссылка",
     "description": "Описание",
-    "address": "Адрес"
+    "address": "Адрес",
+    "participating": "Участвую"
   },
   "usermanagement": {
     "title": "Администрирование",

@@ -1,6 +1,6 @@
 .container {
   width: 943px;
-  background: #fff;
+  background: #F9F9F9;
   border-radius: 0;
   box-shadow: none;
   overflow: visible;
@@ -26,7 +26,6 @@
 
 .header {
   height: 24px;
-  width: 943px;
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -52,12 +51,18 @@
 }
 
 .content {
-  width: 943px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
   gap: 4px;
+}
+
+.container, .header, .content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .row {
@@ -97,4 +102,13 @@
   font-size: 16px;
   line-height: 19px;
   color: #000000;
+}
+
+@media (max-width: 1660px) {
+  .value {
+    font-size: 15px;
+  }
+  .row {
+    height: 56px;
+  }
 }

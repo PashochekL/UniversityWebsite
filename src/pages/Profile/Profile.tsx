@@ -8,6 +8,7 @@ import EducationBlock from "./EducationBlock";
 import WorkBlock from "./WorkBlock";
 import AvatarUploader from "./AvatarUploader";
 import MySidebar from "../../components/Sidebar/sidebar";
+import MenuMini from "../../assets/MenuMini.svg";
 
 interface Avatar {
   id: string;
@@ -15,18 +16,15 @@ interface Avatar {
   extension: string;
   size: number;
 }
-
 interface Citizenship {
   id: string;
   name: string;
   code: string;
 }
-
 interface Contact {
   value: string;
   type: string;
 }
-
 interface UserProfile {
   id: string;
   email: string;
@@ -42,12 +40,7 @@ interface UserProfile {
   userTypes?: string[];
   snils?: string;
 }
-
-interface IdName {
-  id: string;
-  name: string;
-}
-
+interface IdName { id: string; name: string; }
 interface EducationEntry {
   id: string;
   faculty: IdName;
@@ -64,29 +57,10 @@ interface EducationEntry {
   course: number;
   admissionYear: number;
 }
-
-interface StudentProfileData {
-  id: string;
-  educationEntries: EducationEntry[];
-}
-
-interface Department {
-  id: string;
-  name: string;
-  parentId: string;
-  email: string;
-}
-
-interface PostType {
-  id: string;
-  name: string;
-}
-
-interface PostName {
-  id: string;
-  name: string;
-}
-
+interface StudentProfileData { id: string; educationEntries: EducationEntry[]; }
+interface Department { id: string; name: string; parentId: string; email: string; }
+interface PostType { id: string; name: string; }
+interface PostName { id: string; name: string; }
 interface Post {
   id: string;
   rate: number;
@@ -97,19 +71,8 @@ interface Post {
   dateEnd: string;
   employmentType: string;
 }
-
-interface Experience {
-  id: string;
-  years: number;
-  months: number;
-  type: string;
-}
-
-interface EmployeeProfileData {
-  id: string;
-  experience: Experience[];
-  posts: Post[];
-}
+interface Experience { id: string; years: number; months: number; type: string; }
+interface EmployeeProfileData { id: string; experience: Experience[]; posts: Post[]; }
 
 const Profile: React.FC = () => {
   const { t } = useTranslation();
@@ -123,12 +86,18 @@ const Profile: React.FC = () => {
 
   const [openEducationIds, setOpenEducationIds] = useState<Set<string>>(new Set());
   const [openWorkIds, setOpenWorkIds] = useState<Set<string>>(new Set());
-
   const [collapsed, setCollapsed] = useState(true);
 
-  const offsetLeft = collapsed ? 82 : 49;
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
-  const headerWidth = collapsed ? "1600px" : "1450px";
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const offsetLeft = collapsed ? 82 : 49;
 
   const toggleOpenEducationId = (id: string) => {
     setOpenEducationIds((prev) => {
@@ -155,7 +124,6 @@ const Profile: React.FC = () => {
       setProfile(res.data);
 
       const types = res.data.userTypes || [];
-
       if (types.length === 1) {
         localStorage.setItem("userCategory", types[0]);
       } else if (types.length > 1) {
@@ -189,9 +157,7 @@ const Profile: React.FC = () => {
     }
   };
 
-  useEffect(() => {
-    fetchProfile();
-  }, []);
+  useEffect(() => { fetchProfile(); }, []);
 
   const handleUploadSuccess = async (fileId: string) => {
     try {
@@ -208,161 +174,266 @@ const Profile: React.FC = () => {
   const types = profile?.userTypes || [];
   const showEducation = types.includes("Student");
   const showWork = types.includes("Employee");
-
   const phones = profile?.contacts?.filter((c) => c.type.toLowerCase() === "phone") || [];
   const emails = profile?.contacts?.filter((c) => c.type.toLowerCase() === "email") || [];
 
+  // Для удобства не дублируем содержимое блоков
+  const InfoSection = (
+    <div className={styles.infoSection}>
+      <h3>{t("profile.personalData")}</h3>
+      <div className={styles.infoRow}>
+        <div className={styles.innerRow}>
+          <label>{t("profile.gender")}</label>
+          <span>{profile?.gender || "–"}</span>
+        </div>
+      </div>
+      <div className={styles.infoRow}>
+        <div className={styles.innerRow}>
+          <label>{t("profile.birthDate")}</label>
+          <span>{profile?.birthDate ? new Date(profile.birthDate).toLocaleDateString() : "–"}</span>
+        </div>
+      </div>
+      <div className={styles.infoRow}>
+        <div className={styles.innerRow}>
+          <label>{t("profile.citizenship")}</label>
+          <span>{profile?.citizenship?.name || "–"}</span>
+        </div>
+      </div>
+      <div className={styles.infoRow}>
+        <div className={styles.innerRow}>
+          <label>{t("profile.snils")}</label>
+          <span>{profile?.snils || "–"}</span>
+        </div>
+      </div>
+      <div className={styles.infoRow}>
+        <div className={styles.innerRow}>
+          <label>{t("profile.email")}</label>
+          <span>{profile?.email || "–"}</span>
+        </div>
+      </div>
+    </div>
+  );
+
+  const ContactsSection = (
+    <div className={styles.contactsSection}>
+      <h3>{t("profile.contacts")}</h3>
+      <div className={styles.contactRow}>
+        <div className={styles.innerRow}>
+          <label>{t("profile.phone")}</label>
+          <span>{phones[0]?.value || "–"}</span>
+        </div>
+      </div>
+      <div className={styles.contactRow}>
+        <div className={styles.innerRow}>
+          <label>{t("profile.phone2")}</label>
+          <span>{phones[1]?.value || "–"}</span>
+        </div>
+      </div>
+      <div className={styles.contactRow}>
+        <div className={styles.innerRow}>
+          <label>{t("profile.additionalEmail")}</label>
+          <span>{emails[0]?.value || "–"}</span>
+        </div>
+      </div>
+      <div className={styles.contactRow}>
+        <div className={styles.innerRow}>
+          <label>{t("profile.address")}</label>
+          <span>{profile?.address || "–"}</span>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div style={{ width: "100%", height: "100%", overflow: "hidden", display: "flex" }}>
-      <MySidebar collapsed={collapsed} setCollapsed={setCollapsed} />
+      {windowWidth >= 1200 && (
+        <MySidebar collapsed={collapsed} setCollapsed={setCollapsed} />
+      )}
+      {windowWidth < 1200 && sidebarOpen && (
+        <div
+          className={styles.sidebarOverlay}
+          onClick={e => {
+            if (e.target === e.currentTarget) setSidebarOpen(false);
+          }}
+        >
+          <div className={styles.sidebarMobile} onClick={e => e.stopPropagation()}>
+            <MySidebar collapsed={false} setCollapsed={() => setSidebarOpen(false)} />
+          </div>
+        </div>
+      )}
 
       <div
         className={styles.pageContainer}
         style={{
           display: "flex",
           flexDirection: "column",
-          paddingLeft: offsetLeft,
-          paddingRight: 32,
+          paddingLeft: windowWidth >= 1200 ? offsetLeft : 0,
           transition: "padding-left 0.3s ease",
         }}
       >
-        <div className={styles.headerWrapper} style={{ marginTop: 49, width: headerWidth, transition: "width 0.3s ease" }}>
+        <div className={styles.headerWrapper}>
           <div className={styles.header}>
-            <h1 className={styles.headerText}>{t("profile.profile")}</h1>
-            <div className={styles.languageContainer}>
-              <LanguageSelector />
-            </div>
+            {windowWidth < 1200 ? (
+              <>
+                <button
+                  className={styles.menuButton}
+                  onClick={() => setSidebarOpen(true)}
+                  aria-label="Меню"
+                >
+                  <img src={MenuMini} alt="Menu" />
+                </button>
+                <div className={styles.rightContainer}>
+                  <LanguageSelector iconsOnly={true} />
+                </div>
+              </>
+            ) : (
+              <>
+                <h1 className={styles.headerText}>{t("profile.profile")}</h1>
+                <div className={styles.languageContainer}>
+                  <LanguageSelector />
+                </div>
+              </>
+            )}
           </div>
         </div>
 
+        <div className={windowWidth < 1200 ? styles.breadcrumbMobile : styles.breadcrumb}>
+          {windowWidth < 1200
+            ? <div className={styles.profileTitleMobile}>{t("profile.profile")}</div>
+            : t("profile.profile")
+          }
+        </div>
+
         <div className={styles.content}>
-          <div className={styles.leftWrapper}>
-            <div className={styles.imageSection}>
-              <AvatarUploader
-                currentAvatarUrl={
-                  profile?.avatar
-                    ? `https://lk-stud.api.kreosoft.space/api/Files/${profile.avatar.id}`
-                    : avatarPlaceholder
-                }
-                onUploadSuccess={handleUploadSuccess}
-              />
-            </div>
-
-            <div className={styles.leftSection}>
-              <div className={styles.infoSection}>
-                <h3>{t("profile.personalData")}</h3>
-                <div className={styles.infoRow}>
-                  <div className={styles.innerRow}>
-                    <label>{t("profile.gender")}</label>
-                    <span>{profile?.gender || "–"}</span>
+          {windowWidth < 900 ? (
+            // Мобильная структура: Имя - Аватар - leftSection - rightSection
+            <>
+              <div className={styles.userFullName}>
+                {profile?.lastName} {profile?.firstName} {profile?.patronymic}
+              </div>
+              <div className={styles.imageSection}>
+                <AvatarUploader
+                  currentAvatarUrl={
+                    profile?.avatar
+                      ? `https://lk-stud.api.kreosoft.space/api/Files/${profile.avatar.id}`
+                      : avatarPlaceholder
+                  }
+                  onUploadSuccess={handleUploadSuccess}
+                />
+              </div>
+              <div className={styles.leftSection}>
+                {InfoSection}
+                {ContactsSection}
+              </div>
+              <div className={styles.rightSectionWrapper}>
+                <div className={styles.rightSection}>
+                  <div className={styles.tabButtons}>
+                    {showEducation && (
+                      <div
+                        className={`${styles.tabButton} ${activeTab === "education" ? styles.active : styles.inactive}`}
+                        onClick={() => setActiveTab("education")}
+                      >
+                        {t("profile.education")}
+                      </div>
+                    )}
+                    {showWork && (
+                      <div
+                        className={`${styles.tabButton} ${activeTab === "work" ? styles.active : styles.inactive}`}
+                        onClick={() => setActiveTab("work")}
+                      >
+                        {t("profile.work")}
+                      </div>
+                    )}
                   </div>
-                </div>
-                <div className={styles.infoRow}>
-                  <div className={styles.innerRow}>
-                    <label>{t("profile.birthDate")}</label>
-                    <span>{profile?.birthDate ? new Date(profile.birthDate).toLocaleDateString() : "–"}</span>
-                  </div>
-                </div>
-                <div className={styles.infoRow}>
-                  <div className={styles.innerRow}>
-                    <label>{t("profile.citizenship")}</label>
-                    <span>{profile?.citizenship?.name || "–"}</span>
-                  </div>
-                </div>
-                <div className={styles.infoRow}>
-                  <div className={styles.innerRow}>
-                    <label>{t("profile.snils")}</label>
-                    <span>{profile?.snils || "–"}</span>
-                  </div>
-                </div>
-                <div className={styles.infoRow}>
-                  <div className={styles.innerRow}>
-                    <label>{t("profile.email")}</label>
-                    <span>{profile?.email || "–"}</span>
+                  <div className={styles.dynamicContent}>
+                    {activeTab === "education" && showEducation && studentData && (
+                      <EducationBlock
+                        educationEntries={studentData.educationEntries}
+                        openIds={openEducationIds}
+                        toggleOpen={toggleOpenEducationId}
+                        collapsed={collapsed}
+                      />
+                    )}
+                    {activeTab === "work" && showWork && employeeData && (
+                      <WorkBlock
+                        experience={Array.isArray(employeeData.experience) ? employeeData.experience : []}
+                        posts={employeeData.posts || []}
+                        openIds={openWorkIds}
+                        toggleOpen={toggleOpenWorkId}
+                        collapsed={collapsed}
+                      />
+                    )}
+                    {!showEducation && !showWork && <div>{t("profile.tabsMissing")}</div>}
                   </div>
                 </div>
               </div>
-
-              <div className={styles.contactsSection}>
-                <h3>{t("profile.contacts")}</h3>
-                <div className={styles.contactRow}>
-                  <div className={styles.innerRow}>
-                    <label>{t("profile.phone")}</label>
-                    <span>{phones[0]?.value || "–"}</span>
-                  </div>
-                </div>
-                <div className={styles.contactRow}>
-                  <div className={styles.innerRow}>
-                    <label>{t("profile.phone2")}</label>
-                    <span>{phones[1]?.value || "–"}</span>
-                  </div>
-                </div>
-                <div className={styles.contactRow}>
-                  <div className={styles.innerRow}>
-                    <label>{t("profile.additionalEmail")}</label>
-                    <span>{emails[0]?.value || "–"}</span>
-                  </div>
-                </div>
-                <div className={styles.contactRow}>
-                  <div className={styles.innerRow}>
-                    <label>{t("profile.address")}</label>
-                    <span>{profile?.address || "–"}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            className={styles.rightSectionWrapper}
-            style={{ width: collapsed ? "1007px" : "878px", transition: "width 0.3s ease" }}
-          >
-            <div className={styles.userFullName}>
-              {profile?.lastName} {profile?.firstName} {profile?.patronymic}
-            </div>
-
-            <div className={styles.rightSection}>
-              <div className={styles.tabButtons}>
-                {showEducation && (
-                  <div
-                    className={`${styles.tabButton} ${activeTab === "education" ? styles.active : styles.inactive}`}
-                    onClick={() => setActiveTab("education")}
-                  >
-                    {t("profile.education")}
-                  </div>
-                )}
-                {showWork && (
-                  <div
-                    className={`${styles.tabButton} ${activeTab === "work" ? styles.active : styles.inactive}`}
-                    onClick={() => setActiveTab("work")}
-                  >
-                    {t("profile.work")}
-                  </div>
-                )}
-              </div>
-
-              <div className={styles.dynamicContent}>
-                {activeTab === "education" && showEducation && studentData && (
-                  <EducationBlock
-                    educationEntries={studentData.educationEntries}
-                    openIds={openEducationIds}
-                    toggleOpen={toggleOpenEducationId}
-                    collapsed={collapsed}
+            </>
+          ) : (
+            // Десктопная структура: всё как было раньше
+            <>
+              <div className={styles.leftWrapper}>
+                <div className={styles.imageSection}>
+                  <AvatarUploader
+                    currentAvatarUrl={
+                      profile?.avatar
+                        ? `https://lk-stud.api.kreosoft.space/api/Files/${profile.avatar.id}`
+                        : avatarPlaceholder
+                    }
+                    onUploadSuccess={handleUploadSuccess}
                   />
-                )}
-                {activeTab === "work" && showWork && employeeData && (
-                  <WorkBlock
-                    experience={Array.isArray(employeeData.experience) ? employeeData.experience : []}
-                    posts={employeeData.posts || []}
-                    openIds={openWorkIds}
-                    toggleOpen={toggleOpenWorkId}
-                    collapsed={collapsed}
-                  />
-                )}
-                {!showEducation && !showWork && <div>{t("profile.tabsMissing")}</div>}
+                </div>
+                <div className={styles.leftSection}>
+                  {InfoSection}
+                  {ContactsSection}
+                </div>
               </div>
-            </div>
-          </div>
+              <div className={styles.rightSectionWrapper}>
+                <div className={styles.userFullName}>
+                  {profile?.lastName} {profile?.firstName} {profile?.patronymic}
+                </div>
+                <div className={styles.rightSection}>
+                  <div className={styles.tabButtons}>
+                    {showEducation && (
+                      <div
+                        className={`${styles.tabButton} ${activeTab === "education" ? styles.active : styles.inactive}`}
+                        onClick={() => setActiveTab("education")}
+                      >
+                        {t("profile.education")}
+                      </div>
+                    )}
+                    {showWork && (
+                      <div
+                        className={`${styles.tabButton} ${activeTab === "work" ? styles.active : styles.inactive}`}
+                        onClick={() => setActiveTab("work")}
+                      >
+                        {t("profile.work")}
+                      </div>
+                    )}
+                  </div>
+                  <div className={styles.dynamicContent}>
+                    {activeTab === "education" && showEducation && studentData && (
+                      <EducationBlock
+                        educationEntries={studentData.educationEntries}
+                        openIds={openEducationIds}
+                        toggleOpen={toggleOpenEducationId}
+                        collapsed={collapsed}
+                      />
+                    )}
+                    {activeTab === "work" && showWork && employeeData && (
+                      <WorkBlock
+                        experience={Array.isArray(employeeData.experience) ? employeeData.experience : []}
+                        posts={employeeData.posts || []}
+                        openIds={openWorkIds}
+                        toggleOpen={toggleOpenWorkId}
+                        collapsed={collapsed}
+                      />
+                    )}
+                    {!showEducation && !showWork && <div>{t("profile.tabsMissing")}</div>}
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>

@@ -12,7 +12,7 @@
     "gender": "Gender",
     "birthDate": "Birth Date",
     "citizenship": "Citizenship",
-    "snils": "SNILS",
+    "snils": "Snils",
     "email": "Email",
     "contacts": "Contacts",
     "phone": "Phone",
@@ -146,7 +146,8 @@
     "formatOffline": "Offline",
     "link": "Link",
     "description": "Description",
-    "address": "Address"
+    "address": "Address",
+    "participating": "Participating"
   },
   "usermanagement": {
     "title": "Administration",

@@ -53,15 +53,11 @@ const WorkBlock: React.FC<Props> = ({ experience, posts, openIds, toggleOpen, co
 
   const commonExperience = experience.find(exp => exp.type === "Common");
   const pedagogicalExperience = experience.find(exp => exp.type === "Pedagogical");
-
-  const dynamicWidth = collapsed ? "943px" : "814px";
-
   return (
-    <div className={styles.container} style={{ width: dynamicWidth }}>
+    <div className={styles.container}>
       <div className={styles.entry}>
         <div
           className={styles.header}
-          style={{ width: dynamicWidth }}
           onClick={() => toggleOpen("experience")}
         >
           <div className={styles.headerLeft}>{t("profile.workBlock.experience")}</div>
@@ -72,7 +68,7 @@ const WorkBlock: React.FC<Props> = ({ experience, posts, openIds, toggleOpen, co
           />
         </div>
         {experienceOpen && (
-          <div className={styles.content} style={{ width: dynamicWidth }}>
+          <div className={styles.content}>
             <div className={styles.row}>
               <div className={styles.col}>
                 <div className={styles.label}>{t("profile.workBlock.commonExperience")}</div>
@@ -101,7 +97,6 @@ const WorkBlock: React.FC<Props> = ({ experience, posts, openIds, toggleOpen, co
           <div key={post.id} className={styles.entry}>
             <div
               className={styles.header}
-              style={{ width: dynamicWidth }}
               onClick={() => toggleOpen(post.id)}
             >
               <div className={styles.headerLeft}>{post.postName.name}</div>
@@ -112,7 +107,7 @@ const WorkBlock: React.FC<Props> = ({ experience, posts, openIds, toggleOpen, co
               />
             </div>
             {isOpen && (
-              <div className={styles.content} style={{ width: dynamicWidth }}>
+              <div className={styles.content}>
                 <div className={styles.row}>
                   <div className={styles.col}>
                     <div className={styles.label}>{t("profile.workBlock.employmentType")}</div>

@@ -125,7 +125,6 @@ const CurrentEvent = () => {
   const sidebarWidth = collapsed ? 118 : 280;
   const leftOffset = isDesktop ? sidebarWidth + 16 : 94;
 
-  // ------ ВАЖНО: новая логика contentStyle ------
   let contentStyle: React.CSSProperties = {};
   if (isDesktop) {
     contentStyle = { marginLeft: leftOffset, width: `calc(93% - ${leftOffset}px)` };
@@ -134,10 +133,8 @@ const CurrentEvent = () => {
   } else if (windowWidth < 900) {
     contentStyle = { marginLeft: 24, width: "calc(95% - 24px)" };
   } else {
-    // 900 - 1199
     contentStyle = { marginLeft: 74, width: "calc(93% - 94px)" };
   }
-  // ---------------------------------------------
 
   const handleSidebarOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
@@ -218,7 +215,6 @@ const CurrentEvent = () => {
                 >
                   <img src={MenuMini} alt="Menu" />
                 </button>
-                {/* Тайтл убран для авторизованных */}
                 <div className={styles.rightContainer}>
                   <LanguageSelector iconsOnly={true} />
                 </div>
@@ -257,7 +253,6 @@ const CurrentEvent = () => {
           )}
         </header>
 
-        {/* Мобильные хлебные крошки (title только если пользователь авторизован) */}
         {windowWidth < 1200 ? (
           <div className={styles.breadcrumbMobile}>
             {isAuthenticated && (
@@ -308,7 +303,7 @@ const CurrentEvent = () => {
               tabIndex={isRegistered ? -1 : 0}
             >
               {isRegistered
-                ? "Участвую"
+                ? t("events.participating")
                 : regLoading
                 ? t("events.registrationInProgress") || "Регистрация..."
                 : t("events.participate")}

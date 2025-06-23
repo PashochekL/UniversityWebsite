@@ -9,12 +9,11 @@
 }
 
 .pages {
-  width: 163px;
   height: 11px;
   display: flex;
-  justify-content: space-between; /* растягивает цифры на всю ширину */
+  justify-content: center;
   align-items: center;
-  gap: 16px; /* убрал gap, чтобы не мешал равномерному распределению */
+  gap: 16px;
 }
 
 .pageButton {
@@ -29,12 +28,12 @@
   outline: none;
   line-height: 24px;
   vertical-align: middle;
-  text-align: center; /* чтобы текст был по центру каждой кнопки */
+  text-align: center;
 }
 
 .pageButton.active {
   color: #861F41;
-  font-weight: 400; /* если нужно, можно усилить */
+  font-weight: 400;
 }
 
 .arrowButton {

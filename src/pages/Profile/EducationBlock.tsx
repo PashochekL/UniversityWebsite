@@ -36,8 +36,6 @@ interface Props {
 const EducationBlock: React.FC<Props> = ({ educationEntries, openIds, toggleOpen, collapsed }) => {
   const { t } = useTranslation();
 
-  const dynamicWidth = collapsed ? "943px" : "814px";
-
   const getStatusName = (status: string) => {
     if (status === "Является студентом") {
       return t("profile.educationBlock.studentStatus");
@@ -46,14 +44,14 @@ const EducationBlock: React.FC<Props> = ({ educationEntries, openIds, toggleOpen
   };
 
   return (
-    <div className={styles.container} style={{ width: dynamicWidth }}>
+    <div className={styles.container}>
       {educationEntries.map((entry) => {
         const isOpen = openIds.has(entry.id);
         const endYear = entry.educationYears.name.split(" - ").pop();
 
         return (
           <div key={entry.id} className={styles.entry}>
-            <div className={styles.header} style={{ width: dynamicWidth }} onClick={() => toggleOpen(entry.id)}>
+            <div className={styles.header} onClick={() => toggleOpen(entry.id)}>
               <div className={styles.headerLeft}>{entry.educationLevel.name}</div>
               <div className={styles.headerRight}>{getStatusName(entry.educationStatus.name)}</div>
               <img
@@ -64,7 +62,7 @@ const EducationBlock: React.FC<Props> = ({ educationEntries, openIds, toggleOpen
             </div>
 
             {isOpen && (
-              <div className={styles.content} style={{ width: dynamicWidth }}>
+              <div className={styles.content}>
                 <div className={styles.row}>
                   <div className={styles.col}>
                     <div className={styles.label}>{t("profile.educationBlock.yearsOfStudy")}</div>

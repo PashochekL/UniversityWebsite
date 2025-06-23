@@ -26,14 +26,14 @@ const MySidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
   const avatarUrl = useAvatarUrl(isAuthenticated);
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => location.pathname.startsWith(path);
 
   const handleLogout = () => {
     localStorage.clear();
     sessionStorage.clear();
-    
+
     logout && logout();
-    
+
     const isEvents = location.pathname === "/events";
     const isEventId = /^\/events\/[^/]+$/.test(location.pathname);
 

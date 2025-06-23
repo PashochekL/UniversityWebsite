@@ -84,11 +84,6 @@ const Admin: React.FC = () => {
               <div className={styles.headerTitle}>Администрирование</div>
               <div className={styles.headerRight}>
                 <LanguageSelector iconsOnly={true} />
-                {windowWidth >= 1536 && (
-                  <div className={styles.avatarBox} style={{ pointerEvents: "none" }}>
-                    <AvatarMenu avatarUrl={avatarUrl} />
-                  </div>
-                )}
               </div>
             </>
           )}

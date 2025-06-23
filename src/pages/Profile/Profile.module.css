@@ -5,16 +5,35 @@ html, body {
   height: 100%;
 }
 
+.sidebarOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.18);
+  z-index: 1000;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  transition: background 0.3s;
+}
+.sidebarMobile {
+  min-width: 240px;
+  max-width: 80vw;
+  height: 100%;
+  z-index: 1001;
+  animation: slideSidebar 0.3s;
+}
+@keyframes slideSidebar {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
 .pageContainer {
   width: 100%;
   min-height: 1522px;
   background-color: #EFEFEF;
   overflow: hidden;
   transition: padding-left 0.3s ease;
-}
-
-.profilePage :global(._languageDropdown_17hsu_1) {
-  padding-top: 80px;
+  padding-right: 32px;
 }
 
 .headerWrapper {
@@ -25,11 +44,11 @@ html, body {
   background-color: #EFEFEF;
   padding: 0 32px;
   box-sizing: border-box;
-  margin-top: 49px;
+  margin-top: 29px;
 }
 
 .header {
-  width: 1520px;
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -51,15 +70,11 @@ html, body {
   position: relative;
 }
 
-.dropdownContent {
-  position: absolute;
-}
-
 .content {
   display: flex;
   justify-content: flex-start;
   align-items: flex-start;
-  margin-top: 77px;
+  margin-top: 37px;
   gap: 20px;
   padding-left: 32px;
   padding-right: 32px;
@@ -104,7 +119,7 @@ html, body {
 .contactsSection {
   border-radius: 12px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  padding: 32px;
+  padding: 14px 32px 32px 32px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -147,7 +162,7 @@ html, body {
 
 .innerRow {
   width: 100%;
-  height: 44px;
+  min-height: 44px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -181,10 +196,18 @@ html, body {
   background-color: #F9F9F9;
 }
 
+@media (max-width: 1400px) {
+  .innerRow span {
+    white-space: normal;
+    word-break: break-word;
+  }
+}
+
 .rightSectionWrapper {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  width: 100%;
 }
 
 .userFullName {
@@ -197,7 +220,7 @@ html, body {
 }
 
 .rightSection {
-  background-color: #ffffff;
+  background-color: #F9F9F9;
   border-radius: 12px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   position: relative;
@@ -238,13 +261,242 @@ html, body {
   border-bottom: 3px solid #375FFF;
   padding-bottom: 17px;
 }
-
 .tabButton.inactive {
   color: #666666;
   border-bottom: none;
   padding-bottom: 20px;
 }
-
 .dynamicContent {
   padding: 2px 32px 12px 32px;
+}
+
+.menuButton {
+  background: none;
+  border: none;
+  font-size: 28px;
+  padding: 0;
+  margin-right: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+.rightContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.breadcrumbMobile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 67px;
+  margin-bottom: 32px;
+  gap: 16px;
+  position: relative;
+  top: -10px;
+}
+.profileTitleMobile {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 37px;
+  color: #3a3a3a;
+  height: 28px;
+  margin-bottom: 0;
+}
+.breadcrumb {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #375fff;
+  margin-bottom: 40px;
+  display: none;
+}
+
+@media (max-width: 1536px) {
+  .pageContainer {
+    padding-left: 0px !important;
+  }
+  .leftWrapper,
+  .imageSection,
+  .leftSection,
+  .infoSection,
+  .contactsSection {
+    max-width: 397px !important;
+    width: 100% !important;
+  }
+  .imageSection {
+    height: 360px;
+  }
+}
+
+@media (max-width: 1400px) {
+  .leftWrapper,
+  .imageSection,
+  .leftSection,
+  .infoSection,
+  .contactsSection {
+    width: 350px !important;
+    max-width: 100% !important;
+    min-width: 300px;
+  }
+  .imageSection {
+    height: 300px !important;
+  }
+  .userFullName {
+    font-size: 30px !important;
+  }
+}
+
+@media (max-width: 1199px) {
+  .userFullName {
+    font-size: 32px !important;
+  }
+  .breadcrumb {
+    display: none;
+  }
+  .content {
+    margin-top: 0;
+    padding-left: 64px;
+  }
+  .headerWrapper {
+    margin-top: 0;
+    margin-bottom: 32px;
+    padding-left: 64px;
+  }
+  .breadcrumbMobile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 67px;
+    justify-content: space-between;
+    gap: 16px;
+    position: relative;
+    width: 100%;
+    padding-left: 64px;
+    padding-right: 64px;
+    margin-bottom: 0;
+  }
+  .profileTitleMobile {
+    font-family: "Raleway", sans-serif;
+    font-weight: 500;
+    font-size: 40px;
+    color: #3a3a3a;
+    height: 28px;
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 1201px) {
+  .breadcrumbMobile {
+    display: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .pageContainer {
+    padding-right: 0px !important;
+  }
+  .content {
+    padding-left: 32px;
+  }
+  .breadcrumbMobile {
+    padding-left: 32px;
+  }
+  .headerWrapper {
+    padding-left: 32px;
+  }
+  .userFullName {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 900px) {
+  .content {
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 32px;
+    align-items: stretch;
+    margin-top: 16px;
+  }
+
+  .userFullName {
+    order: 1;
+    font-size: 26px !important;
+    margin-bottom: 8px;
+    margin-left: 0;
+    align-self: flex-start;
+    text-align: left;
+    white-space: normal;
+    width: 100%;
+  }
+  .imageSection {
+    order: 2;
+    width: 304px !important;
+    height: 304px !important;
+    margin: 0 auto 20px auto;
+    box-shadow: 0 0 12px 0 rgba(0,0,0,0.09);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  .infoSection {
+    width: 100% !important;
+  }
+  .contactsSection {
+    width: 100% !important;
+  }
+  .imageSection img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .leftSection {
+    order: 3;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    height: auto;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .leftWrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    display: contents;
+  }
+  .rightSectionWrapper {
+    order: 4;
+    width: 100%;
+    margin-top: 0;
+  }
+  .rightSection {
+    width: 100%;
+    margin: 0 auto 12px auto;
+    box-sizing: border-box;
+    border-radius: 12px;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .headerWrapper {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .breadcrumbMobile {
+    padding-left: 16px;
+  }
+  .content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .rightSection {
+    margin-bottom: 100px;
+  }
 }

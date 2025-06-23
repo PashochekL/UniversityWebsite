@@ -3,6 +3,18 @@ import styles from "./ServiceCard.module.css";
 import VectorRightAngle from "../../assets/pagesSelector/VectorRightAngle.svg";
 import { useTranslation } from "react-i18next";
 
+function useIsMobile600() {
+  const [isMobile, setIsMobile] = React.useState(
+    typeof window !== "undefined" ? window.innerWidth <= 600 : false
+  );
+  React.useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth <= 600);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  return isMobile;
+}
+
 interface ServiceCardProps {
   title: string;
   imageSrc: string;
@@ -23,20 +35,58 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
   collapsed
 }) => {
   const { t } = useTranslation();
-  const cardWidth = 1232 - (collapsed ? 0 : 163);
-  const cardIner = 1184 - (collapsed ? 0 : 164);
-  const cardText = 993 - (collapsed ? 0 : 164);
+  const isMobile = useIsMobile600();
+
+  if (isMobile) {
+    return (
+      <div className={styles.card}>
+        <div className={styles.cardInner}>
+          <div className={styles.cardContent}>
+            <img
+              src={imageSrc}
+              alt={title}
+              className={styles.cardImage}
+              width={175}
+              height={75}
+            />
+            <div className={styles.cardTitle}>{title}</div>
+            <div className={styles.cardText}>
+              <div className={styles.cardTextTop}>{descriptionTop}</div>
+              <div className={styles.cardTextBottom}>
+                <div className={styles.cardTextBottomHeader}>
+                  {t("usefulservice.termsOfDistribution")}
+                </div>
+                <div className={styles.cardTextBottomText}>
+                  {descriptionBottomHeader}
+                </div>
+              </div>
+            </div>
+            <a
+              href={linkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.cardButton}
+            >
+              <span className={styles.buttonText}>
+                {t("usefulservice.goToSite", "Перейти на сайт")}
+              </span>
+              <img
+                src={VectorRightAngle}
+                alt=""
+                className={styles.buttonIcon}
+                aria-hidden="true"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className={styles.card}
-      style={{ width: cardWidth, transition: 'all 0.3s ease' }}
-    >
-      <div className={styles.cardInner}
-        style={{ width: cardIner, transition: 'all 0.3s ease' }}
-      >
-        <div className={styles.cardHeader}
-          style={{ width: cardIner, transition: 'all 0.3s ease' }}
-        >
+    <div className={styles.card}>
+      <div className={styles.cardInner}>
+        <div className={styles.cardHeader}>
           <div className={styles.cardTitle}>{title}</div>
           <a
             href={linkUrl}
@@ -44,7 +94,9 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
             rel="noopener noreferrer"
             className={styles.cardButton}
           >
-            <span className={styles.buttonText}>{t("usefulservice.goToSite", "Перейти на сайт")}</span>
+            <span className={styles.buttonText}>
+              {t("usefulservice.goToSite", "Перейти на сайт")}
+            </span>
             <img
               src={VectorRightAngle}
               alt=""
@@ -53,9 +105,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
             />
           </a>
         </div>
-        <div className={styles.cardContent}
-          style={{ width: cardIner, transition: 'all 0.3s ease' }}
-        >
+        <div className={styles.cardContent}>
           <img
             src={imageSrc}
             alt={title}
@@ -63,21 +113,15 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
             width={175}
             height={75}
           />
-          <div className={styles.cardText}
-            style={{ width: cardText, transition: 'all 0.3s ease' }}
-          >
-            <div className={styles.cardTextTop}
-              style={{ width: cardText, transition: 'all 0.3s ease' }}
-            >{descriptionTop}</div>
-            <div className={styles.cardTextBottom}
-              style={{ width: cardText, transition: 'all 0.3s ease' }}
-            >
-              <div className={styles.cardTextBottomHeader}
-                style={{ width: cardText, transition: 'all 0.3s ease' }}
-              >
-                {descriptionBottomHeader || t("usefulservice.termsOfDistribution")}
+          <div className={styles.cardText}>
+            <div className={styles.cardTextTop}>{descriptionTop}</div>
+            <div className={styles.cardTextBottom}>
+              <div className={styles.cardTextBottomHeader}>
+                {t("usefulservice.termsOfDistribution")}
               </div>
-              <div className={styles.cardTextBottomText}>{descriptionBottom}</div>
+              <div className={styles.cardTextBottomText}>
+                {descriptionBottomHeader}
+              </div>
             </div>
           </div>
         </div>
