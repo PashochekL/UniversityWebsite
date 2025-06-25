@@ -259,7 +259,7 @@ const AdminEvents = () => {
                   if (document.activeElement instanceof HTMLElement) {
                     document.activeElement.blur();
                   }
-                  alert("Добавить мероприятие (реализовать переход)");
+                  navigate("/admin/events/create");
                 }}
               >
                 {t("admin.addEvents")}

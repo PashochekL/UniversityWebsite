@@ -15,6 +15,7 @@ import AdminRoute from "./components/AdminRoute/AdminRoute";
 import UserDetails from "./pages/UserDetails/UserDetails";
 import AdminServices from "./pages/AdminServices/AdminServices";
 import AdminEvents from "./pages/AdminEvents/AdminEvents";
+import AdminEventCreate from "./pages/AdminEventCreate/AdminEventCreate";
 
 const App: React.FC = () => {
   return (
@@ -94,6 +95,16 @@ const App: React.FC = () => {
               <ProtectedRoute>
                 <AdminRoute>
                   <AdminEvents />
+                </AdminRoute>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/events/create"
+            element={
+              <ProtectedRoute>
+                <AdminRoute>
+                  <AdminEventCreate />
                 </AdminRoute>
               </ProtectedRoute>
             }

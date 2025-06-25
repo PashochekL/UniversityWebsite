@@ -233,6 +233,19 @@
     "dates": "Event Date(s)",
     "format": "Event format",
     "timeStart": "Start time",
-    "timeEnd": "End time"
+    "timeEnd": "End time",
+    "createTitle": "Create an event",
+    "description": "Event description",
+    "auditoryStudents": "Students",
+    "auditoryTeachers": "Teachers",
+    "auditoryAll": "All",
+    "needRegistration": "Registration required",
+    "registrationEndDate": "Registration end date",
+    "link": "Link",
+    "notification": "Event notification",
+    "addToDigest": "Include event in digest",
+    "digestText": "Text for digest",
+    "uploadPicture": "Upload picture",
+    "timeLabel": "Time"
   }
 }

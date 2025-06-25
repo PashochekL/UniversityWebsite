@@ -233,6 +233,19 @@
     "dates": "Дата(ы) проведения",
     "format": "Формат мероприятия",
     "timeStart": "Время начала",
-    "timeEnd": "Время окончания"
+    "timeEnd": "Время окончания",
+    "createTitle": "Создание мероприятия",
+    "description": "Описание мероприятия",
+    "auditoryStudents": "Студенты",
+    "auditoryTeachers": "Преподаватели",
+    "auditoryAll": "Все",
+    "needRegistration": "Необходима регистрация",
+    "registrationEndDate": "Дата окончания регистрации",
+    "link": "Ссылка",
+    "notification": "Уведомление о мероприятии",
+    "addToDigest": "Включить мероприятие в дайджест",
+    "digestText": "Текст для дайджеста",
+    "uploadPicture": "Загрузить картинку",
+    "timeLabel": "Время"
   }
 }

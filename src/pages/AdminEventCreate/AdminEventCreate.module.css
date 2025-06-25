@@ -1,0 +1,134 @@
+.pageWrapper { 
+    display: flex; 
+    min-height: 100vh; 
+}
+
+.sidebarContainer { 
+    min-width: 72px; 
+}
+
+.content { 
+    flex: 1; 
+    padding: 24px 0 0 0; 
+}
+
+.header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.headerTitle { 
+    font-size: 2rem; 
+    font-weight: bold; 
+}
+
+.breadcrumb { 
+    margin: 24px 0 16px 0; 
+    font-size: 0.98rem; 
+}
+
+.breadcrumbLink { 
+    color: #375fff; 
+    cursor: pointer; 
+}
+
+.breadcrumbActive { 
+    color: #232323; 
+    font-weight: 500; 
+}
+
+.breadcrumbDivider { 
+    margin: 0 8px; 
+    color: #888; 
+}
+
+.mainArea { 
+    background: #fff; 
+    border-radius: 16px; 
+    padding: 36px 32px; 
+    box-shadow: 0 2px 18px #ececec; 
+}
+
+.eventsTitle { 
+    font-size: 2.2rem; 
+    margin-bottom: 28px; 
+}
+
+.eventForm { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 18px; 
+}
+
+.input, .select { 
+    width: 100%; 
+    padding: 11px 12px; 
+    font-size: 1rem; 
+    border-radius: 8px; 
+    border: 1px solid #d1d5db; 
+}
+
+.inputWithIcon { 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+}
+
+.switchLabel { 
+    display: flex; 
+    align-items: center; 
+    gap: 7px; 
+    font-weight: 400; 
+}
+
+.row { 
+    display: flex; 
+    gap: 16px; 
+}
+
+.section { 
+    margin-bottom: 10px; 
+}
+
+.quill { 
+    background: #f5f5f5; 
+    border-radius: 8px; 
+}
+
+.fileUpload { 
+    display: flex; 
+    align-items: center; 
+    gap: 16px; 
+    background: #f7f8fa; 
+    border-radius: 12px; 
+    padding: 14px 18px; 
+    border: 1px dashed #d1d5db; 
+}
+
+.fileLabel { 
+    cursor: pointer; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+}
+
+.fileInput { 
+    display: none; 
+}
+
+.buttonsRow { 
+    display: flex; 
+    gap: 16px; 
+    margin-top: 20px; 
+}
+
+.saveBtn { 
+    background: #375fff; 
+    color: #fff; 
+}
+
+.cancelBtn { 
+    background: #f7f7f7; 
+    color: #232323; 
+}
