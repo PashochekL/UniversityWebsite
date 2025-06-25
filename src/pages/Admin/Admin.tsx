@@ -81,7 +81,7 @@ const Admin: React.FC = () => {
             </>
           ) : (
             <>
-              <div className={styles.headerTitle}>Администрирование</div>
+              <div className={styles.headerTitle}>{t("admin.breadcrumbAdmin")}</div>
               <div className={styles.headerRight}>
                 <LanguageSelector iconsOnly={true} />
               </div>
@@ -89,59 +89,66 @@ const Admin: React.FC = () => {
           )}
         </div>
         {windowWidth < 1200 && (
-          <div className={styles.adminTitle}>Администрирование</div>
+          <div className={styles.adminTitle}>{t("admin.breadcrumbAdmin")}</div>
         )}
 
         <div className={styles.breadcrumb}>
-          Главная
+          <span
+            className={styles.breadcrumbLink}
+            style={{ cursor: "pointer" }}
+            onClick={() => navigate("/events")}
+          >
+            {t("admin.breadcrumbHome")}
+          </span>
           <span className={styles.breadcrumbDivider}>/</span>
-          <span className={styles.breadcrumbActive}>Администрирование</span>
+          <span className={styles.breadcrumbActive}>{t("admin.breadcrumbAdmin")}</span>
         </div>
 
         <div className={styles.mainBlocks}>
-          <div className={styles.card}>
+          <div
+            className={styles.card}
+            onClick={() => navigate("/admin/users")}
+            tabIndex={0}
+            role="button"
+            onKeyDown={e => { if (e.key === "Enter" || e.key === " ") navigate("/admin/users") }}
+          >
             <div className={styles.cardTitle}>
               <img src={AdminPeople} alt="Пользователи" style={{ width: 22, height: 22 }} />
-              <button
-                className={styles.cardLink}
-                type="button"
-                onClick={() => navigate("/admin/users")}
-              >
-                Пользователи
-              </button>
+              <span className={styles.cardLink}>{t("admin.users")}</span>
             </div>
             <div className={styles.cardText}>
-              Просматривайте список всех пользователей платформы и получайте подробную информацию о каждом.
+              {t("admin.usersText")}
             </div>
           </div>
-          <div className={styles.card}>
+          <div
+            className={styles.card}
+            onClick={() => navigate("/admin/usefulservices")}
+            tabIndex={0}
+            role="button"
+            onKeyDown={e => { if (e.key === "Enter" || e.key === " ") navigate("/admin/usefulservices") }}
+          >
             <div className={styles.cardTitle}>
               <img src={LinkIcon} alt="Полезные сервисы" style={{ width: 22, height: 22 }} />
-              <button
-                className={styles.cardLink}
-                type="button"
-                onClick={() => navigate("/admin/usefulservices")}
-              >
-                Полезные сервисы
-              </button>
+              <span className={styles.cardLink}>{t("admin.services")}</span>
             </div>
             <div className={styles.cardText}>
-              Управляйте сервисами платформы: добавляйте новые, редактируйте или удаляйте существующие.
+              {t("admin.servicesText")}
             </div>
           </div>
-          <div className={styles.card}>
-            <div className={styles.cardTitle}>
-              <img src={MapIcon} alt="Мероприятия" style={{ width: 22, height: 22 }} />
-              <button
-                className={styles.cardLink}
-                type="button"
-                // onClick={() => navigate("/admin/events")}
-              >
-                Мероприятия
-              </button>
-            </div>
+          <div
+            className={styles.card}
+            onClick={() => navigate("/admin/events")}
+            tabIndex={0}
+            role="button"
+            onKeyDown={e => { if (e.key === "Enter" || e.key === " ") navigate("/admin/events") }}
+            style={{ cursor: "pointer" }}
+          >
+          <div className={styles.cardTitle}>
+            <img src={MapIcon} alt="Мероприятия" style={{ width: 22, height: 22 }} />
+            <span className={styles.cardLink}>{t("admin.events")}</span>
+          </div>
             <div className={styles.cardText}>
-              Следите за всеми мероприятиями: создавайте, редактируйте и удаляйте события для пользователей.
+              {t("admin.eventsText")}
             </div>
           </div>
         </div>

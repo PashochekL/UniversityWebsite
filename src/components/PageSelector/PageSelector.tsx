@@ -18,20 +18,46 @@ const PageSelector: React.FC<PageSelectorProps> = ({ pageCount, currentPage, onP
     if (currentPage < pageCount) onPageChange(currentPage + 1);
   };
 
-  const pages = [];
+  const getPages = () => {
+    const pages: (number | string)[] = [];
 
-  const firstPagesCount = Math.min(5, pageCount);
+    if (pageCount <= 7) {
+      // Мало страниц — показываем все
+      for (let i = 1; i <= pageCount; i++) pages.push(i);
+      return pages;
+    }
 
-  for (let i = 1; i <= firstPagesCount; i++) {
-    pages.push(i);
-  }
+    pages.push(1);
 
-  if (pageCount > 6) {
-    pages.push("ellipsis");
+    let start = Math.max(2, currentPage - 2);
+    let end = Math.min(pageCount - 1, currentPage + 2);
+
+    if (currentPage <= 4) {
+      start = 2;
+      end = 6;
+    } else if (currentPage >= pageCount - 3) {
+      start = pageCount - 5;
+      end = pageCount - 1;
+    }
+
+    if (start > 2) {
+      pages.push("ellipsis");
+    }
+
+    for (let i = start; i <= end; i++) {
+      pages.push(i);
+    }
+
+    if (end < pageCount - 1) {
+      pages.push("ellipsis");
+    }
+
     pages.push(pageCount);
-  } else if (pageCount === 6) {
-    pages.push(6);
-  }
+
+    return pages;
+  };
+
+  const pages = getPages();
 
   return (
     <div className={styles.pageSelector}>
@@ -42,7 +68,7 @@ const PageSelector: React.FC<PageSelectorProps> = ({ pageCount, currentPage, onP
       <div className={styles.pages}>
         {pages.map((page, index) =>
           page === "ellipsis" ? (
-            <span key={"ellipsis-" + index}>...</span>
+            <span key={"ellipsis-" + index} className={styles.ellipsis}>...</span>
           ) : (
             <button
               key={page}
