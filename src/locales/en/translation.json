@@ -168,5 +168,27 @@
     "phone1": "Phone",
     "phone2": "Phone 2",
     "additionalEmail": "Additional Email"
+  },
+  "adminservice": {
+    "title": "Useful Services",
+    "breadcrumbHome": "Home",
+    "breadcrumbAdmin": "Administration",
+    "breadcrumbCurrent": "Useful Services",
+    "externalservices": "External Services",
+    "addService": "Add Service",
+    "editService": "Edit Service",
+    "createService": "SAVE",
+    "closeService": "CLOSE",
+    "serviceName": "Service Name",
+    "link": "Link",
+    "type": "Type",
+    "description": "Description",
+    "termsOfDistribution": "Terms of distribution",
+    "uploadImage": "Upload image",
+    "categoryLabels": {
+      "ForAll": "For All",
+      "Students": "Student",
+      "Employees": "Employee"
+    }
   }
 }

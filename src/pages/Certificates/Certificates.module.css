@@ -36,6 +36,7 @@ html, body {
   display: flex;
   flex-direction: column;
   transition: left 0.3s ease, width 0.3s ease;
+  font-variant-numeric: lining-nums;
 }
 
 .header {

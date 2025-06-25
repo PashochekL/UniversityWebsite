@@ -13,6 +13,7 @@ import "./i18n";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./components/AdminRoute/AdminRoute";
 import UserDetails from "./pages/UserDetails/UserDetails";
+import AdminServices from "./pages/AdminServices/AdminServices";
 
 const App: React.FC = () => {
   return (
@@ -72,6 +73,16 @@ const App: React.FC = () => {
               <ProtectedRoute>
                 <AdminRoute>
                   <UserDetails />
+                </AdminRoute>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/usefulservices"
+            element={
+              <ProtectedRoute>
+                <AdminRoute>
+                  <AdminServices />
                 </AdminRoute>
               </ProtectedRoute>
             }

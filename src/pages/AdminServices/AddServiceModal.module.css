@@ -1,0 +1,185 @@
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.24);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 30;
+}
+
+.modalWrapper {
+  background: #fff;
+  border-radius: 8px;
+  padding: 64px 40px 40px 40px;
+  min-width: 320px;
+  max-width: 640px;
+  width: 95vw;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  gap: 24px;
+}
+
+.closeBtn {
+  position: absolute;
+  right: 34px;
+  top: 24px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: #3A3A3A;
+  cursor: pointer;
+}
+
+.modalTitle {
+  font-family: Roboto;
+  font-weight: 500;
+  font-size: 20px;
+  color: #3A3A3A;
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.modalContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 640px;
+}
+
+.selectBlock {
+  position: relative;
+}
+
+.selectLabel {
+  position: absolute;
+  left: 18px;
+  top: -12px;
+  background: #fff;
+  padding: 0 4px;
+  font-family: Roboto;
+  font-weight: 500;
+  font-size: 14px;
+  color: #9D9D9D;
+  height: 17px;
+  z-index: 2;
+}
+
+.inputBlock, .textareaBlock {
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #3A3A3A80;
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  height: 38px;
+  font-variant-numeric: lining-nums !important;
+}
+
+.textareaBlock {
+  height: 138px;
+}
+
+.inputLabel {
+  position: absolute;
+  top: -12px;
+  background: #fff;
+  padding: 0 4px;
+  font-family: Roboto;
+  font-weight: 500;
+  font-size: 14px;
+  color: #9D9D9D;
+  height: 17px;
+  z-index: 2;
+}
+
+.inputInner {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  min-height: unset;
+  height: 100%;
+}
+
+.input {
+  border: none;
+  outline: none;
+  font-family: Roboto;
+  font-weight: 500;
+  font-size: 16px;
+  color: #3A3A3A;
+  width: 100%;
+  background: transparent;
+  height: 19px;
+  margin-bottom: 0;
+  padding: 0;
+}
+
+.textarea {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-family: Roboto;
+  font-weight: 500;
+  font-size: 16px;
+  color: #3A3A3A;
+  background: transparent;
+  overflow-y: auto;
+  height: 100%;
+  padding: 0;
+}
+
+.uploadBlock {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 70px;
+  border: 1px dashed #666666;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 0 16px;
+  justify-content: center;
+}
+
+.uploadLabel {
+  font-family: Roboto;
+  font-weight: 500;
+  font-size: 16px;
+  color: #8282A1;
+}
+
+.buttonsBlock {
+  display: flex;
+  height: 49px;
+  gap: 16px;
+}
+
+.saveBtn, .cancelBtn, .fakeBtn {
+  flex: 1;
+  height: 100%;
+}
+
+.saveBtn {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.cancelBtn {
+  background: #fff !important;
+  color: #3A3A3A !important;
+  border: 1px solid #3A3A3A !important;
+  box-shadow: none !important;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  .modalWrapper {
+    padding: 32px 8px 16px 8px;
+    min-width: unset;
+  }
+}

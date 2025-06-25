@@ -43,6 +43,7 @@ html, body {
   padding-right: 24px;
   box-sizing: border-box;
   transition: margin-left 0.3s, padding-left 0.3s, width 0.3s;
+  font-variant-numeric: lining-nums;
 }
 
 .header {

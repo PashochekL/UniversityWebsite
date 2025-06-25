@@ -8,6 +8,7 @@
   font-weight: 500;
   font-size: 16px;
   color: #3a3a3a;
+  font-variant-numeric: lining-nums;
 }
 
 .entry {
@@ -56,6 +57,7 @@
   flex-direction: column;
   overflow-y: auto;
   gap: 4px;
+  font-variant-numeric: lining-nums;
 }
 
 .container, .header, .content {

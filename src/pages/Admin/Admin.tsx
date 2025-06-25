@@ -120,7 +120,7 @@ const Admin: React.FC = () => {
               <button
                 className={styles.cardLink}
                 type="button"
-                // onClick={() => navigate("/admin/usefulservices")}
+                onClick={() => navigate("/admin/usefulservices")}
               >
                 Полезные сервисы
               </button>

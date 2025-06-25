@@ -168,5 +168,27 @@
     "phone1": "Телефон",
     "phone2": "Телефон 2",
     "additionalEmail": "Доп. E-mail"
+  },
+  "adminservice": {
+    "title": "Полезные сервисы",
+    "breadcrumbHome": "Главная",
+    "breadcrumbAdmin": "Администрирование",
+    "breadcrumbCurrent": "Полезные сервисы",
+    "externalservices": "Внешние сервисы",
+    "addService": "Добавление сервиса",
+    "editService": "Редактирование сервиса",
+    "createService": "СОХРАНИТЬ",
+    "closeService": "ОТМЕНИТЬ",
+    "serviceName": "Название сервиса",
+    "link": "Ссылка",
+    "type": "Тип",
+    "description": "Описание",
+    "termsOfDistribution": "Условия предоставления",
+    "uploadImage": "Загрузить изображение",
+    "categoryLabels": {
+      "ForAll": "Общее",
+      "Students": "Студент",
+      "Employees": "Сотрудник"
+    }
   }
 }
