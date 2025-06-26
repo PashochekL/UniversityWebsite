@@ -178,8 +178,8 @@
   }
 
   .detailsFinished {
-    height: auto; /* вместо фиксированной высоты */
-    max-height: 80px; /* ограничение по высоте */
+    height: auto;
+    max-height: 80px;
     overflow: auto;
   }
 

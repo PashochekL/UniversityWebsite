@@ -567,13 +567,62 @@
 
 
 @media (max-width: 900px) {
-  .outerContainer { padding: 12px 8px; }
   .eventImage { height: 180px; }
   .detailsMapArea { flex-direction: column; height: auto; min-height: 0; }
   .mapBlock { min-width: 0; width: 100%; height: 180px; }
 }
 @media (max-width: 600px) {
-  .outerContainer { padding: 6px; border-radius: 8px; }
+  .content { padding: 36px 18px 0 18px; }
   .eventImage { height: 120px; }
   .detailsMapArea { gap: 8px; }
+}
+
+.mobileAdminTitle {
+  font-size: 32px;
+  font-weight: 500;
+  color: #3A3A3A;
+  margin-bottom: 4px;
+  margin-top: 0;
+  font-family: 'Raleway', Arial, sans-serif;
+  line-height: 1;
+  display: block;
+}
+
+@media (min-width: 1200px) {
+  .mobileAdminTitle { display: none; }
+}
+@media (max-width: 1200px) {
+  .headerTitle { display: none; }
+}
+
+@media (max-width: 699px) {
+  .eventHeaderRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .eventTitleMobile {
+    font-size: 22px;
+    font-weight: 500;
+    color: #3A3A3A;
+    margin-bottom: 8px;
+    word-break: break-word;
+  }
+  .eventHeaderActionsMobile {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .iconActions {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 470px) {
+  .outerContainer { padding: 14px 16px; }
+  .mobileAdminTitle { font-size: 26px; }
+  .eventTitleMobile { font-size: 20px; }
 }

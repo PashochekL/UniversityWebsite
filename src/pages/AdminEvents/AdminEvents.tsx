@@ -46,10 +46,8 @@ const AdminEvents = () => {
   const { t } = useTranslation();
   const notify = useNotification();
 
-  // url search params
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // --- state c URL ---
   const getParam = (key: string, def = "") => searchParams.get(key) || def;
 
   const getInitialPage = () => {
@@ -62,7 +60,6 @@ const AdminEvents = () => {
     return Math.min(urlPageSize, MAX_PAGE_SIZE);
   };
 
-  // фильтры
   const [status, setStatus] = useState(getParam("status", ""));
   const [eventType, setEventType] = useState(getParam("eventType", ""));
   const [format, setFormat] = useState(getParam("format", ""));
@@ -70,7 +67,6 @@ const AdminEvents = () => {
   const [searchTitle, setSearchTitle] = useState(getParam("name", ""));
   const [filtersOpen, setFiltersOpen] = useState(false);
 
-  // активные фильтры, по которым идет запрос (они же в url)
   const [activeStatus, setActiveStatus] = useState(getParam("status", ""));
   const [activeEventType, setActiveEventType] = useState(getParam("eventType", ""));
   const [activeFormat, setActiveFormat] = useState(getParam("format", ""));
@@ -86,7 +82,6 @@ const AdminEvents = () => {
   const dateInputRef = useRef(null);
   const navigate = useNavigate();
 
-  // Опции фильтров
   const STATUS_OPTIONS = [
     { value: "", label: t("admin.statusAll", "— Все статусы —") },
     { value: "Draft", label: t("admin.statusDraft", "Черновик") },
@@ -105,7 +100,6 @@ const AdminEvents = () => {
     { value: "Offline", label: t("admin.formatOffline", "Оффлайн") },
   ];
 
-  // синхронизируем url при изменении фильтров/page
   useEffect(() => {
     const params = new URLSearchParams();
 
@@ -123,10 +117,8 @@ const AdminEvents = () => {
     else params.delete("name");
 
     setSearchParams(params, { replace: true });
-    // eslint-disable-next-line
   }, [page, pageSize, activeStatus, activeEventType, activeFormat, activeDate, activeName]);
 
-  // защищаем от pageSize > MAX_PAGE_SIZE
   useEffect(() => {
     if (pageSize > MAX_PAGE_SIZE) setPageSize(MAX_PAGE_SIZE);
   }, [pageSize]);
@@ -148,7 +140,6 @@ const AdminEvents = () => {
       setEvents(res.data.results || []);
       setTotal(res.data.metaData?.totalItemCount || 0);
 
-      // если пустая страница (например, руками набрали page=10000) — сбросим на первую страницу
       if ((res.data.results?.length === 0) && page > 1) {
         setPage(1);
       }
@@ -160,7 +151,6 @@ const AdminEvents = () => {
 
   useEffect(() => {
     fetchEvents();
-    // eslint-disable-next-line
   }, [activeStatus, activeEventType, activeFormat, activeDate, activeName, page, pageSize]);
 
   useEffect(() => {

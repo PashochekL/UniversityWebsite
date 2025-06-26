@@ -43,7 +43,11 @@ const UserDetails: React.FC = () => {
         const resp = await api.get(`/api/User/${id}`);
         setUser(resp.data);
       } catch (e) {
-        setUser(null);
+        if (e?.response?.status === 400 || e?.response?.status === 404) {
+          navigate("/404", { replace: true });
+        } else {
+          setUser(null);
+        }
       }
     };
     fetchUser();
@@ -59,17 +63,14 @@ const UserDetails: React.FC = () => {
     return <div>{t("usermanagement.notFound")}</div>;
   }
 
-  // Фото
   const avatarUrl = user.avatar && user.avatar.id
     ? `https://lk-stud.api.kreosoft.space/api/Files/${user.avatar.id}`
     : avatarPlaceholder;
 
-  // Контакты
   const phone1 = user.contacts?.find(c => c.type.toLowerCase() === "phone")?.value || "—";
   const phone2 = user.contacts?.filter(c => c.type.toLowerCase() === "phone")[1]?.value || "—";
   const additionalEmail = user.contacts?.find(c => c.type.toLowerCase() === "email")?.value || "—";
 
-  // Перевод gender
   const getGenderText = (gender: string | undefined) => {
     if (!gender) return "—";
     if (gender.toLowerCase() === "male") return t("profile.gender.male", "Мужской");
@@ -83,7 +84,6 @@ const UserDetails: React.FC = () => {
     return d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric" });
   };
 
-  // Оверлей при sidebarOpen и <1200
   const handleSidebarOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
       setSidebarOpen(false);
@@ -101,7 +101,6 @@ const UserDetails: React.FC = () => {
 
   return (
     <div className={styles.pageWrapper}>
-      {/* Мобильный Sidebar */}
       {windowWidth < 1200 && sidebarOpen && (
         <div className={styles.sidebarOverlay} onClick={handleSidebarOverlayClick}>
           <div className={styles.sidebarMobile}>
@@ -109,7 +108,6 @@ const UserDetails: React.FC = () => {
           </div>
         </div>
       )}
-      {/* Десктопный Sidebar */}
       {windowWidth >= 1200 && (
         <MySidebar collapsed={collapsed} setCollapsed={handleSidebarCollapseChange} />
       )}
@@ -143,10 +141,10 @@ const UserDetails: React.FC = () => {
         </div>
 
         {window.innerWidth < 1200 && (
-  <div className={styles.mobileAdminTitle}>
-    {t("usermanagement.title", "Администрирование")}
-  </div>
-)}
+          <div className={styles.mobileAdminTitle}>
+            {t("usermanagement.title", "Администрирование")}
+          </div>
+        )}
 
         <div className={styles.breadcrumb}>
           <span className={styles.breadcrumbLink} onClick={() => navigate("/events")}>

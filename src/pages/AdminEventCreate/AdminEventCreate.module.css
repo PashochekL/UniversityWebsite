@@ -1,134 +1,164 @@
-.pageWrapper { 
-    display: flex; 
-    min-height: 100vh; 
+.pageWrapper {
+  display: flex;
+  height: 100vh;
+}
+.sidebarOverlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.2);
+  z-index: 100;
+}
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 32px 40px 32px 40px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  margin-bottom: 18px;
+}
+.menuButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-right: 10px;
+  display: flex;
+}
+.headerTitle {
+  font-size: 40px;
+  font-weight: 500;
+  color: #3A3A3A;
+}
+.headerRight {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.breadcrumb, .breadcrumbArea {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #3A3A3A;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.title2 {
+  font-family: Raleway;
+  font-weight: 500;
+  font-size: 32px;
+}
+.adminTitle {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.breadcrumbLink {
+  color: #375fff;
+  cursor: pointer;
+}
+.breadcrumbDivider {
+  margin: 0 4px;
+}
+.breadcrumbActive {
+  color: #23262f;
+  font-weight: 500;
+}
+.mainArea {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 1px 4px rgba(40, 41, 61, 0.04);
+  padding: 32px 32px 24px 32px;
+  margin-top: 6px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+.eventTitle {
+  margin-bottom: 24px;
+}
+.inputsArea {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.stub {
+  color: #b1b5c3;
+  font-size: 17px;
+  text-align: center;
+  margin: 50px 0;
+}
+@media (max-width: 1200px) {
+  .sidebarContainer {
+    display: none;
+  }
+  .content {
+    padding: 20px 8px 16px 8px;
+  }
+  .header {
+    min-height: 44px;
+    padding-left: 4px;
+  }
+  .breadcrumb, .breadcrumbArea {
+    font-size: 13px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .mainArea {
+    padding: 16px 10px 10px 10px;
+    border-radius: 12px;
+  }
 }
 
-.sidebarContainer { 
-    min-width: 72px; 
+.inputBlock {
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid #3A3A3A80;
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
 }
 
-.content { 
-    flex: 1; 
-    padding: 24px 0 0 0; 
+.inputLabel {
+  position: absolute;
+  top: -10px;
+  left: 18px;
+  background: #F9F9F9;
+  padding: 0 4px;
+  font-family: Roboto, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #9D9D9D;
+  height: 17px;
+  z-index: 2;
 }
 
-.header { 
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
+.inputInner {
+  min-height: 27px;
+  display: flex;
+  align-items: center;
+  height: 100%;
 }
 
-.headerTitle { 
-    font-size: 2rem; 
-    font-weight: bold; 
-}
-
-.breadcrumb { 
-    margin: 24px 0 16px 0; 
-    font-size: 0.98rem; 
-}
-
-.breadcrumbLink { 
-    color: #375fff; 
-    cursor: pointer; 
-}
-
-.breadcrumbActive { 
-    color: #232323; 
-    font-weight: 500; 
-}
-
-.breadcrumbDivider { 
-    margin: 0 8px; 
-    color: #888; 
-}
-
-.mainArea { 
-    background: #fff; 
-    border-radius: 16px; 
-    padding: 36px 32px; 
-    box-shadow: 0 2px 18px #ececec; 
-}
-
-.eventsTitle { 
-    font-size: 2.2rem; 
-    margin-bottom: 28px; 
-}
-
-.eventForm { 
-    display: flex; 
-    flex-direction: column; 
-    gap: 18px; 
-}
-
-.input, .select { 
-    width: 100%; 
-    padding: 11px 12px; 
-    font-size: 1rem; 
-    border-radius: 8px; 
-    border: 1px solid #d1d5db; 
-}
-
-.inputWithIcon { 
-    display: flex; 
-    align-items: center; 
-    gap: 8px; 
-}
-
-.switchLabel { 
-    display: flex; 
-    align-items: center; 
-    gap: 7px; 
-    font-weight: 400; 
-}
-
-.row { 
-    display: flex; 
-    gap: 16px; 
-}
-
-.section { 
-    margin-bottom: 10px; 
-}
-
-.quill { 
-    background: #f5f5f5; 
-    border-radius: 8px; 
-}
-
-.fileUpload { 
-    display: flex; 
-    align-items: center; 
-    gap: 16px; 
-    background: #f7f8fa; 
-    border-radius: 12px; 
-    padding: 14px 18px; 
-    border: 1px dashed #d1d5db; 
-}
-
-.fileLabel { 
-    cursor: pointer; 
-    display: flex; 
-    align-items: center; 
-    gap: 10px; 
-}
-
-.fileInput { 
-    display: none; 
-}
-
-.buttonsRow { 
-    display: flex; 
-    gap: 16px; 
-    margin-top: 20px; 
-}
-
-.saveBtn { 
-    background: #375fff; 
-    color: #fff; 
-}
-
-.cancelBtn { 
-    background: #f7f7f7; 
-    color: #232323; 
+.input {
+  border: none;
+  outline: none;
+  font-family: Roboto, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #3A3A3A;
+  width: 100%;
+  background: transparent;
+  height: 28px;
+  margin-bottom: 0;
+  padding: 0;
 }

@@ -11,7 +11,7 @@ export interface EventInfo {
   format: string;
   dateTimeFrom?: string;
   dateTimeTo?: string;
-  status?: string; // добавлен статус!
+  status?: string;
 }
 
 interface EventCardProps {

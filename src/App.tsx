@@ -124,6 +124,7 @@ const App: React.FC = () => {
               }
             />
             <Route path="*" element={<NotFoundPage />} />
+            <Route path="/404" element={<NotFoundPage />} />
           </Routes>
         </Router>
       </NotificationProvider>

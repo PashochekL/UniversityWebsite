@@ -47,7 +47,6 @@ const StudentCertificates: React.FC<Props> = ({ certificates, loading }) => {
 
   const isSmallScreen = windowWidth < 1200;
 
-  // Вот здесь добавил функцию для рендера заголовка
   const renderCertificateTitle = (cert: Certificate) => (
     <div className={styles.title}>
       {t("certificates.certificateFrom")} {new Date(cert.dateOfForming).toLocaleString()}
@@ -234,10 +233,10 @@ const StudentCertificates: React.FC<Props> = ({ certificates, loading }) => {
                       : (
                         <div className={styles.details}>
                           <div>
-                            Тип справки: <span>{getTypeRussian(cert)}</span>
+                            {t("certificates.certificateType")}: <span>{getTypeRussian(cert)}</span>
                           </div>
                           <div>
-                            Вид справки:{" "}
+                            {t("certificates.certificateForm")}:{" "}
                             <span>
                               {cert.receiveTypeEnumDto?.name === "Paper"
                                 ? "Бумажная"

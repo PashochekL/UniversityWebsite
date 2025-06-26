@@ -3,6 +3,7 @@ import Cropper from "react-easy-crop";
 import styles from "./AvatarUploader.module.css";
 import getCroppedImg from "./CropImage";
 import api from "../../token/refresh";
+import { useTranslation } from "react-i18next";
 
 interface Area {
   x: number;
@@ -28,6 +29,7 @@ const AvatarUploader: React.FC<Props> = ({
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
   const [showCropper, setShowCropper] = useState(false);
   const [loading, setLoading] = useState(false);
+  const { t } = useTranslation();
 
   const onSelectFile = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
@@ -144,10 +146,10 @@ const AvatarUploader: React.FC<Props> = ({
                 style={{ width: "40%" }}
               />
               <button onClick={() => setShowCropper(false)} disabled={loading}>
-                Отмена
+                {t("common.cancel", "Отмена")}
               </button>
               <button onClick={uploadCroppedImage} disabled={loading}>
-                {loading ? "Загрузка..." : "Сохранить"}
+                {loading ? t("common.loading", "Загрузка...") : t("common.save", "Сохранить")}
               </button>
             </div>
           </div>

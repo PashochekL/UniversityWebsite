@@ -89,17 +89,10 @@ export const NotificationCenter: React.FC<{
         aria-label="Закрыть уведомление"
       >
         <div className={styles.notificationHeaderRow}>
-          <img
-            src={icons[n.type]}
-            alt={n.type}
-            className={styles.notificationIcon}
-          />
-          <span
-            className={styles.notificationTitle}
-            style={{ color: headerColors[n.type] }}
-          >
-            {n.title}
-          </span>
+          <div className={`${styles.notificationTypeHeader} ${styles[n.type]}`}>
+            <img src={icons[n.type]} alt={n.type} className={styles.notificationIcon} />
+            <span className={styles.notificationTitle}>{n.title}</span>
+          </div>
           <button
             className={styles.closeBtn}
             tabIndex={-1}

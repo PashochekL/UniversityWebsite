@@ -46,9 +46,8 @@ const EmployeeCertificates: React.FC<Props> = ({ certificates, loading }) => {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  const isSmallScreen = windowWidth < 600; // адаптация под 600px
+  const isSmallScreen = windowWidth < 600;
 
-  // Вынесенная функция для рендера заголовка
   const renderCertificateTitle = (cert: Certificate) => (
     <div className={styles.title}>
       {t("certificates.certificateFrom")} {new Date(cert.dateOfForming).toLocaleString()}
@@ -248,10 +247,10 @@ const EmployeeCertificates: React.FC<Props> = ({ certificates, loading }) => {
                       : (
                         <div className={styles.details}>
                           <div>
-                            Тип справки: <span>{getTypeLocalized(cert)}</span>
+                            {t("certificates.certificateType")}: <span>{getTypeLocalized(cert)}</span>
                           </div>
                           <div>
-                            Вид справки:{" "}
+                            {t("certificates.certificateForm")}:{" "}
                             <span>
                               {isPaper ? "Бумажная" : "Электронная"}
                             </span>

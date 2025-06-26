@@ -16,7 +16,7 @@
   width: 95vw;
   border-radius: 12px;
   box-shadow: 0 2px 16px rgba(44, 44, 44, 0.10);
-  padding: 28px 32px 24px 32px;
+  padding: 0;
   overflow: hidden;
   background: #fff;
   animation: notification-appear 0.2s;
@@ -35,12 +35,11 @@
   .notification {
     max-width: 98vw;
     min-width: 0;
-    padding: 24px 10vw 18px 10vw;
   }
 }
 @media (max-width: 375px) {
   .notification {
-    padding: 18px 4vw 10px 4vw;
+    padding: 0;
   }
 }
 
@@ -51,15 +50,39 @@
 
 .notificationHeaderRow {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   flex-direction: row;
-  gap: 18px;
+  gap: 0;
   position: relative;
-  margin-bottom: 8px;
+  margin-bottom: 0;
+}
+
+.notificationTypeHeader {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: 10px 16px 10px 16px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.notificationTypeHeader.success {
+  background: #39882C4D;
+}
+.notificationTypeHeader.error {
+  background: #FF57574D;
+}
+.notificationTypeHeader.warning {
+  background: #E784004D;
+}
+.notificationTypeHeader.info {
+  background: #2196F34D;
 }
 
 .notificationIcon {
-  width: 28px; height: 28px;
+  width: 28px;
+  height: 28px;
 }
 
 .notificationTitle {
@@ -68,9 +91,22 @@
   flex: 1;
 }
 
+.notificationTypeHeader.info .notificationTitle {
+  color: #2196f3;
+}
+.notificationTypeHeader.success .notificationTitle {
+  color: #40964b;
+}
+.notificationTypeHeader.error .notificationTitle {
+  color: #eb5757;
+}
+.notificationTypeHeader.warning .notificationTitle {
+  color: #f2994a;
+}
+
 .closeBtn {
   position: absolute;
-  right: 0;
+  right: 12px;
   top: 50%;
   transform: translateY(-50%);
   border: none;
@@ -78,11 +114,18 @@
   cursor: pointer;
   padding: 4px;
   z-index: 1;
+  line-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .notificationBody {
+  background: #F9F9F9;
   font-size: 16px;
-  padding: 0;
+  padding: 12px 16px 16px 16px;
   color: #333;
   word-break: break-word;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
 }

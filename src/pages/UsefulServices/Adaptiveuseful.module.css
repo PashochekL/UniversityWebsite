@@ -134,8 +134,8 @@
     justify-content: center;
   }
   .mainContent {
-    left: auto !important; /* отменяем left */
+    left: auto !important;
     margin: 0 auto;
-    width: 1200px; /* фиксированная ширина или подстраивай по контенту */
+    width: 1200px;
   }
 }

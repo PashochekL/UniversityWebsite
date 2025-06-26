@@ -297,5 +297,10 @@
     "noInternal": "No internal participants",
     "noExternal": "No external participants",
     "additionalInfo": "Additional information"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "loading": "Loading..."
   }
 }

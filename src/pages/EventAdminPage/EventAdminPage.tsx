@@ -208,7 +208,13 @@ const EventAdminPage: React.FC = () => {
       api
         .get(`/api/Events/${id}`)
         .then((res) => setEvent(res.data))
-        .catch(() => setEvent(null));
+        .catch((err) => {
+          if (err?.response?.status === 400 || err?.response?.status === 404) {
+            navigate("/404", { replace: true });
+          } else {
+            setEvent(null);
+          }
+        });
     }
   }, [id]);
 
@@ -233,24 +239,24 @@ const EventAdminPage: React.FC = () => {
   };
 
   const handleDelete = () => {
-  api
-    .delete(`/api/Events`, { params: { id } })
-    .then(() => {
-      notify({
-        type: "success",
-        title: t("profile.titleSuccess"),
-        message: t("events.deleteSuccess", "Мероприятие успешно удалено"),
+    api
+      .delete(`/api/Events`, { params: { id } })
+      .then(() => {
+        notify({
+          type: "success",
+          title: t("profile.titleSuccess"),
+          message: t("events.deleteSuccess", "Мероприятие успешно удалено"),
+        });
+        navigate("/admin/events");
+      })
+      .catch(() => {
+        notify({
+          type: "error",
+          title: t("events.deleteErrorTitle", "Ошибка"),
+          message: t("events.deleteError", "Ошибка удаления"),
+        });
       });
-      navigate("/admin/events");
-    })
-    .catch(() => {
-      notify({
-        type: "error",
-        title: t("events.deleteErrorTitle", "Ошибка"),
-        message: t("events.deleteError", "Ошибка удаления"),
-      });
-    });
-};
+  };
 
   const changeStatus = async (newStatus: EventStatus) => {
     if (!event || event.status === newStatus) return;
@@ -376,6 +382,10 @@ const EventAdminPage: React.FC = () => {
           )}
         </div>
 
+        {windowWidth < 1200 && (
+          <div className={styles.mobileAdminTitle}>{t("admin.breadcrumbAdmin")}</div>
+        )}
+
         <div className={styles.breadcrumb}>
           <span
             className={styles.breadcrumbLink}
@@ -384,75 +394,141 @@ const EventAdminPage: React.FC = () => {
             {t("admin.breadcrumbHome")}
           </span>
           <span className={styles.breadcrumbDivider}>/</span>
-          <span
-            className={styles.breadcrumbLink}
-            onClick={() => navigate("/admin")}
-          >
-            {t("admin.breadcrumbAdmin")}
-          </span>
-          <span className={styles.breadcrumbDivider}>/</span>
+          {windowWidth < 1200 && (
+            <>
+              <span
+                className={styles.breadcrumbLink}
+                onClick={() => navigate("/admin")}
+              >
+                {t("admin.breadcrumbAdmin")}
+              </span>
+              <span className={styles.breadcrumbDivider}>/</span>
+            </>
+          )}
           <span className={styles.breadcrumbActive}>{t("admin.events")}</span>
         </div>
 
         <div className={styles.mainArea}>
           <div className={styles.eventHeaderRow}>
-            <div className={styles.eventTitle}>
-              {event ? event.title : t("usefulservice.loading")}
-            </div>
-            <div className={styles.eventHeaderActions}>
-              <div style={{ position: "relative" }} ref={statusBtnRef}>
-                {event && (
-                  <button
-                    className={
-                      getStatusButtonParams(event.status, event.type).className +
-                      (statusDropdownOpen ? " open" : "")
-                    }
-                    type="button"
-                    onClick={() => setStatusDropdownOpen((v) => !v)}
-                  >
-                    {getStatusButtonParams(event.status, event.type).text}
-                    <img
-                      src={statusDropdownOpen ? VectorReverse : Vector}
-                      className={styles.statusArrow}
-                      alt="▼"
-                    />
-                  </button>
-                )}
-
-                {statusDropdownOpen && (
-                  <div className={styles.statusDropdown}>
-                    {STATUS_OPTIONS.map((opt) => (
+            {windowWidth < 700 ? (
+              <>
+                <div className={styles.eventTitleMobile}>
+                  {event ? event.title : t("usefulservice.loading")}
+                </div>
+                <div className={styles.eventHeaderActionsMobile}>
+                  <div style={{ position: "relative" }} ref={statusBtnRef}>
+                    {event && (
                       <button
-                        className={styles.statusDropdownBtn}
-                        key={opt.value}
-                        onClick={() => changeStatus(opt.value as EventStatus)}
-                        disabled={event?.status === opt.value}
-                        style={{
-                          color: event?.status === opt.value ? "#B4B4B4" : "#3A3A3A",
-                          fontWeight: event?.status === opt.value ? 600 : 500
-                        }}
+                        className={
+                          getStatusButtonParams(event.status, event.type).className +
+                          (statusDropdownOpen ? " open" : "")
+                        }
+                        type="button"
+                        onClick={() => setStatusDropdownOpen((v) => !v)}
                       >
-                        {t(opt.text)}
+                        {getStatusButtonParams(event.status, event.type).text}
+                        <img
+                          src={statusDropdownOpen ? VectorReverse : Vector}
+                          className={styles.statusArrow}
+                          alt="▼"
+                        />
                       </button>
-                    ))}
+                    )}
+                    {statusDropdownOpen && (
+                      <div className={styles.statusDropdown}>
+                        {STATUS_OPTIONS.map((opt) => (
+                          <button
+                            className={styles.statusDropdownBtn}
+                            key={opt.value}
+                            onClick={() => changeStatus(opt.value as EventStatus)}
+                            disabled={event?.status === opt.value}
+                            style={{
+                              color: event?.status === opt.value ? "#B4B4B4" : "#3A3A3A",
+                              fontWeight: event?.status === opt.value ? 600 : 500
+                            }}
+                          >
+                            {t(opt.text)}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-              <div className={styles.iconActions}>
-                <img
-                  src={ChangePensil}
-                  alt={t("events.edit", "Edit")}
-                  className={styles.iconBtn}
-                  onClick={handleEdit}
-                />
-                <img
-                  src={DeleteImage}
-                  alt={t("events.delete", "Delete")}
-                  className={styles.iconBtn}
-                  onClick={handleDelete}
-                />
-              </div>
-            </div>
+                  <div className={styles.iconActions}>
+                    <img
+                      src={ChangePensil}
+                      alt={t("events.edit", "Edit")}
+                      className={styles.iconBtn}
+                      onClick={handleEdit}
+                    />
+                    <img
+                      src={DeleteImage}
+                      alt={t("events.delete", "Delete")}
+                      className={styles.iconBtn}
+                      onClick={handleDelete}
+                    />
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className={styles.eventTitle}>
+                  {event ? event.title : t("usefulservice.loading")}
+                </div>
+                <div className={styles.eventHeaderActions}>
+                  <div style={{ position: "relative" }} ref={statusBtnRef}>
+                    {event && (
+                      <button
+                        className={
+                          getStatusButtonParams(event.status, event.type).className +
+                          (statusDropdownOpen ? " open" : "")
+                        }
+                        type="button"
+                        onClick={() => setStatusDropdownOpen((v) => !v)}
+                      >
+                        {getStatusButtonParams(event.status, event.type).text}
+                        <img
+                          src={statusDropdownOpen ? VectorReverse : Vector}
+                          className={styles.statusArrow}
+                          alt="▼"
+                        />
+                      </button>
+                    )}
+                    {statusDropdownOpen && (
+                      <div className={styles.statusDropdown}>
+                        {STATUS_OPTIONS.map((opt) => (
+                          <button
+                            className={styles.statusDropdownBtn}
+                            key={opt.value}
+                            onClick={() => changeStatus(opt.value as EventStatus)}
+                            disabled={event?.status === opt.value}
+                            style={{
+                              color: event?.status === opt.value ? "#B4B4B4" : "#3A3A3A",
+                              fontWeight: event?.status === opt.value ? 600 : 500
+                            }}
+                          >
+                            {t(opt.text)}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <div className={styles.iconActions}>
+                    <img
+                      src={ChangePensil}
+                      alt={t("events.edit", "Edit")}
+                      className={styles.iconBtn}
+                      onClick={handleEdit}
+                    />
+                    <img
+                      src={DeleteImage}
+                      alt={t("events.delete", "Delete")}
+                      className={styles.iconBtn}
+                      onClick={handleDelete}
+                    />
+                  </div>
+                </div>
+              </>
+            )}
           </div>
 
           <div className={styles.outerContainer}>
