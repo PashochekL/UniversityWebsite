@@ -145,6 +145,9 @@
   color: #666666;
   height: 17px;
   line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .detailsValue {
@@ -215,6 +218,66 @@
   cursor: pointer;
   box-sizing: border-box;
 }
+
+.modalOverlay {
+  position: fixed;
+  z-index: 5000;
+  left: 0; top: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.repeatModal {
+  background: #fff;
+  border-radius: 10px;
+  padding: 32px 20px 28px 20px;
+  max-width: 90vw;
+  box-shadow: 0 4px 32px rgba(20, 40, 120, 0.15);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.repeatModalClose {
+  background: transparent;
+  border: none;
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  cursor: pointer;
+  width: 24px; height: 24px;
+  padding: 0;
+}
+
+.repeatModalContent {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  gap: 12px;
+}
+
+.repeatModalIcon {
+  width: 24px;
+  height: 24px;
+  margin-right: 6px;
+  margin-top: 2px;
+}
+
+.repeatModalText {
+  font-size: 15px;
+  color: #222;
+  margin-top: 1px;
+  line-height: 20px;
+  max-width: 290px;
+}
+
+.repeatModalButton {
+  width: 100%;
+  margin-top: 6px;
+}
+
 
 .customSelectWrapper select {
   flex: 1;

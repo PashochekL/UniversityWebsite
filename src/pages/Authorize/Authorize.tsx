@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import axios from "axios";
 import { useAuthContext } from "../../pages/CheckAuth/useAuthContext";
+import { useNotification } from "../../components/Notification/NotificationProvider";
 
 interface LoginRequest {
   email: string;
@@ -26,6 +27,7 @@ const Authorize = () => {
   const { t } = useTranslation();
   const formRef = useRef<HTMLDivElement | null>(null);
   const navigate = useNavigate();
+  const notify = useNotification();
 
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
@@ -60,6 +62,11 @@ const Authorize = () => {
 
     if (!email || !password) {
       setLoading(false);
+      notify({
+        type: "warning",
+        title: t("authorize.loginFailedTitle") || "Ошибка",
+        message: t("authorize.loginFailed") || "Введите логин и пароль!",
+      });
       return;
     }
 
@@ -78,12 +85,22 @@ const Authorize = () => {
 
       if (data.loginSucceeded) {
         login(data.accessToken, data.refreshToken);
+        notify({
+          type: "success",
+          title: t("authorize.successTitle") || "Успех",
+          message: t("authorize.successLogin") || "Вход выполнен успешно!",
+        });
 
         navigate("/events");
       } else {
         throw new Error(data.message || t("authorize.loginFailed") || "Не удалось войти");
       }
     } catch (error: unknown) {
+      notify({
+        type: "error",
+        title: t("authorize.loginFailedTitle") || "Ошибка входа",
+        message: t("authorize.loginFailedWrong") || "Неверный логин или пароль",
+      });
       if (error instanceof Error) {
         console.error(t("authorize.error") + ": ", error.message);
       } else {

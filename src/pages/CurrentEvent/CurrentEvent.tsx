@@ -13,6 +13,7 @@ import VectorReverse from "../../assets/VectorReverse.svg";
 import ExternalRegistrationModal from "./ExternalRegistrationModal";
 import { MapContainer, TileLayer, Marker } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import { useNotification } from "../../components/Notification/NotificationProvider";
 import L from "leaflet";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
@@ -47,6 +48,7 @@ const CurrentEvent = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const { isAuthenticated } = useAuthContext();
+  const notify = useNotification();
 
   const [event, setEvent] = useState<EventData | null>(null);
   const [showDescription, setShowDescription] = useState(false);
@@ -107,14 +109,28 @@ const CurrentEvent = () => {
       if (isAuthenticated) {
         await api.post("/api/Events/register/inner", { eventId: id });
         setIsRegistered(true);
+        notify({
+          type: "success",
+          title: t("profile.titleSuccess"),
+          message: t("events.registerSuccess", "Вы успешно зарегистрировались на мероприятие!"),
+        });
       } else {
         setShowExternalModal(true);
       }
     } catch (error: any) {
       if (error.response && error.response.data?.detail?.includes("already registered")) {
         setIsRegistered(true);
+        notify({
+          type: "info",
+          title: t("events.alreadyRegisteredTitle", "Уже зарегистрированы"),
+          message: t("events.alreadyRegistered", "Вы уже зарегистрированы на это мероприятие"),
+        });
       } else {
-        alert(error.response?.data?.message || "Ошибка регистрации. Попробуйте еще раз.");
+        notify({
+          type: "error",
+          title: t("events.registerErrorTitle", "Ошибка"),
+          message: error.response?.data?.message || t("events.registerError", "Ошибка регистрации. Попробуйте еще раз."),
+        });
       }
     } finally {
       setRegLoading(false);

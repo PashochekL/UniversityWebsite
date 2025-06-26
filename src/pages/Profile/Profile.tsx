@@ -9,6 +9,7 @@ import WorkBlock from "./WorkBlock";
 import AvatarUploader from "./AvatarUploader";
 import MySidebar from "../../components/Sidebar/sidebar";
 import MenuMini from "../../assets/MenuMini.svg";
+import { useNotification } from "../../components/Notification/NotificationProvider";
 
 interface Avatar {
   id: string;
@@ -76,6 +77,7 @@ interface EmployeeProfileData { id: string; experience: Experience[]; posts: Pos
 
 const Profile: React.FC = () => {
   const { t } = useTranslation();
+  const notify = useNotification();
 
   const [activeTab, setActiveTab] = useState<string | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -163,7 +165,17 @@ const Profile: React.FC = () => {
     try {
       await api.put("/api/Profile/avatar", { fileId });
       await fetchProfile();
+      notify({
+        type: "success",
+        title: t("profile.titleSuccess"),
+        message: t("profile.avatarUpdateSuccess") || "Аватар успешно обновлен",
+      });
     } catch (err) {
+      notify({
+        type: "error",
+        title: t("profile.titleError"),
+        message: t("profile.avatarUpdateError") || "Ошибка обновления аватара",
+      });
       console.error(t("profile.avatarUpdateError") || "Ошибка обновления аватара:", err);
     }
   };
@@ -177,7 +189,6 @@ const Profile: React.FC = () => {
   const phones = profile?.contacts?.filter((c) => c.type.toLowerCase() === "phone") || [];
   const emails = profile?.contacts?.filter((c) => c.type.toLowerCase() === "email") || [];
 
-  // Для удобства не дублируем содержимое блоков
   const InfoSection = (
     <div className={styles.infoSection}>
       <h3>{t("profile.personalData")}</h3>
@@ -306,7 +317,6 @@ const Profile: React.FC = () => {
 
         <div className={styles.content}>
           {windowWidth < 900 ? (
-            // Мобильная структура: Имя - Аватар - leftSection - rightSection
             <>
               <div className={styles.userFullName}>
                 {profile?.lastName} {profile?.firstName} {profile?.patronymic}
@@ -369,7 +379,6 @@ const Profile: React.FC = () => {
               </div>
             </>
           ) : (
-            // Десктопная структура: всё как было раньше
             <>
               <div className={styles.leftWrapper}>
                 <div className={styles.imageSection}>

@@ -294,7 +294,16 @@ const Certificates = () => {
         {windowWidth >= 1200 && (
           <>
             <nav className={styles.breadcrumb}>
-              <span className={styles.breadcrumbItem}>{t("certificates.breadcrumbHome")}</span>
+              <span
+                className={styles.breadcrumbItem}
+                style={{ cursor: "pointer" }}
+                onClick={() => window.location.assign("/events")}
+                tabIndex={0}
+                role="button"
+                onKeyDown={e => { if (e.key === "Enter" || e.key === " ") window.location.assign("/events") }}
+              >
+                {t("certificates.breadcrumbHome")}
+              </span>
               <span className={styles.breadcrumbSeparator}> / </span>
               <span className={`${styles.breadcrumbItem} ${styles.active}`}>
                 {t("certificates.breadcrumbCurrent")}

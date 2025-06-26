@@ -4,7 +4,12 @@
     "email": "Электронная почта",
     "password": "Пароль",
     "rememberMe": "Запомнить меня",
-    "submit": "Войти"
+    "submit": "Войти",
+    "successTitle": "Успех",
+    "successLogin": "Вход выполнен успешно.",
+    "loginFailedTitle": "Ошибка",
+    "loginFailed": "Введите логин и пароль",
+    "loginFailedWrong": "Неверный логин или пароль"
   },
   "profile": {
     "profile": "Профиль",
@@ -22,6 +27,12 @@
     "education": "Образование",
     "work": "Работа",
     "tabsMissing": "Вкладки отсутствуют",
+    "titleSuccess" : "Успех",
+    "titleError" : "Ошибка",
+    "avatarUpdateSuccess": "Аватар успешно обновлен!",
+    "avatarUpdateError": "Ошибка при обновлении аватара",
+    "errorLoadingProfile": "Ошибка при загрузке профиля",
+    "logout" : "Вы успешно вышли из аккаунта",
 
     "workBlock": {
       "experience": "Стаж",
@@ -77,7 +88,19 @@
     "orderCertificate": "Заказ справки",
     "breadcrumbHome": "Главная",
     "breadcrumbCurrent": "Заказ справки",
+    "titleSuccess": "Успех",
+    "titleError": "Ошибка",
+    "titleWarning": "Внимание",
+    "titleInfo": "Информация",
+    "orderSuccess": "Справка успешно заказана",
+    "orderError": "Ошибка при заказе справки",
+    "orderRepeat": "Эту справку уже нельзя заказать повторно.",
+    "selectCertificateTypeError": "Пожалуйста, выберите тип справки.",
+    "selectCertificateFormError": "Пожалуйста, выберите форму справки.",
+    "selectEducationError": "Пожалуйста, выберите образование.",
     "selectUserType": "Тип пользователя",
+    "close": "ЗАКРЫТЬ",
+    "info": "Данный тип справки находится в работе, заказать новую нельзя",
     "tabs": {
       "student": "Студент",
       "employee": "Сотрудник"
@@ -147,7 +170,21 @@
     "link": "Ссылка",
     "description": "Описание",
     "address": "Адрес",
-    "participating": "Участвую"
+    "participating": "Участвую",
+    "deleteConfirm": "Удалить мероприятие?",
+    "deleteSuccess": "Мероприятие успешно удалено",
+    "deleteSuccessTitle": "Успех",
+    "deleteError": "Ошибка удаления",
+    "deleteErrorTitle": "Ошибка",
+    "statusChangeSuccess": "Статус мероприятия успешно обновлен",
+    "statusChangeSuccessTitle": "Успех",
+    "statusChangeError": "Ошибка при смене статуса",
+    "statusChangeErrorTitle": "Ошибка",
+    "registerSuccess": "Вы успешно зарегистрировались на мероприятие!",
+    "registerErrorTitle": "Ошибка",
+    "registerError": "Ошибка при регистрации на мероприятие",
+    "alreadyRegisteredTitle": "Уже зарегистрированы",
+    "alreadyRegistered": "Вы уже зарегистрированы на это мероприятие"
   },
   "usermanagement": {
     "title": "Администрирование",
@@ -183,6 +220,12 @@
     "link": "Ссылка",
     "type": "Тип",
     "description": "Описание",
+    "createSuccess": "Сервис успешно создан",
+    "editSuccess": "Сервис успешно обновлён",
+    "deleteSuccess": "Сервис успешно удалён",
+    "saveError": "Ошибка при сохранении сервиса!",
+    "deleteError": "Ошибка при удалении!",
+    "deleteConfirm": "Вы уверены, что хотите удалить сервис?",
     "termsOfDistribution": "Условия предоставления",
     "uploadImage": "Загрузить изображение",
     "categoryLabels": {

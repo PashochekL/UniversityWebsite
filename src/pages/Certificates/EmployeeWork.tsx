@@ -2,7 +2,11 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import styles from "./EmployeeWork.module.css";
 import Vector from "../../assets/VectorCertificates.svg";
-import CustomSelect from "../../components/CustomSelect/CustomSelect"; // импорт твоего кастомного селектора
+import CustomSelect from "../../components/CustomSelect/CustomSelect";
+import Button from "../../components/Button/Button";
+import Cross from "../../assets/Cross.svg";
+import Omagadnes from "../../assets/Omagadnes.svg";
+import { useNotification } from "../../components/Notification/NotificationProvider";
 
 interface Department {
   id: string;
@@ -69,9 +73,11 @@ const EmployeeWork: React.FC<Props> = ({
   userType,
 }) => {
   const { t } = useTranslation();
+  const notify = useNotification();
 
   const [selectedType, setSelectedType] = React.useState<string>("");
   const [selectedReceiveType, setSelectedReceiveType] = React.useState<string>("");
+  const [repeatErrorModalOpen, setRepeatErrorModalOpen] = React.useState<boolean>(false);
 
   if (loading)
     return <p>{t("certificates.loadingStudentData").replace("студента", "сотрудника")}</p>;
@@ -82,11 +88,19 @@ const EmployeeWork: React.FC<Props> = ({
 
   const handleOrder = async () => {
     if (!selectedType) {
-      alert(t("certificates.selectCertificateType"));
+      notify({
+      type: "error",
+      title: t("certificates.titleError"),
+      message: t("certificates.selectCertificateType"),
+    });
       return;
     }
     if (!selectedReceiveType) {
-      alert(t("certificates.selectCertificateForm"));
+      notify({
+        type: "error",
+        title: t("certificates.titleError"),
+        message: t("certificates.selectCertificateForm"),
+      });
       return;
     }
 
@@ -101,9 +115,26 @@ const EmployeeWork: React.FC<Props> = ({
 
     try {
       await onOrderCertificate(body);
-      alert(t("certificates.orderSuccess") || "Заказ успешно отправлен");
-    } catch (e) {
-      alert(t("certificates.orderError") || "Ошибка при заказе справки");
+      notify({
+        type: "success",
+        title: t("certificates.titleSuccess"),
+        message: t("certificates.orderSuccess") || "Заказ успешно отправлен",
+      });
+    } catch (e: any) {
+      if (e?.response?.status === 400) {
+        setRepeatErrorModalOpen(true);
+        notify({
+          type: "error",
+          title: t("certificates.titleError"),
+          message: t("certificates.orderError", "Ошибка при заказе справки"),
+        });
+        return;
+      }
+      notify({
+        type: "error",
+        title: t("certificates.titleError"),
+        message: t("certificates.orderError") || "Ошибка при заказе справки",
+      });
       console.error(e);
     }
   };
@@ -124,10 +155,35 @@ const EmployeeWork: React.FC<Props> = ({
 
   return (
     <div className={styles.container}>
+      {repeatErrorModalOpen && (
+        <div className={styles.modalOverlay}>
+          <div className={styles.repeatModal}>
+            <button
+              className={styles.repeatModalClose}
+              onClick={() => setRepeatErrorModalOpen(false)}
+              aria-label="Закрыть"
+            >
+              <img src={Cross} alt="Закрыть" />
+            </button>
+            <div className={styles.repeatModalContent}>
+              <img src={Omagadnes} alt="Info" className={styles.repeatModalIcon} />
+              <div className={styles.repeatModalText}>
+                {t("certificates.info")}
+              </div>
+            </div>
+            <Button
+              className={styles.repeatModalButton}
+              onClick={() => setRepeatErrorModalOpen(false)}
+            >
+              {t("certificates.close")}
+            </Button>
+          </div>
+        </div>
+      )}
+
       <div className={styles.scrollContainer}>
         {employeeProfile.posts.map((post) => {
           const isSelected = selectedPostId === post.id;
-
           return (
             <div
               key={post.id}

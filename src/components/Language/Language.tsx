@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import Language from "./Language.module.css";
 import Russia from "../../assets/RussiaFlag.svg";
@@ -6,18 +6,20 @@ import English from "../../assets/EnglishFlag.svg";
 import Vector from "../../assets/Vector.svg";
 import VectorReverse from "../../assets/VectorReverse.svg";
 
-type LanguageSelectorProps = {
-  iconsOnly?: boolean;
-};
-
-const LanguageSelector: React.FC<LanguageSelectorProps> = ({ iconsOnly = false }) => {
+const LanguageSelector: React.FC = () => {
   const { i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const iconsOnly = windowWidth < 1200;
   const toggleDropdown = () => setIsOpen(!isOpen);
-
   const currentLang = i18n.language || "ru";
-
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
     setIsOpen(false);
@@ -35,6 +37,7 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({ iconsOnly = false }
       <button
         className={`${Language.dropbtn} ${iconsOnly ? Language.iconsOnly : ""}`}
         onClick={toggleDropdown}
+        type="button"
       >
         {!iconsOnly && (
           <span className={Language.languageText}>{currentLanguageObj.label}</span>
@@ -55,26 +58,18 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({ iconsOnly = false }
       </button>
 
       {isOpen && (
-        <div
-          className={`${Language.dropdownContent} ${
-            iconsOnly ? Language.iconsOnly : ""
-          }`}
-        >
+        <div className={Language.dropdownContent}>
           {languages.map(({ code, label, flag }, index) => (
             <React.Fragment key={code}>
               <div
-                className={`${Language.item} ${iconsOnly ? Language.iconsOnly : ""}`}
+                className={Language.item}
                 onClick={() => changeLanguage(code)}
                 style={{ cursor: "pointer" }}
               >
-                {!iconsOnly && (
-                  <span className={Language.languageText}>{label}</span>
-                )}
+                <span className={Language.languageText}>{label}</span>
                 <img src={flag} alt={`${label} Flag`} width="34" height="20" />
               </div>
-              {index < languages.length - 1 && (
-                <hr className={iconsOnly ? Language.iconsOnly : ""} />
-              )}
+              {index < languages.length - 1 && <hr />}
             </React.Fragment>
           ))}
         </div>

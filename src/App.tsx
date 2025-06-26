@@ -17,111 +17,116 @@ import AdminServices from "./pages/AdminServices/AdminServices";
 import AdminEvents from "./pages/AdminEvents/AdminEvents";
 import AdminEventCreate from "./pages/AdminEventCreate/AdminEventCreate";
 import EventAdminPage from "./pages/EventAdminPage/EventAdminPage";
+import NotFoundPage from "./pages/NotFoundPage/NotFoundPage";
+import { NotificationProvider } from "./components/Notification/NotificationProvider";
 
 const App: React.FC = () => {
   return (
     <AuthProvider>
-      <Router>
-        <Routes>
-          <Route path="/events" element={<Events />} />
-          <Route path="/events/:id" element={<CurrentEvent />} />
-          <Route path="/login" element={<Authorize />} />
-          <Route
-            path="/profile"
-            element={
-              <ProtectedRoute>
-                <Profile />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/useful-services"
-            element={
-              <ProtectedRoute>
-                <UsefulServices />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/certificates"
-            element={
-              <ProtectedRoute>
-                <Certificates />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin"
-            element={
-              <ProtectedRoute>
-                <AdminRoute>
-                  <Admin />
-                </AdminRoute>
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/users"
-            element={
-              <ProtectedRoute>
-                <AdminRoute>
-                  <UserManagement />
-                </AdminRoute>
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/users/:id"
-            element={
-              <ProtectedRoute>
-                <AdminRoute>
-                  <UserDetails />
-                </AdminRoute>
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/usefulservices"
-            element={
-              <ProtectedRoute>
-                <AdminRoute>
-                  <AdminServices />
-                </AdminRoute>
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/events"
-            element={
-              <ProtectedRoute>
-                <AdminRoute>
-                  <AdminEvents />
-                </AdminRoute>
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/events/create"
-            element={
-              <ProtectedRoute>
-                <AdminRoute>
-                  <AdminEventCreate />
-                </AdminRoute>
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/events/:id"
-            element={
-              <ProtectedRoute>
-                <AdminRoute>
-                  <EventAdminPage />
-                </AdminRoute>
-              </ProtectedRoute>
-            }
-          />
-        </Routes>
-      </Router>
+      <NotificationProvider>
+        <Router>
+          <Routes>
+            <Route path="/events" element={<Events />} />
+            <Route path="/events/:id" element={<CurrentEvent />} />
+            <Route path="/login" element={<Authorize />} />
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <Profile />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/useful-services"
+              element={
+                <ProtectedRoute>
+                  <UsefulServices />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/certificates"
+              element={
+                <ProtectedRoute>
+                  <Certificates />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute>
+                  <AdminRoute>
+                    <Admin />
+                  </AdminRoute>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/users"
+              element={
+                <ProtectedRoute>
+                  <AdminRoute>
+                    <UserManagement />
+                  </AdminRoute>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/users/:id"
+              element={
+                <ProtectedRoute>
+                  <AdminRoute>
+                    <UserDetails />
+                  </AdminRoute>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/usefulservices"
+              element={
+                <ProtectedRoute>
+                  <AdminRoute>
+                    <AdminServices />
+                  </AdminRoute>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/events"
+              element={
+                <ProtectedRoute>
+                  <AdminRoute>
+                    <AdminEvents />
+                  </AdminRoute>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/events/create"
+              element={
+                <ProtectedRoute>
+                  <AdminRoute>
+                    <AdminEventCreate />
+                  </AdminRoute>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/events/:id"
+              element={
+                <ProtectedRoute>
+                  <AdminRoute>
+                    <EventAdminPage />
+                  </AdminRoute>
+                </ProtectedRoute>
+              }
+            />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Router>
+      </NotificationProvider>
     </AuthProvider>
   );
 };

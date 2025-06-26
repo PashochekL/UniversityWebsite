@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import MySidebar from "../../components/Sidebar/sidebar";
 import LanguageSelector from "../../components/Language/Language";
 import Button from "../../components/Button/Button";
@@ -27,6 +27,8 @@ interface EventInfo {
   status?: string;
 }
 
+const MAX_PAGE_SIZE = 6;
+
 const Events = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -36,17 +38,43 @@ const Events = () => {
   const [searchText, setSearchText] = useState("");
   const [date, setDate] = useState("");
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
   const [events, setEvents] = useState<EventInfo[]>([]);
   const [totalPages, setTotalPages] = useState(1);
 
   const { isAuthenticated } = useAuthContext();
+
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const getInitialPage = () => {
+    const urlPage = Number(searchParams.get("page") || "1");
+    return urlPage > 0 ? urlPage : 1;
+  };
+
+  const getInitialPageSize = () => {
+    const urlPageSize = Number(searchParams.get("pageSize") || `${MAX_PAGE_SIZE}`);
+    if (isNaN(urlPageSize) || urlPageSize < 1) return MAX_PAGE_SIZE;
+    return Math.min(urlPageSize, MAX_PAGE_SIZE);
+  };
+
+  const [currentPage, setCurrentPage] = useState(getInitialPage());
+  const [pageSize, setPageSize] = useState(getInitialPageSize());
 
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams);
+    params.set("page", currentPage.toString());
+    params.set("pageSize", pageSize.toString());
+    setSearchParams(params, { replace: true });
+  }, [currentPage, pageSize]);
+
+  useEffect(() => {
+    if (pageSize > MAX_PAGE_SIZE) setPageSize(MAX_PAGE_SIZE);
+  }, [pageSize]);
 
   const formatDateForApi = (dateStr: string) => {
     if (!dateStr) return undefined;
@@ -75,7 +103,7 @@ const Events = () => {
       const params = {
         timezoneOffset: 420,
         page: currentPage,
-        pageSize: 6,
+        pageSize: pageSize,
         ...(searchText ? { name: searchText } : {}),
         ...(formattedDate ? { eventDate: formattedDate } : {}),
       };
@@ -99,9 +127,15 @@ const Events = () => {
         status: item.status
       }));
 
-      setEvents(mappedEvents);
       const totalCount = data.metaData.totalItemCount || 0;
-      setTotalPages(Math.max(1, Math.ceil(totalCount / 6)));
+      const maxPage = Math.max(1, Math.ceil(totalCount / pageSize));
+      setTotalPages(maxPage);
+
+      if (mappedEvents.length === 0 && currentPage > 1) {
+        setCurrentPage(1);
+      } else {
+        setEvents(mappedEvents);
+      }
     } catch (error) {
       console.error("Ошибка загрузки мероприятий", error);
       setEvents([]);
@@ -111,7 +145,7 @@ const Events = () => {
 
   useEffect(() => {
     fetchEvents();
-  }, [currentPage, isAuthenticated]);
+  }, [currentPage, pageSize, isAuthenticated, searchText, date]);
 
   const isDesktop = windowWidth >= 1200;
   const sidebarWidth = collapsed ? 118 : 280;

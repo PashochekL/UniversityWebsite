@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import MySidebar from "../../components/Sidebar/sidebar";
 import LanguageSelector from "../../components/Language/Language";
 import Button from "../../components/Button/Button";
@@ -16,6 +16,7 @@ import { useTranslation } from "react-i18next";
 import api from "../../token/refresh";
 import qs from "qs";
 import AddServiceModal from "./AddServiceModal";
+import { useNotification } from "../../components/Notification/NotificationProvider";
 
 interface ServiceLogo {
   id: string;
@@ -53,7 +54,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   Employees: "Сотрудник",
 };
 
-const DEFAULT_PAGE_SIZE = 4;
+const MAX_PAGE_SIZE = 4;
 
 const AdminServices: React.FC = () => {
   const [collapsed, setCollapsed] = useState(true);
@@ -61,13 +62,29 @@ const AdminServices: React.FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [services, setServices] = useState<Service[]>([]);
   const [metaData, setMetaData] = useState<MetaData | null>(null);
-  const [page, setPage] = useState(1);
   const [expandedCards, setExpandedCards] = useState<{ [id: string]: boolean }>({});
   const [showAddModal, setShowAddModal] = useState(false);
   const [editService, setEditService] = useState<Service | null>(null);
 
+  const notify = useNotification();
   const { t } = useTranslation();
   const navigate = useNavigate();
+
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const getInitialPage = () => {
+    const urlPage = Number(searchParams.get("page") || "1");
+    return urlPage > 0 ? urlPage : 1;
+  };
+
+  const getInitialPageSize = () => {
+    const urlPageSize = Number(searchParams.get("pageSize") || MAX_PAGE_SIZE);
+    if (isNaN(urlPageSize) || urlPageSize < 1) return MAX_PAGE_SIZE;
+    return Math.min(urlPageSize, MAX_PAGE_SIZE);
+  };
+
+  const [page, setPage] = useState(getInitialPage());
+  const [pageSize, setPageSize] = useState(getInitialPageSize());
 
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
@@ -75,19 +92,34 @@ const AdminServices: React.FC = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams);
+    params.set("page", page.toString());
+    params.set("pageSize", pageSize.toString());
+    setSearchParams(params, { replace: true });
+  }, [page, pageSize]);
+
+  useEffect(() => {
+    if (pageSize > MAX_PAGE_SIZE) setPageSize(MAX_PAGE_SIZE);
+  }, [pageSize]);
+
   const fetchServices = () => {
     api
       .get("/api/UsefulServices", {
         params: {
           categories: ["ForAll", "Students", "Employees"],
           page: page,
-          pageSize: DEFAULT_PAGE_SIZE,
+          pageSize: pageSize,
         },
         paramsSerializer: params => qs.stringify(params, { arrayFormat: "repeat" }),
       })
       .then((res: any) => {
         setServices(res.data.results || []);
         setMetaData(res.data.metaData || null);
+
+        if ((res.data.results?.length === 0) && page > 1) {
+          setPage(1);
+        }
       })
       .catch(() => {
         setServices([]);
@@ -97,7 +129,7 @@ const AdminServices: React.FC = () => {
 
   useEffect(() => {
     fetchServices();
-  }, [page]);
+  }, [page, pageSize]);
 
   const handleSidebarOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
@@ -135,18 +167,26 @@ const AdminServices: React.FC = () => {
   };
 
   const handleDeleteService = async (id: string) => {
-    if (!window.confirm(t("adminservice.deleteConfirm") || "Удалить?")) return;
     try {
       await api.delete(`/api/UsefulServices/${id}`);
+      notify({
+        type: "success",
+        title: t("profile.titleSuccess"),
+        message: t("adminservice.deleteSuccess") || "Сервис успешно удалён",
+      });
       const totalCards = (metaData?.totalItemCount || 1) - 1;
-      const newPageCount = Math.ceil(totalCards / DEFAULT_PAGE_SIZE);
+      const newPageCount = Math.ceil(totalCards / pageSize);
       if (page > newPageCount && newPageCount > 0) {
         setPage(newPageCount);
       } else {
         fetchServices();
       }
     } catch (error) {
-      alert(t("adminservice.deleteError") || "Ошибка при удалении!");
+      notify({
+        type: "error",
+        title: t("profile.titleError"),
+        message: t("adminservice.deleteError") || "Ошибка при удалении!",
+      });
     }
   };
 

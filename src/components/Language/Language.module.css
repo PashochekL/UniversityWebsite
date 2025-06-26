@@ -1,13 +1,12 @@
 .languageDropdown {
   width: 147px;
-  height: 140PX;
   z-index: 10;
   display: flex;
   justify-content: end;
 }
 
 .dropbtn {
-  height: 24px;
+  height: 32px;
   width: 147px;
   margin-top: 16px;
   margin-bottom: 16px;
@@ -37,7 +36,6 @@
   justify-content: center;
   padding: 0;
   position: relative;
-  top: 40px;
 }
 
 .dropdownContent.iconsOnly {
@@ -63,10 +61,9 @@ hr.iconsOnly {
 
 .dropbtn span {
   font-family: "Roboto";
-  font-size: 14px;
+  font-size: 16px;
   color: #3A3A3A;
   line-height: 120%;
-  width: 62px;
   align-items: flex-start;
 }
 
@@ -83,7 +80,7 @@ hr.iconsOnly {
 
 .dropdownContent {
   position: absolute;
-  top: 42px;
+  top: 50px;
   right: 0;
   background: white;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
@@ -109,7 +106,7 @@ hr.iconsOnly {
 
 .item span {
   color: #3A3A3A;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 120%;
   white-space: nowrap;
 }
@@ -136,22 +133,12 @@ hr {
     padding: 0;
   }
 
-  .dropbtn span {
-    display: none;
-  }
-
   .vector {
     display: inline;
   }
 
   .dropbtn img:nth-of-type(1) {
     margin: 0;
-  }
-
-  .dropdownContent {
-    width: 54px;
-    left: 66.5%;
-    position: absolute;
   }
 
   .languageDropdown {
@@ -161,25 +148,5 @@ hr {
 
   img {
     padding-bottom: 0px;
-  }
-
-  .item {
-    justify-content: center;
-    align-items: center;
-    padding: 8px 0;
-    margin: 6px 11px;
-    width: 34px;
-  }
-
-  hr {
-     width: 34px;
-  }
-
-  .item span {
-    display: none;
-  }
-
-  .item img {
-    margin: 0 auto;
   }
 }

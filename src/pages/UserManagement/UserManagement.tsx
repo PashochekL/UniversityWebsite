@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import MySidebar from "../../components/Sidebar/sidebar";
 import LanguageSelector from "../../components/Language/Language";
 import Button from "../../components/Button/Button";
@@ -18,6 +18,8 @@ const RUSSIAN_ALPHABET = [
   "О", "П", "Р", "С", "Т", "У", "Ф", "Х", "Ц", "Ч", "Ш", "Щ", "Ъ", "Ы", "Ь",
   "Э", "Ю", "Я"
 ];
+
+const MAX_PAGE_SIZE = 9;
 
 interface User {
   id: string;
@@ -46,9 +48,35 @@ const UserManagement: React.FC = () => {
   const [alphabetOpen, setAlphabetOpen] = useState(false);
   const [selectedIcon, setSelectedIcon] = useState<"menu" | "cards">("menu");
   const [users, setUsers] = useState<User[]>([]);
-  const [currentPage, setCurrentPage] = useState(1);
   const [pageCount, setPageCount] = useState(1);
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
+
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const getInitialPage = () => {
+    const urlPage = Number(searchParams.get("page") || "1");
+    return urlPage > 0 ? urlPage : 1;
+  };
+
+  const getInitialPageSize = () => {
+    const urlPageSize = Number(searchParams.get("pageSize") || MAX_PAGE_SIZE);
+    if (isNaN(urlPageSize) || urlPageSize < 1) return MAX_PAGE_SIZE;
+    return Math.min(urlPageSize, MAX_PAGE_SIZE);
+  };
+
+  const [currentPage, setCurrentPage] = useState(getInitialPage());
+  const [pageSize, setPageSize] = useState(getInitialPageSize());
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams);
+    params.set("page", currentPage.toString());
+    params.set("pageSize", pageSize.toString());
+    setSearchParams(params, { replace: true });
+  }, [currentPage, pageSize]);
+
+  useEffect(() => {
+    if (pageSize > MAX_PAGE_SIZE) setPageSize(MAX_PAGE_SIZE);
+  }, [pageSize]);
 
   const alphabetRef = useRef<HTMLDivElement | null>(null);
   const navigate = useNavigate();
@@ -73,14 +101,13 @@ const UserManagement: React.FC = () => {
 
   useEffect(() => {
     fetchUsers();
-    // eslint-disable-next-line
-  }, [currentPage, selectedLetter]);
+  }, [currentPage, pageSize, selectedLetter]);
 
   const fetchUsers = async () => {
     try {
       const params: any = {
         page: currentPage,
-        pageSize: 9,
+        pageSize: pageSize,
       };
       if (selectedLetter) {
         params.filterLastName = selectedLetter;
@@ -88,19 +115,22 @@ const UserManagement: React.FC = () => {
       const resp = await api.get<ApiResponse>("/api/User/list", { params });
       setUsers(resp.data.results);
       setPageCount(resp.data.metaData.pageCount || 1);
+
+      if (resp.data.results.length === 0 && currentPage > 1) {
+        setCurrentPage(1);
+      }
     } catch (err) {
       setUsers([]);
       setPageCount(1);
     }
   };
 
-  // Поиск по имени, сбрасывает все остальные фильтры
   const handleSearch = async () => {
     try {
       const params = {
         name: searchText,
         page: 1,
-        pageSize: 9,
+        pageSize: pageSize,
       };
       const resp = await api.get<ApiResponse>("/api/User/list", { params });
       setUsers(resp.data.results);
@@ -139,8 +169,6 @@ const UserManagement: React.FC = () => {
     setSelectedLetter(letter);
     setCurrentPage(1);
   };
-
-  const isFullPage = users.length === 9;
 
   return (
     <div className={styles.pageWrapper}>
@@ -356,7 +384,7 @@ const UserManagement: React.FC = () => {
           <PageSelector
             pageCount={pageCount}
             currentPage={currentPage}
-            onPageChange={(page) => setCurrentPage(page)}
+            onPageChange={setCurrentPage}
           />
         )}
       </div>

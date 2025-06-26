@@ -7,6 +7,7 @@ import api from "../../token/refresh";
 import Cross from "../../assets/Cross.svg";
 import RoundCross from "../../assets/RoundCross.svg";
 import { useTranslation } from "react-i18next";
+import { useNotification } from "../../components/Notification/NotificationProvider";
 
 interface ServiceLogo {
   id: string;
@@ -54,6 +55,7 @@ const AddServiceModal: React.FC<AddServiceModalProps> = ({
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
+  const notify = useNotification();
   const { t } = useTranslation();
 
   const allFilled = title && link && category && description && terms;
@@ -124,6 +126,11 @@ const AddServiceModal: React.FC<AddServiceModalProps> = ({
           termsOfDisctribution: terms,
           logoId: logoId ?? undefined,
         });
+        notify({
+          type: "success",
+          title: t("profile.titleSuccess"),
+          message: t("adminservice.editSuccess") || "Сервис успешно обновлён",
+        });
       } else {
         await api.post("/api/UsefulServices", {
           title,
@@ -133,12 +140,21 @@ const AddServiceModal: React.FC<AddServiceModalProps> = ({
           termsOfDisctribution: terms,
           logoId: logoId ?? undefined,
         });
+        notify({
+          type: "success",
+          title: t("profile.titleSuccess"),
+          message: t("adminservice.createSuccess") || "Сервис успешно создан",
+        });
       }
 
       onSuccess();
       onClose();
     } catch (e) {
-      alert("Ошибка при сохранении сервиса!");
+      notify({
+        type: "error",
+        title: t("profile.titleError"),
+        message: t("adminservice.saveError") || "Ошибка при сохранении сервиса!",
+      });
     }
   };
 

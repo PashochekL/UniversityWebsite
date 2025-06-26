@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import MySidebar from "../../components/Sidebar/sidebar";
 import LanguageSelector from "../../components/Language/Language";
 import Button from "../../components/Button/Button";
@@ -17,6 +17,7 @@ import PageSelector from "../../components/PageSelector/PageSelector";
 import api from "../../token/refresh";
 import styles from "./AdminEvents.module.css";
 import { useTranslation } from "react-i18next";
+import { useNotification } from "../../components/Notification/NotificationProvider";
 
 export interface Event {
   id: string;
@@ -36,34 +37,56 @@ export interface Event {
   status?: string;
 }
 
+const MAX_PAGE_SIZE = 5;
+
 const AdminEvents = () => {
   const [collapsed, setCollapsed] = useState(true);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { t } = useTranslation();
+  const notify = useNotification();
 
+  // url search params
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // --- state c URL ---
+  const getParam = (key: string, def = "") => searchParams.get(key) || def;
+
+  const getInitialPage = () => {
+    const urlPage = Number(getParam("page", "1"));
+    return urlPage > 0 ? urlPage : 1;
+  };
+  const getInitialPageSize = () => {
+    const urlPageSize = Number(getParam("pageSize", MAX_PAGE_SIZE.toString()));
+    if (isNaN(urlPageSize) || urlPageSize < 1) return MAX_PAGE_SIZE;
+    return Math.min(urlPageSize, MAX_PAGE_SIZE);
+  };
+
+  // фильтры
+  const [status, setStatus] = useState(getParam("status", ""));
+  const [eventType, setEventType] = useState(getParam("eventType", ""));
+  const [format, setFormat] = useState(getParam("format", ""));
+  const [date, setDate] = useState(getParam("eventDate", ""));
+  const [searchTitle, setSearchTitle] = useState(getParam("name", ""));
   const [filtersOpen, setFiltersOpen] = useState(false);
 
-  const [status, setStatus] = useState("");
-  const [eventType, setEventType] = useState("");
-  const [format, setFormat] = useState("");
-  const [date, setDate] = useState("");
-  const [searchTitle, setSearchTitle] = useState("");
-
-  const [activeStatus, setActiveStatus] = useState<string>("");
-  const [activeEventType, setActiveEventType] = useState<string>("");
-  const [activeFormat, setActiveFormat] = useState<string>("");
-  const [activeDate, setActiveDate] = useState<string>("");
-  const [activeName, setActiveTitle] = useState<string>("");
+  // активные фильтры, по которым идет запрос (они же в url)
+  const [activeStatus, setActiveStatus] = useState(getParam("status", ""));
+  const [activeEventType, setActiveEventType] = useState(getParam("eventType", ""));
+  const [activeFormat, setActiveFormat] = useState(getParam("format", ""));
+  const [activeDate, setActiveDate] = useState(getParam("eventDate", ""));
+  const [activeName, setActiveTitle] = useState(getParam("name", ""));
+  const [page, setPage] = useState(getInitialPage());
+  const [pageSize, setPageSize] = useState(getInitialPageSize());
 
   const [events, setEvents] = useState<Event[]>([]);
   const [total, setTotal] = useState(0);
-  const [page, setPage] = useState(1);
 
   const [pickerOpen, setPickerOpen] = useState(false);
   const dateInputRef = useRef(null);
   const navigate = useNavigate();
 
+  // Опции фильтров
   const STATUS_OPTIONS = [
     { value: "", label: t("admin.statusAll", "— Все статусы —") },
     { value: "Draft", label: t("admin.statusDraft", "Черновик") },
@@ -82,10 +105,36 @@ const AdminEvents = () => {
     { value: "Offline", label: t("admin.formatOffline", "Оффлайн") },
   ];
 
+  // синхронизируем url при изменении фильтров/page
+  useEffect(() => {
+    const params = new URLSearchParams();
+
+    params.set("page", page.toString());
+    params.set("pageSize", pageSize.toString());
+    if (activeStatus) params.set("status", activeStatus);
+    else params.delete("status");
+    if (activeEventType) params.set("eventType", activeEventType);
+    else params.delete("eventType");
+    if (activeFormat) params.set("format", activeFormat);
+    else params.delete("format");
+    if (activeDate) params.set("eventDate", activeDate);
+    else params.delete("eventDate");
+    if (activeName) params.set("name", activeName);
+    else params.delete("name");
+
+    setSearchParams(params, { replace: true });
+    // eslint-disable-next-line
+  }, [page, pageSize, activeStatus, activeEventType, activeFormat, activeDate, activeName]);
+
+  // защищаем от pageSize > MAX_PAGE_SIZE
+  useEffect(() => {
+    if (pageSize > MAX_PAGE_SIZE) setPageSize(MAX_PAGE_SIZE);
+  }, [pageSize]);
+
   const fetchEvents = async () => {
     const params: any = {
       page,
-      pageSize: 5,
+      pageSize,
       timezoneOffset: new Date().getTimezoneOffset() * -1,
     };
     if (activeStatus) params.status = activeStatus;
@@ -98,6 +147,11 @@ const AdminEvents = () => {
       const res = await api.get("/api/Events", { params });
       setEvents(res.data.results || []);
       setTotal(res.data.metaData?.totalItemCount || 0);
+
+      // если пустая страница (например, руками набрали page=10000) — сбросим на первую страницу
+      if ((res.data.results?.length === 0) && page > 1) {
+        setPage(1);
+      }
     } catch (e) {
       setEvents([]);
       setTotal(0);
@@ -105,14 +159,15 @@ const AdminEvents = () => {
   };
 
   useEffect(() => {
+    fetchEvents();
+    // eslint-disable-next-line
+  }, [activeStatus, activeEventType, activeFormat, activeDate, activeName, page, pageSize]);
+
+  useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-
-  useEffect(() => {
-    fetchEvents();
-  }, [activeStatus, activeEventType, activeFormat, activeDate, activeName, page]);
 
   const handleSidebarOverlayClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) {
@@ -134,7 +189,7 @@ const AdminEvents = () => {
     if (!value) {
       setDate("");
     } else {
-      setDate(value.format(t("adminEvents.data")));
+      setDate(value.format("DD.MM.YYYY"));
     }
   };
 
@@ -152,12 +207,20 @@ const AdminEvents = () => {
   };
 
   const handleDelete = async (event: Event) => {
-    if (!window.confirm("Удалить мероприятие?")) return;
     try {
       await api.delete(`/api/Events`, { params: { id: event.id } });
       fetchEvents();
+      notify({
+        type: "success",
+        title: t("events.deleteSuccessTitle", "Успех"),
+        message: t("events.deleteSuccess", "Мероприятие успешно удалено"),
+      });
     } catch (e: any) {
-      alert("Ошибка при удалении: " + (e?.message || ""));
+      notify({
+        type: "error",
+        title: t("events.deleteErrorTitle", "Ошибка"),
+        message: t("events.deleteError", "Ошибка удаления"),
+      });
     }
   };
 
@@ -387,7 +450,7 @@ const AdminEvents = () => {
             ))}
 
             <PageSelector
-              pageCount={Math.ceil(total / 5)}
+              pageCount={Math.ceil(total / pageSize)}
               currentPage={page}
               onPageChange={setPage}
             />

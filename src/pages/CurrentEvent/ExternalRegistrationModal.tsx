@@ -3,6 +3,8 @@ import styles from "./ExternalRegistrationModal.module.css";
 import Cross from "../../assets/Cross.svg";
 import Button from "../../components/Button/Button";
 import api from "../../token/refresh";
+import { useNotification } from "../../components/Notification/NotificationProvider";
+import { useTranslation } from "react-i18next";
 
 interface Props {
   eventId: string;
@@ -16,6 +18,8 @@ const ExternalRegistrationModal: React.FC<Props> = ({ eventId, onClose }) => {
   const [extraInfo, setExtraInfo] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const notify = useNotification();
+  const { t } = useTranslation();
 
   const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) onClose();
@@ -43,9 +47,19 @@ const ExternalRegistrationModal: React.FC<Props> = ({ eventId, onClose }) => {
         phone,
         additionalInfo: extraInfo,
       });
+      notify({
+      type: "success",
+      title: t("profile.titleSuccess"),
+      message: t("events.registerSuccess", "Вы успешно зарегистрировались на мероприятие!"),
+    });
       onClose();
     } catch (error) {
       setError("Ошибка регистрации. Проверьте данные.");
+      notify({
+        type: "error",
+        title: t("events.registerErrorTitle", "Ошибка"),
+        message: t("events.registerError", "Ошибка регистрации. Проверьте данные."),
+      });
     } finally {
       setLoading(false);
     }

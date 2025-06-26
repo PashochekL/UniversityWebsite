@@ -34,7 +34,7 @@
   position: absolute;
   display: flex;
   flex-direction: column;
-  padding-top: 43px;
+  padding-top: 23px;
   font-variant-numeric: lining-nums;
 }
 
@@ -128,6 +128,7 @@
 .rightContainer {
   display: flex;
   align-items: center;
+  position: relative;
 }
 
 .loginBtn {
@@ -449,9 +450,6 @@
 }
 
 @media (max-width: 600px) {
-  .header {
-    padding: 16px 0 10px 0;
-  }
   .outerContainer {
     padding: 6px;
     border-radius: 8px;

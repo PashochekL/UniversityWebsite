@@ -294,6 +294,10 @@ html, body {
   .sidePanel {
     max-width: 220px;
   }
+  .sidebarWrapper {
+    left: 0;
+    top: 0;
+  }
 }
 
 @media (max-width: 1099px) {

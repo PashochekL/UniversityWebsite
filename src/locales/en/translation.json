@@ -4,7 +4,12 @@
     "email": "Email",
     "password": "Password",
     "rememberMe": "Remember me",
-    "submit": "Submit"
+    "submit": "Submit",
+    "successTitle": "Success",
+    "successLogin": "Login successful.",
+    "loginFailedTitle": "Error",
+    "loginFailed": "Enter login and password",
+    "loginFailedWrong": "Incorrect login or password"
   },
   "profile": {
     "profile": "Profile",
@@ -22,6 +27,12 @@
     "education": "Education",
     "work": "Work",
     "tabsMissing": "Tabs are missing",
+    "titleSuccess" : "Success",
+    "titleError" : "Error",
+    "avatarUpdateSuccess": "Avatar updated successfully!",
+    "avatarUpdateError": "Error updating avatar",
+    "errorLoadingProfile": "Error loading profile",
+    "logout" : "You have successfully logged out of your account",
 
     "workBlock": {
       "experience": "Experience",
@@ -77,7 +88,19 @@
     "orderCertificate": "Order certificate",
     "breadcrumbHome": "Home",
     "breadcrumbCurrent": "Order certificate",
+    "titleSuccess": "Success",
+    "titleError": "Error",
+    "titleWarning": "Warning",
+    "titleInfo": "Info",
+    "orderSuccess": "Certificate ordered successfully",
+    "orderError": "Failed to order certificate",
+    "orderRepeat": "This certificate cannot be ordered again.",
+    "selectCertificateTypeError": "Please select a certificate type.",
+    "selectCertificateFormError": "Please select the certificate form.",
+    "selectEducationError": "Please select your education.",
     "selectUserType": "User type",
+    "close": "CLOSE",
+    "info": "This type of certificate is in progress, you cannot order a new one",
     "tabs": {
       "student": "Student",
       "employee": "Employee"
@@ -147,7 +170,21 @@
     "link": "Link",
     "description": "Description",
     "address": "Address",
-    "participating": "Participating"
+    "participating": "Participating",
+    "deleteConfirm": "Delete event?",
+    "deleteSuccess": "The event was successfully deleted",
+    "deleteSuccessTitle": "Success",
+    "deleteError": "Failed to delete the event",
+    "deleteErrorTitle": "Error",
+    "statusChangeSuccess": "Event status updated successfully",
+    "statusChangeSuccessTitle": "Success",
+    "statusChangeError": "Failed to update event status",
+    "statusChangeErrorTitle": "Error",
+    "registerSuccess": "You have successfully registered for the event!",
+    "registerErrorTitle": "Error",
+    "registerError": "Error registering for the event",
+    "alreadyRegisteredTitle": "Already registered",
+    "alreadyRegistered": "You are already registered for this event"
   },
   "usermanagement": {
     "title": "Administration",
@@ -183,6 +220,12 @@
     "link": "Link",
     "type": "Type",
     "description": "Description",
+    "createSuccess": "Service successfully created",
+    "editSuccess": "Service successfully updated",
+    "deleteSuccess": "Service successfully deleted",
+    "saveError": "Error saving service!",
+    "deleteError": "Error deleting!",
+    "deleteConfirm": "Are you sure you want to delete the service?",
     "termsOfDistribution": "Terms of distribution",
     "uploadImage": "Upload image",
     "categoryLabels": {

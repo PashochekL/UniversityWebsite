@@ -12,6 +12,7 @@ import { useAuthContext } from "../../pages/CheckAuth/useAuthContext";
 import AvatarMenu from "../avatarMenu/AvatarMenu";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAvatarUrl } from "./useAvatarUrl";
+import { useNotification } from "../../components/Notification/NotificationProvider";
 
 interface SidebarProps {
   collapsed: boolean;
@@ -23,7 +24,7 @@ const MySidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
-
+  const notify = useNotification();
   const avatarUrl = useAvatarUrl(isAuthenticated);
 
   const isActive = (path: string) => location.pathname.startsWith(path);
@@ -33,6 +34,12 @@ const MySidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
     sessionStorage.clear();
 
     logout && logout();
+
+    notify({
+      type: "success",
+      title: t("profile.titleSuccess"),
+      message: t("profile.logout"),
+    });
 
     const isEvents = location.pathname === "/events";
     const isEventId = /^\/events\/[^/]+$/.test(location.pathname);

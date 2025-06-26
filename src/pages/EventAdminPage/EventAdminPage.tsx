@@ -17,6 +17,7 @@ import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
 import styles from "./EventAdminPage.module.css";
+import { useNotification } from "../../components/Notification/NotificationProvider";
 
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -175,6 +176,7 @@ const EventAdminPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
+  const notify = useNotification();
 
   const [event, setEvent] = useState<Event | null>(null);
   const [statusDropdownOpen, setStatusDropdownOpen] = useState(false);
@@ -231,13 +233,24 @@ const EventAdminPage: React.FC = () => {
   };
 
   const handleDelete = () => {
-    if (window.confirm(t("events.deleteConfirm", "Удалить мероприятие?"))) {
-      api
-        .delete(`/api/Events`, { params: { id } })
-        .then(() => navigate("/admin/events"))
-        .catch(() => alert(t("events.deleteError", "Ошибка удаления")));
-    }
-  };
+  api
+    .delete(`/api/Events`, { params: { id } })
+    .then(() => {
+      notify({
+        type: "success",
+        title: t("profile.titleSuccess"),
+        message: t("events.deleteSuccess", "Мероприятие успешно удалено"),
+      });
+      navigate("/admin/events");
+    })
+    .catch(() => {
+      notify({
+        type: "error",
+        title: t("events.deleteErrorTitle", "Ошибка"),
+        message: t("events.deleteError", "Ошибка удаления"),
+      });
+    });
+};
 
   const changeStatus = async (newStatus: EventStatus) => {
     if (!event || event.status === newStatus) return;
@@ -245,8 +258,17 @@ const EventAdminPage: React.FC = () => {
       await api.put("/api/Events/status", { id: event.id, newStatus });
       setEvent({ ...event, status: newStatus });
       setStatusDropdownOpen(false);
+      notify({
+        type: "success",
+        title: t("events.statusChangeSuccessTitle", "Статус изменен"),
+        message: t("events.statusChangeSuccess", "Статус мероприятия успешно изменён"),
+      });
     } catch (e) {
-      alert(t("events.statusChangeError", "Ошибка при смене статуса"));
+      notify({
+        type: "error",
+        title: t("events.statusChangeErrorTitle", "Ошибка"),
+        message: t("events.statusChangeError", "Ошибка при смене статуса"),
+      });
     }
   };
 

@@ -1,0 +1,88 @@
+.notificationWrapper {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.notification {
+  min-width: 140px;
+  max-width: 220px;
+  width: 95vw;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(44, 44, 44, 0.10);
+  padding: 28px 32px 24px 32px;
+  overflow: hidden;
+  background: #fff;
+  animation: notification-appear 0.2s;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: all;
+}
+
+@media (max-width: 400px) {
+  .notificationWrapper {
+    right: 0;
+    top: 0;
+    left: 0;
+    align-items: center;
+  }
+  .notification {
+    max-width: 98vw;
+    min-width: 0;
+    padding: 24px 10vw 18px 10vw;
+  }
+}
+@media (max-width: 375px) {
+  .notification {
+    padding: 18px 4vw 10px 4vw;
+  }
+}
+
+@keyframes notification-appear {
+  from { opacity: 0; transform: translateY(-30px);}
+  to { opacity: 1; transform: none;}
+}
+
+.notificationHeaderRow {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 18px;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.notificationIcon {
+  width: 28px; height: 28px;
+}
+
+.notificationTitle {
+  font-weight: 600;
+  font-size: 18px;
+  flex: 1;
+}
+
+.closeBtn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 1;
+}
+
+.notificationBody {
+  font-size: 16px;
+  padding: 0;
+  color: #333;
+  word-break: break-word;
+}
