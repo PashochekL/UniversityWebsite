@@ -247,5 +247,12 @@
     "digestText": "Text for digest",
     "uploadPicture": "Upload picture",
     "timeLabel": "Time"
+  },
+  "participants": {
+    "internal": "Internal participants",
+    "external": "External participants",
+    "noInternal": "No internal participants",
+    "noExternal": "No external participants",
+    "additionalInfo": "Additional information"
   }
 }

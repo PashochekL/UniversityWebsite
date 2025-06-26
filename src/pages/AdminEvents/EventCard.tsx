@@ -4,6 +4,7 @@ import styles from "./EventCard.module.css";
 import ChangePensil from "../../assets/ChangePensil.svg";
 import DeleteImage from "../../assets/DeleteImage.svg";
 import Button from "../../components/Button/Button";
+import { useNavigate } from "react-router-dom";
 
 export interface Event {
   id: string;
@@ -28,7 +29,6 @@ interface EventCardProps {
   event: Event;
   onEdit: (event: Event) => void;
   onDelete: (event: Event) => void;
-  // onAction?: (event: Event) => void; // Кнопка больше не используется
 }
 
 function formatDateRange(from?: string, to?: string) {
@@ -50,6 +50,7 @@ const EventCard: React.FC<EventCardProps> = ({
   onDelete,
 }) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const statusUI = {
     Archive: {
@@ -288,7 +289,13 @@ const EventCard: React.FC<EventCardProps> = ({
           <div className={styles.infoArea}>
             <div className={styles.topRow}>
               <div className={styles.titleArea}>
-                <span className={styles.title}>{event.title}</span>
+                <span
+                    className={styles.title}
+                    style={{ cursor: "pointer" }}
+                    onClick={() => navigate(`/admin/events/${event.id}`)}
+                    >
+                    {event.title}
+                </span>
                 {badge && (
                   <span
                     className={styles.badge}

@@ -123,6 +123,14 @@
   padding-bottom: 16px;
 }
 
+.title {
+  cursor: pointer;
+  transition: text-decoration 0.2s;
+}
+.title:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 800px) {
   .contentArea {
     flex-direction: column;
